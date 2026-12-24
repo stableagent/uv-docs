@@ -1,327 +1,327 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://github.io/</loc>
+         <loc>https://stableagent.github.io/uv-docs/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/build-backend/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/build-backend/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/cache/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/cache/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/configuration-files/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/configuration-files/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/indexes/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/indexes/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/preview/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/preview/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/python-versions/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/python-versions/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/resolution/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/resolution/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/tools/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/tools/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/authentication/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/authentication/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/authentication/certificates/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/authentication/certificates/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/authentication/cli/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/authentication/cli/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/authentication/git/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/authentication/git/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/authentication/http/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/authentication/http/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/authentication/third-party/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/authentication/third-party/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/projects/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/projects/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/projects/build/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/projects/build/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/projects/config/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/projects/config/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/projects/dependencies/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/projects/dependencies/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/projects/export/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/projects/export/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/projects/init/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/projects/init/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/projects/layout/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/projects/layout/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/projects/run/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/projects/run/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/projects/sync/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/projects/sync/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/concepts/projects/workspaces/</loc>
+         <loc>https://stableagent.github.io/uv-docs/concepts/projects/workspaces/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/getting-started/</loc>
+         <loc>https://stableagent.github.io/uv-docs/getting-started/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/getting-started/features/</loc>
+         <loc>https://stableagent.github.io/uv-docs/getting-started/features/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/getting-started/first-steps/</loc>
+         <loc>https://stableagent.github.io/uv-docs/getting-started/first-steps/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/getting-started/help/</loc>
+         <loc>https://stableagent.github.io/uv-docs/getting-started/help/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/getting-started/installation/</loc>
+         <loc>https://stableagent.github.io/uv-docs/getting-started/installation/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/install-python/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/install-python/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/package/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/package/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/projects/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/projects/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/scripts/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/scripts/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/tools/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/tools/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/aws-lambda/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/aws-lambda/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/aws/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/aws/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/azure/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/azure/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/bazel/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/bazel/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/coiled/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/coiled/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/dependabot/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/dependabot/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/docker/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/docker/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/fastapi/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/fastapi/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/github/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/github/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/gitlab/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/gitlab/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/google/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/google/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/jfrog/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/jfrog/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/jupyter/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/jupyter/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/marimo/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/marimo/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/pre-commit/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/pre-commit/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/pytorch/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/pytorch/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/integration/renovate/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/integration/renovate/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/migration/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/migration/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/guides/migration/pip-to-project/</loc>
+         <loc>https://stableagent.github.io/uv-docs/guides/migration/pip-to-project/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/pip/</loc>
+         <loc>https://stableagent.github.io/uv-docs/pip/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/pip/compatibility/</loc>
+         <loc>https://stableagent.github.io/uv-docs/pip/compatibility/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/pip/compile/</loc>
+         <loc>https://stableagent.github.io/uv-docs/pip/compile/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/pip/dependencies/</loc>
+         <loc>https://stableagent.github.io/uv-docs/pip/dependencies/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/pip/environments/</loc>
+         <loc>https://stableagent.github.io/uv-docs/pip/environments/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/pip/inspection/</loc>
+         <loc>https://stableagent.github.io/uv-docs/pip/inspection/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/pip/packages/</loc>
+         <loc>https://stableagent.github.io/uv-docs/pip/packages/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/benchmarks/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/benchmarks/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/contributing/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/contributing/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/installer/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/installer/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/storage/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/storage/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/internals/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/internals/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/internals/metadata/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/internals/metadata/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/internals/resolver/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/internals/resolver/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/policies/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/policies/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/policies/license/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/policies/license/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/policies/platforms/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/policies/platforms/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/policies/python/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/policies/python/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/policies/rust/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/policies/rust/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/policies/versioning/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/policies/versioning/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/troubleshooting/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/troubleshooting/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/troubleshooting/build-failures/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/troubleshooting/build-failures/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
     <url>
-         <loc>https://github.io/reference/troubleshooting/reproducible-examples/</loc>
+         <loc>https://stableagent.github.io/uv-docs/reference/troubleshooting/reproducible-examples/</loc>
          <lastmod>2026-12-24</lastmod>
     </url>
 </urlset>

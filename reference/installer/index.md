@@ -1,0 +1,47 @@
+# [نصب‌کنندهٔ uv](#the-uv-installer)
+
+## [تغییر مسیر نصب](#changing-the-installation-path)
+
+به‌طور پیش‌فرض، uv در [پوشهٔ اجرایی](https://stableagent.github.io/uv-docs/reference/storage/#executable-directory) کاربر نصب می‌شود.
+
+برای تغییر مسیر نصب، از `UV_INSTALL_DIR` استفاده کنید:
+
+```
+$ curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/custom/path" sh
+```
+
+```
+PS> powershell -ExecutionPolicy ByPass -c {$env:UV_INSTALL_DIR = "C:\Custom\Path";irm https://astral.sh/uv/install.ps1 | iex}
+```
+
+Note
+
+تغییر مسیر نصب فقط روی جایی که باینری uv نصب می‌شود تأثیر می‌گذارد. uv همچنان داده‌هایش (cache، نصب‌های Python، toolها و غیره) را در مکان‌های پیش‌فرض ذخیره می‌کند. برای جزئیات این مکان‌ها و نحوهٔ سفارشی‌سازی آن‌ها، [مرجع storage](https://stableagent.github.io/uv-docs/reference/storage/index.md) را ببینید.
+
+## [غیرفعال کردن تغییرات shell](#disabling-shell-modifications)
+
+نصب‌کننده ممکن است پروفایل‌های shell شما را هم به‌روز کند تا مطمئن شود باینری uv در `PATH` شما قرار دارد. برای غیرفعال کردن این رفتار، از `UV_NO_MODIFY_PATH` استفاده کنید. برای مثال:
+
+```
+$ curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+```
+
+اگر با `UV_NO_MODIFY_PATH` نصب شده باشد، عملیات‌های بعدی، مثل `uv self update`، پروفایل‌های shell شما را تغییر نمی‌دهند.
+
+## [نصب‌های مدیریت‌نشده](#unmanaged-installations)
+
+در environmentهای موقت مثل CI، از `UV_UNMANAGED_INSTALL` استفاده کنید تا uv را در یک مسیر مشخص نصب کنید و در عین حال جلوی تغییر پروفایل‌های shell یا environment variableها توسط نصب‌کننده را بگیرید:
+
+```
+$ curl -LsSf https://astral.sh/uv/install.sh | env UV_UNMANAGED_INSTALL="/custom/path" sh
+```
+
+استفاده از `UV_UNMANAGED_INSTALL` همچنین به‌روزرسانی‌های خودکار (از طریق `uv self update`) را غیرفعال می‌کند.
+
+## [ارسال گزینه‌ها به script نصب](#passing-options-to-the-installation-script)
+
+استفاده از environment variableها توصیه می‌شود، چون در همهٔ platformها یکسان هستند. با این حال، می‌توان گزینه‌ها را مستقیماً به script نصب ارسال کرد. برای مثال، برای دیدن گزینه‌های موجود:
+
+```
+$ curl -LsSf https://astral.sh/uv/install.sh | sh -s -- --help
+```

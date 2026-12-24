@@ -1,0 +1,90 @@
+# uv
+
+> uv یک مدیر package و project بسیار سریع برای Python است که با Rust نوشته شده است.
+
+You can use uv to install Python dependencies, run scripts, manage virtual environments,
+build and publish packages, and even install Python itself. uv is capable of replacing
+`pip`, `pip-tools`, `pipx`, `poetry`, `pyenv`, `twine`, `virtualenv`, and more.
+
+uv includes both a pip-compatible CLI (prepend `uv` to a pip command, e.g., `uv pip install ruff`)
+and a first-class project interface (e.g., `uv add ruff`) complete with lockfiles and
+workspace support.
+
+When fetching documentation, use explicit `index.md` paths for directories, e.g.,
+`https://docs.astral.sh/uv/concepts/projects/dependencies/index.md`. This returns
+clean markdown instead of rendered HTML with JS/CSS.
+
+
+## Getting started
+
+- [نصب uv](https://stableagent.github.io/uv-docs/getting-started/installation/index.md)
+- [قدم‌های اول با uv](https://stableagent.github.io/uv-docs/getting-started/first-steps/index.md)
+- [قابلیت‌ها](https://stableagent.github.io/uv-docs/getting-started/features/index.md)
+
+## Guides
+
+- [نصب Python](https://stableagent.github.io/uv-docs/guides/install-python/index.md)
+- [اجرای scriptها](https://stableagent.github.io/uv-docs/guides/scripts/index.md)
+- [استفاده از toolها](https://stableagent.github.io/uv-docs/guides/tools/index.md)
+- [کار کردن روی پروژه‌ها](https://stableagent.github.io/uv-docs/guides/projects/index.md)
+- [ساخت و انتشار یک package](https://stableagent.github.io/uv-docs/guides/package/index.md)
+
+## Integrations
+
+- [Docker](https://stableagent.github.io/uv-docs/guides/integration/docker/index.md)
+- [Jupyter](https://stableagent.github.io/uv-docs/guides/integration/jupyter/index.md)
+- [marimo](https://stableagent.github.io/uv-docs/guides/integration/marimo/index.md)
+- [GitHub Actions](https://stableagent.github.io/uv-docs/guides/integration/github/index.md)
+- [GitLab CI/CD](https://stableagent.github.io/uv-docs/guides/integration/gitlab/index.md)
+- [Pre-commit](https://stableagent.github.io/uv-docs/guides/integration/pre-commit/index.md)
+- [PyTorch](https://stableagent.github.io/uv-docs/guides/integration/pytorch/index.md)
+- [FastAPI](https://stableagent.github.io/uv-docs/guides/integration/fastapi/index.md)
+- [Bazel](https://stableagent.github.io/uv-docs/guides/integration/bazel/index.md)
+- [Azure Artifacts](https://stableagent.github.io/uv-docs/guides/integration/azure/index.md)
+- [Google Artifact Registry](https://stableagent.github.io/uv-docs/guides/integration/google/index.md)
+- [AWS CodeArtifact](https://stableagent.github.io/uv-docs/guides/integration/aws/index.md)
+- [JFrog Artifactory](https://stableagent.github.io/uv-docs/guides/integration/jfrog/index.md)
+- [Renovate](https://stableagent.github.io/uv-docs/guides/integration/renovate/index.md)
+- [Dependabot](https://stableagent.github.io/uv-docs/guides/integration/dependabot/index.md)
+- [AWS Lambda](https://stableagent.github.io/uv-docs/guides/integration/aws-lambda/index.md)
+- [Coiled](https://stableagent.github.io/uv-docs/guides/integration/coiled/index.md)
+
+## Projects
+
+- [ساختار و فایل‌های project](https://stableagent.github.io/uv-docs/concepts/projects/layout/index.md)
+- [ایجاد پروژه‌ها](https://stableagent.github.io/uv-docs/concepts/projects/init/index.md)
+- [مدیریت dependencies](https://stableagent.github.io/uv-docs/concepts/projects/dependencies/index.md)
+- [اجرای دستورها در projectها](https://stableagent.github.io/uv-docs/concepts/projects/run/index.md)
+- [قفل کردن و همگام‌سازی](https://stableagent.github.io/uv-docs/concepts/projects/sync/index.md)
+- [پیکربندی projectها](https://stableagent.github.io/uv-docs/concepts/projects/config/index.md)
+- [ساخت distributionها](https://stableagent.github.io/uv-docs/concepts/projects/build/index.md)
+- [خروجی گرفتن از یک lockfile](https://stableagent.github.io/uv-docs/concepts/projects/export/index.md)
+- [استفاده از workspaceها](https://stableagent.github.io/uv-docs/concepts/projects/workspaces/index.md)
+
+## Features
+
+- [toolها](https://stableagent.github.io/uv-docs/concepts/tools/index.md)
+- [نسخه‌های Python](https://stableagent.github.io/uv-docs/concepts/python-versions/index.md)
+- [فایل‌های پیکربندی](https://stableagent.github.io/uv-docs/concepts/configuration-files/index.md)
+- [ایندکس‌های package](https://stableagent.github.io/uv-docs/concepts/indexes/index.md)
+- [Resolution](https://stableagent.github.io/uv-docs/concepts/resolution/index.md)
+- [بک‌اند بیلد uv](https://stableagent.github.io/uv-docs/concepts/build-backend/index.md)
+- [احراز هویت](https://stableagent.github.io/uv-docs/concepts/authentication/index.md)
+- [cache کردن](https://stableagent.github.io/uv-docs/concepts/cache/index.md)
+- [قابلیت‌های پیش‌نمایش](https://stableagent.github.io/uv-docs/concepts/preview/index.md)
+
+## The pip interface
+
+- [استفاده از environment‌های Python](https://stableagent.github.io/uv-docs/pip/environments/index.md)
+- [مدیریت package‌ها](https://stableagent.github.io/uv-docs/pip/packages/index.md)
+- [بازرسی environment‌ها](https://stableagent.github.io/uv-docs/pip/inspection/index.md)
+- [اعلام dependency‌ها](https://stableagent.github.io/uv-docs/pip/dependencies/index.md)
+- [قفل کردن environment‌ها](https://stableagent.github.io/uv-docs/pip/compile/index.md)
+- [سازگاری با pip و pip-tools](https://stableagent.github.io/uv-docs/pip/compatibility/index.md)
+
+## Reference
+
+- [ذخیره‌سازی](https://stableagent.github.io/uv-docs/reference/storage/index.md)
+- [نصب‌کنندهٔ uv](https://stableagent.github.io/uv-docs/reference/installer/index.md)
+- [مشارکت](https://stableagent.github.io/uv-docs/reference/contributing/index.md)
+

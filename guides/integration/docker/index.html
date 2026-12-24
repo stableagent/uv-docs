@@ -9,14 +9,16 @@
         <meta name="description" content="راهنمای کامل استفاده از uv در Docker برای مدیریت dependencyهای Python، با بهینه‌سازی زمان build و اندازهٔ image از طریق buildهای چند مرحله‌ای، layerهای میانی و موارد دیگر.">
       
       
-      
-        <link rel="canonical" href="https://github.io/guides/integration/docker/">
-      
-      
-        <link rel="prev" href="../dependabot/">
+        <meta name="author" content="charliermarsh">
       
       
-        <link rel="next" href="../fastapi/">
+        <link rel="canonical" href="https://stableagent.github.io/uv-docs/guides/integration/docker/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../jupyter/">
       
       
         
@@ -25,13 +27,14 @@
       <link rel="icon" href="../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
-    
-      
-        <title>استفاده از uv در Docker - مستندات رسمی uv (ترجمه فارسی)</title>
-      
-    
+     
+<title>استفاده از uv در Docker | uv</title>
+ 
     
       <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -50,16 +53,64 @@
       
     
     
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+<link
+  rel="apple-touch-icon"
+  sizes="180x180"
+  href="https://docs.astral.sh/static/apple-touch-icon.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="32x32"
+  href="https://docs.astral.sh/static/favicon-32x32.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="16x16"
+  href="https://docs.astral.sh/static/favicon-16x16.png"
+/>
+<link rel="manifest" href="https://docs.astral.sh/static/site.webmanifest" />
+<link
+  rel="mask-icon"
+  href="https://docs.astral.sh/static/safari-pinned-tab.svg"
+  color="#2e183d"
+/>
+<meta name="msapplication-TileColor" content="#d7ff64" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="robots" content="index,follow" />
+<script type="application/ld+json">
+  {
+      
+      "datePublished": "2026-11-23 05:57:54Z",
+      "dateModified": "2026-11-23 05:57:54Z",
+      
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Astral Docs",
+      "url": "https://docs.astral.sh"
+  }
+</script>
+
   </head>
   
   
-    <body dir="rtl">
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -68,7 +119,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#uv-docker-using-uv-in-docker" class="md-skip">
+        <a href="#using-uv-in-docker" class="md-skip">
           پرش به محتویات
         </a>
       
@@ -80,12 +131,13 @@
     
       
 
-<header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
-    <a href="../../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-header__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
-      
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../../.." title="uv" class="md-header__button md-logo" aria-label="uv" data-md-component="logo">
+      
+  <img src="../../../assets/logo-letter.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -96,7 +148,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            مستندات رسمی uv (ترجمه فارسی)
+            uv
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -108,6 +160,42 @@
         </div>
       </div>
     </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="تغییر به حالت روشن"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت روشن" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="astral-light" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="تغییر به حالت تیره"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت تیره" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="astral-dark" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="تغییر به ترجیح سیستم"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="تغییر به ترجیح سیستم" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
     
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
@@ -139,8 +227,6 @@
         </button>
       </nav>
       
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -157,6 +243,18 @@
       
     
     
+      <div class="md-header__source">
+        <a href="https://github.com/astral-sh/uv" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    uv
+  </div>
+</a>
+      </div>
+    
   </nav>
   
 </header>
@@ -165,136 +263,6 @@
       
       
         
-          
-            
-<nav class="md-tabs" aria-label="زبانه‌ها" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../../.." class="md-tabs__link">
-        
-  
-  
-    
-  
-  uv {#uv}
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../concepts/" class="md-tabs__link">
-          
-  
-  
-  Concepts
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../getting-started/" class="md-tabs__link">
-          
-  
-  
-  Getting started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../../" class="md-tabs__link">
-          
-  
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../pip/" class="md-tabs__link">
-          
-  
-  
-  Pip
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../../reference/" class="md-tabs__link">
-          
-  
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
           
         
       
@@ -309,19 +277,28 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="هدایت" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-nav__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
+    <a href="../../.." title="uv" class="md-nav__button md-logo" aria-label="uv" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <img src="../../../assets/logo-letter.svg" alt="logo">
 
     </a>
-    مستندات رسمی uv (ترجمه فارسی)
+    uv
   </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/astral-sh/uv" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    uv
+  </div>
+</a>
+    </div>
   
   <ul class="md-nav__list" data-md-scrollfix>
     
@@ -339,7 +316,7 @@
   <span class="md-ellipsis">
     
   
-    uv {#uv}
+    معرفی
   
 
     
@@ -360,29 +337,44 @@
   
     
     
-    
-    
       
+        
+          
+        
+      
+        
+      
+        
+      
+        
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../getting-started/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Concepts
+    شروع کار
   
 
     
@@ -390,47 +382,27 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Concepts
+    شروع کار
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مرور کلی مفاهیم {#concepts-overview}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -439,893 +411,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../concepts/build-backend/" class="md-nav__link">
+      <a href="../../../getting-started/installation/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    بک‌اند بیلد uv {#the-uv-build-backend}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/cache/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    cache کردن {#caching}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/configuration-files/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    فایل‌های پیکربندی {#configuration-files}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/indexes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ایندکس‌های package {#package-indexes}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/preview/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    قابلیت‌های پیش‌نمایش {#preview-features}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/python-versions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    نسخه‌های Python {#python-versions}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/resolution/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Resolution {#resolution}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/tools/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    toolها {#tools}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Authentication
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_10">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Authentication
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/authentication/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    احراز هویت {#authentication}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/authentication/certificates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    گواهی‌های TLS {#tls-certificates}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/authentication/cli/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CLI ابزار uv auth {#the-uv-auth-cli}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/authentication/git/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    credentialهای Git {#git-credentials}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/authentication/http/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    credentialهای HTTP {#http-credentials}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/authentication/third-party/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    سرویس‌های شخص ثالث {#third-party-services}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Projects
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_11">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Projects
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/projects/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    projectها {#projects}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/projects/build/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ساخت distributionها {#building-distributions}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/projects/config/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    پیکربندی projectها {#configuring-projects}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/projects/dependencies/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مدیریت dependencies {#managing-dependencies}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/projects/export/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    خروجی گرفتن از یک lockfile
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/projects/init/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ایجاد پروژه‌ها {#creating-projects}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/projects/layout/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ساختار و فایل‌های project {#project-structure-and-files}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/projects/run/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    اجرای دستورها در projectها {#running-commands-in-projects}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/projects/sync/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    قفل کردن و همگام‌سازی {#locking-and-syncing}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../concepts/projects/workspaces/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از workspaceها {#using-workspaces}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Getting started
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Getting started
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../getting-started/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    شروع کار {#getting-started}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../getting-started/features/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    قابلیت‌ها {#features}
+    نصب uv
   
 
     
@@ -1353,7 +446,35 @@
   <span class="md-ellipsis">
     
   
-    قدم‌های اول با uv {#first-steps-with-uv}
+    قدم‌های اول با uv
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌ها
   
 
     
@@ -1381,35 +502,7 @@
   <span class="md-ellipsis">
     
   
-    دریافت کمک {#getting-help}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../getting-started/installation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    نصب uv {#installing-uv}
+    دریافت کمک
   
 
     
@@ -1440,13 +533,30 @@
   
     
     
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
     
     
       
         
-        
-      
-      
         
       
     
@@ -1455,17 +565,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Guides
+    راهنماها
   
 
     
@@ -1473,46 +584,26 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Guides
+    راهنماها
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مرور کلی راهنماها {#guides-overview}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
               
@@ -1529,63 +620,7 @@
   <span class="md-ellipsis">
     
   
-    نصب و مدیریت Python
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../package/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ساخت و انتشار یک package
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../projects/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    کار کردن روی پروژه‌ها
+    نصب Python
   
 
     
@@ -1659,38 +694,17 @@
                 
   
   
-    
   
   
-  
-    
-    
-    
-    
-      
-      
+    <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
         
-          
-          
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" checked>
-        
-          
-          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="">
-            
   
   
   <span class="md-ellipsis">
     
   
-    Integration
+    کار کردن روی پروژه‌ها
   
 
     
@@ -1698,35 +712,593 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_7">
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت و انتشار یک package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../migration/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مهاجرت
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Integration
+    مهاجرت
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
     <li class="md-nav__item">
-      <a href="../" class="md-nav__link">
+      <a href="../../migration/pip-to-project/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    راهنمای یکپارچه‌سازی‌ها {#integration-guides}
+    مهاجرت از pip به یک uv project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    یکپارچه‌سازی‌ها
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    یکپارچه‌سازی‌ها
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        شروع کار
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="شروع کار">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#available-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ایمیج‌های موجود
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب uv
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب یک project
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        استفاده از environment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-installed-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        استفاده از toolهای نصب‌شده
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#developing-in-a-container" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توسعه در یک کانتینر
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="توسعه در یک کانتینر">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mounting-the-project-with-docker-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mount کردن project با docker run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuring-watch-with-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        پیکربندی watch با docker compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#optimizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        بهینه‌سازی‌ها
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="بهینه‌سازی‌ها">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compiling-bytecode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compile کردن bytecode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caching
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intermediate-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layerهای میانی
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Layerهای میانی">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#intermediate-layers-in-workspaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layerهای میانی در workspaceها
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#non-editable-installs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب‌های non-editable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-uv-temporarily" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        استفاده موقت از uv
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-the-pip-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        استفاده از interface مربوط به pip
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="استفاده از interface مربوط به pip">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installing-a-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب یک package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-a-project-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب یک project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifying-image-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        بررسی provenance مربوط به image
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../jupyter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jupyter
   
 
     
@@ -1747,14 +1319,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../aws-lambda/" class="md-nav__link">
+      <a href="../marimo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    استفاده از uv با AWS Lambda
+    marimo
   
 
     
@@ -1775,14 +1347,154 @@
   
   
     <li class="md-nav__item">
-      <a href="../aws/" class="md-nav__link">
+      <a href="../github/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    AWS CodeArtifact
+    GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gitlab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitLab CI/CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pre-commit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-commit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pytorch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyTorch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fastapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bazel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bazel
   
 
     
@@ -1831,510 +1543,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../bazel/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با Bazel
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../coiled/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با Coiled
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../dependabot/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با Dependabot
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv در Docker
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv در Docker
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      فهرست موضوعات
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#getting-started" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        شروع کار {#getting-started}
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="شروع کار {#getting-started}">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#available-images" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ایمیج‌های موجود {#available-images}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#uv-installing-uv" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        نصب uv {#installing-uv}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#project-installing-a-project" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        نصب یک project {#installing-a-project}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#environment-using-the-environment" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        استفاده از environment {#using-the-environment}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#tool-using-installed-tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        استفاده از toolهای نصب‌شده {#using-installed-tools}
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#developing-in-a-container" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        توسعه در یک کانتینر {#developing-in-a-container}
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="توسعه در یک کانتینر {#developing-in-a-container}">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#mount-project-docker-run-mounting-the-project-with-docker-run" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Mount کردن project با docker run {#mounting-the-project-with-docker-run}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#watch-docker-compose-configuring-watch-with-docker-compose" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        پیکربندی watch با docker compose {#configuring-watch-with-docker-compose}
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#optimizations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        بهینه‌سازی‌ها {#optimizations}
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="بهینه‌سازی‌ها {#optimizations}">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#compile-bytecode-compiling-bytecode" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Compile کردن bytecode {#compiling-bytecode}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#caching-caching" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Caching {#caching}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#layer-intermediate-layers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Layerهای میانی {#intermediate-layers}
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Layerهای میانی {#intermediate-layers}">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#layer-workspace-intermediate-layers-in-workspaces" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Layerهای میانی در workspaceها {#intermediate-layers-in-workspaces}
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#non-editable-non-editable-installs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        نصب‌های non-editable {#non-editable-installs}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#uv-using-uv-temporarily" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        استفاده موقت از uv {#using-uv-temporarily}
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#interface-pip-using-the-pip-interface" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        استفاده از interface مربوط به pip {#using-the-pip-interface}
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="استفاده از interface مربوط به pip {#using-the-pip-interface}">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#package-installing-a-package" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        نصب یک package {#installing-a-package}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#requirements-installing-requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        نصب requirements {#installing-requirements}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#project-installing-a-project-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        نصب یک project {#installing-a-project-1}
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#provenance-image-verifying-image-provenance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        بررسی provenance مربوط به image {#verifying-image-provenance}
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../fastapi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با FastAPI
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../github/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv در GitHub Actions
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../gitlab/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv در GitLab CI/CD
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../google/" class="md-nav__link">
         
   
@@ -2343,6 +1551,34 @@
     
   
     Google Artifact Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS CodeArtifact
   
 
     
@@ -2391,118 +1627,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../jupyter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با Jupyter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../marimo/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با marimo
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../pre-commit/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با pre-commit
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../pytorch/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با PyTorch
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../renovate/" class="md-nav__link">
         
   
@@ -2510,7 +1634,91 @@
   <span class="md-ellipsis">
     
   
-    استفاده از uv با Renovate
+    Renovate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dependabot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependabot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aws-lambda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS Lambda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coiled/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coiled
   
 
     
@@ -2532,21 +1740,53 @@
 
               
             
-              
-                
+          </ul>
+        </nav>
+      
+    </li>
   
-  
-  
-  
-    
-    
-    
+
     
       
+      
+  
+  
+  
+  
+    
+    
       
         
           
-          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
         
       
     
@@ -2555,17 +1795,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../concepts/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Migration
+    مفاهیم
   
 
     
@@ -2573,47 +1814,27 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Migration
+    مفاهیم
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../migration/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    راهنماهای مهاجرت {#migration-guides}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -2621,56 +1842,34 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../migration/pip-to-project/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مهاجرت از pip به یک uv project {#migrating-from-pip-to-a-uv-project}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
     
     
-    
-    
-      
       
         
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
       
     
     
@@ -2678,17 +1877,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../concepts/projects/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Pip
+    projectها
   
 
     
@@ -2696,35 +1896,43 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Pip
+    projectها
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../../pip/" class="md-nav__link">
+      <a href="../../../concepts/projects/layout/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    رابط pip {#the-pip-interface}
+    ساختار و فایل‌های project
   
 
     
@@ -2745,14 +1953,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../pip/compatibility/" class="md-nav__link">
+      <a href="../../../concepts/projects/init/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    سازگاری با pip و pip-tools {#compatibility-with-pip-and-pip-tools}
+    ایجاد پروژه‌ها
   
 
     
@@ -2773,14 +1981,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../pip/compile/" class="md-nav__link">
+      <a href="../../../concepts/projects/dependencies/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    قفل کردن environment‌ها {#locking-environments}
+    مدیریت dependencies
   
 
     
@@ -2801,14 +2009,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../pip/dependencies/" class="md-nav__link">
+      <a href="../../../concepts/projects/run/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    اعلام dependency‌ها {#declaring-dependencies}
+    اجرای دستورها در projectها
   
 
     
@@ -2820,6 +2028,676 @@
     </li>
   
 
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن و همگام‌سازی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پیکربندی projectها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت distributionها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خروجی گرفتن از یک lockfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/workspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از workspaceها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    toolها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/python-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌های Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/configuration-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    فایل‌های پیکربندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایندکس‌های package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/build-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بک‌اند بیلد uv
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../concepts/authentication/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    احراز هویت
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    احراز هویت
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI ابزار uv auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    گواهی‌های TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/third-party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سرویس‌های شخص ثالث
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache کردن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌های پیش‌نمایش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../pip/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    رابط pip
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    رابط pip
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
               
             
               
@@ -2836,35 +2714,7 @@
   <span class="md-ellipsis">
     
   
-    استفاده از environment‌های Python {#using-python-environments}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../pip/inspection/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    بازرسی environment‌ها {#inspecting-environments}
+    استفاده از environment‌های Python
   
 
     
@@ -2892,7 +2742,7 @@
   <span class="md-ellipsis">
     
   
-    مدیریت package‌ها {#managing-packages}
+    مدیریت package‌ها
   
 
     
@@ -2901,6 +2751,126 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بازرسی environment‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اعلام dependency‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/compile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن environment‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سازگاری با pip و pip-tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2921,29 +2891,56 @@
   
     
     
-    
-    
       
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reference/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Reference
+    مرجع
   
 
     
@@ -2951,35 +2948,43 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    مرجع
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../../reference/" class="md-nav__link">
+      <a href="https://docs.astral.sh/uv/reference/cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    مرجع {#reference}
+    دستورها
   
 
     
@@ -3000,14 +3005,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../reference/benchmarks/" class="md-nav__link">
+      <a href="https://docs.astral.sh/uv/reference/settings/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    بنچمارک‌ها {#benchmarks}
+    تنظیمات
   
 
     
@@ -3028,42 +3033,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../reference/contributing/" class="md-nav__link">
+      <a href="https://docs.astral.sh/uv/reference/environment/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Contributing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/installer/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    نصب‌کنندهٔ uv {#the-uv-installer}
+    متغیرهای environment
   
 
     
@@ -3091,7 +3068,35 @@
   <span class="md-ellipsis">
     
   
-    ذخیره‌سازی {#storage}
+    ذخیره‌سازی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب‌کنندهٔ uv
   
 
     
@@ -3113,11 +3118,18 @@
   
     
     
-    
-    
-      
       
         
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
       
     
     
@@ -3125,17 +3137,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
         
           
-          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reference/troubleshooting/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Internals
+    عیب‌یابی
   
 
     
@@ -3143,418 +3156,26 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Internals
+    عیب‌یابی
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    بخش‌های داخلی {#internals}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/internals/metadata/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    metadata مربوط به workspace {#workspace-metadata}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/internals/resolver/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    بخش‌های داخلی resolver {#resolver-internals}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Policies
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Policies
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/policies/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    سیاست‌ها {#policies}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/policies/license/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مجوز {#license}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/policies/platforms/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    پشتیبانی از platform {#platform-support}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/policies/python/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    پشتیبانی از Python {#python-support}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/policies/rust/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    پشتیبانی از Rust {#rust-support}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/policies/versioning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    نسخه‌بندی {#versioning}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Troubleshooting
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Troubleshooting
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../reference/troubleshooting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    عیب‌یابی {#troubleshooting}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
               
@@ -3571,7 +3192,7 @@
   <span class="md-ellipsis">
     
   
-    عیب‌یابی خطاهای build {#troubleshooting-build-failures}
+    عیب‌یابی خطاهای build
   
 
     
@@ -3599,7 +3220,417 @@
   <span class="md-ellipsis">
     
   
-    مثال‌های قابل تکرار {#reproducible-examples}
+    مثال‌های قابل تکرار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مشارکت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reference/internals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش‌های داخلی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/internals/resolver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی resolver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/internals/metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    metadata مربوط به workspace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بنچمارک‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../reference/policies/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سیاست‌ها
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سیاست‌ها
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Rust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مجوز
   
 
     
@@ -3658,19 +3689,19 @@
   <a href="#getting-started" class="md-nav__link">
     <span class="md-ellipsis">
       
-        شروع کار {#getting-started}
+        شروع کار
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="شروع کار {#getting-started}">
+    <nav class="md-nav" aria-label="شروع کار">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
   <a href="#available-images" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ایمیج‌های موجود {#available-images}
+        ایمیج‌های موجود
       
     </span>
   </a>
@@ -3678,10 +3709,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#uv-installing-uv" class="md-nav__link">
+  <a href="#installing-uv" class="md-nav__link">
     <span class="md-ellipsis">
       
-        نصب uv {#installing-uv}
+        نصب uv
       
     </span>
   </a>
@@ -3689,10 +3720,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#project-installing-a-project" class="md-nav__link">
+  <a href="#installing-a-project" class="md-nav__link">
     <span class="md-ellipsis">
       
-        نصب یک project {#installing-a-project}
+        نصب یک project
       
     </span>
   </a>
@@ -3700,10 +3731,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#environment-using-the-environment" class="md-nav__link">
+  <a href="#using-the-environment" class="md-nav__link">
     <span class="md-ellipsis">
       
-        استفاده از environment {#using-the-environment}
+        استفاده از environment
       
     </span>
   </a>
@@ -3711,10 +3742,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#tool-using-installed-tools" class="md-nav__link">
+  <a href="#using-installed-tools" class="md-nav__link">
     <span class="md-ellipsis">
       
-        استفاده از toolهای نصب‌شده {#using-installed-tools}
+        استفاده از toolهای نصب‌شده
       
     </span>
   </a>
@@ -3730,19 +3761,19 @@
   <a href="#developing-in-a-container" class="md-nav__link">
     <span class="md-ellipsis">
       
-        توسعه در یک کانتینر {#developing-in-a-container}
+        توسعه در یک کانتینر
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="توسعه در یک کانتینر {#developing-in-a-container}">
+    <nav class="md-nav" aria-label="توسعه در یک کانتینر">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#mount-project-docker-run-mounting-the-project-with-docker-run" class="md-nav__link">
+  <a href="#mounting-the-project-with-docker-run" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mount کردن project با docker run {#mounting-the-project-with-docker-run}
+        Mount کردن project با docker run
       
     </span>
   </a>
@@ -3750,10 +3781,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#watch-docker-compose-configuring-watch-with-docker-compose" class="md-nav__link">
+  <a href="#configuring-watch-with-docker-compose" class="md-nav__link">
     <span class="md-ellipsis">
       
-        پیکربندی watch با docker compose {#configuring-watch-with-docker-compose}
+        پیکربندی watch با docker compose
       
     </span>
   </a>
@@ -3769,19 +3800,19 @@
   <a href="#optimizations" class="md-nav__link">
     <span class="md-ellipsis">
       
-        بهینه‌سازی‌ها {#optimizations}
+        بهینه‌سازی‌ها
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="بهینه‌سازی‌ها {#optimizations}">
+    <nav class="md-nav" aria-label="بهینه‌سازی‌ها">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#compile-bytecode-compiling-bytecode" class="md-nav__link">
+  <a href="#compiling-bytecode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Compile کردن bytecode {#compiling-bytecode}
+        Compile کردن bytecode
       
     </span>
   </a>
@@ -3789,10 +3820,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#caching-caching" class="md-nav__link">
+  <a href="#caching" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Caching {#caching}
+        Caching
       
     </span>
   </a>
@@ -3800,22 +3831,22 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#layer-intermediate-layers" class="md-nav__link">
+  <a href="#intermediate-layers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Layerهای میانی {#intermediate-layers}
+        Layerهای میانی
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Layerهای میانی {#intermediate-layers}">
+    <nav class="md-nav" aria-label="Layerهای میانی">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#layer-workspace-intermediate-layers-in-workspaces" class="md-nav__link">
+  <a href="#intermediate-layers-in-workspaces" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Layerهای میانی در workspaceها {#intermediate-layers-in-workspaces}
+        Layerهای میانی در workspaceها
       
     </span>
   </a>
@@ -3828,10 +3859,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#non-editable-non-editable-installs" class="md-nav__link">
+  <a href="#non-editable-installs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        نصب‌های non-editable {#non-editable-installs}
+        نصب‌های non-editable
       
     </span>
   </a>
@@ -3839,60 +3870,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#uv-using-uv-temporarily" class="md-nav__link">
+  <a href="#using-uv-temporarily" class="md-nav__link">
     <span class="md-ellipsis">
       
-        استفاده موقت از uv {#using-uv-temporarily}
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#interface-pip-using-the-pip-interface" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        استفاده از interface مربوط به pip {#using-the-pip-interface}
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="استفاده از interface مربوط به pip {#using-the-pip-interface}">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#package-installing-a-package" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        نصب یک package {#installing-a-package}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#requirements-installing-requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        نصب requirements {#installing-requirements}
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#project-installing-a-project-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        نصب یک project {#installing-a-project-1}
+        استفاده موقت از uv
       
     </span>
   </a>
@@ -3905,10 +3886,60 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#provenance-image-verifying-image-provenance" class="md-nav__link">
+  <a href="#using-the-pip-interface" class="md-nav__link">
     <span class="md-ellipsis">
       
-        بررسی provenance مربوط به image {#verifying-image-provenance}
+        استفاده از interface مربوط به pip
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="استفاده از interface مربوط به pip">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installing-a-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب یک package
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-a-project-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب یک project
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verifying-image-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        بررسی provenance مربوط به image
       
     </span>
   </a>
@@ -3926,14 +3957,83 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="هدایت" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    معرفی
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    راهنماها
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    یکپارچه‌سازی‌ها
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
 
 
+  
+  
 
-<h1 id="uv-docker-using-uv-in-docker">استفاده از uv در Docker {#using-uv-in-docker}</h1>
-<h2 id="getting-started">شروع کار {#getting-started}</h2>
+
+<h1 id="using-uv-in-docker"><a class="toclink" href="#using-uv-in-docker">استفاده از uv در Docker</a></h1>
+<h2 id="getting-started"><a class="toclink" href="#getting-started">شروع کار</a></h2>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>برای نمونه‌ای از بهترین روش‌ها هنگام استفاده از uv برای build کردن یک برنامه در Docker، به
@@ -3945,9 +4045,9 @@ project مربوط به <a href="https://github.com/astral-sh/uv-docker-example"
 از ایمیج‌های پایهٔ محبوب را که برای استفاده از uv در یک کانتینر مفیدند. ایمیج‌های distroless چیزی جز
 باینری‌های uv ندارند. در مقابل، ایمیج‌های مشتق‌شده شامل یک سیستم‌عامل با uv از پیش نصب‌شده‌اند.</p>
 <p>به‌عنوان مثال، برای اجرای uv در یک کانتینر با استفاده از یک ایمیج مبتنی بر Debian:</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>ghcr.io/astral-sh/uv:debian<span class="w"> </span>uv<span class="w"> </span>--help
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>ghcr.io/astral-sh/uv:debian<span class="w"> </span>uv<span class="w"> </span>--help
 </code></pre></div>
-<h3 id="available-images">ایمیج‌های موجود {#available-images}</h3>
+<h3 id="available-images"><a class="toclink" href="#available-images">ایمیج‌های موجود</a></h3>
 <p>ایمیج‌های distroless زیر در دسترس‌اند:</p>
 <ul>
 <li><code>ghcr.io/astral-sh/uv:latest</code></li>
@@ -4035,53 +4135,53 @@ project مربوط به <a href="https://github.com/astral-sh/uv-docker-example"
 تنظیم می‌کند تا <code>uv tool install</code> با کاربر پیش‌فرض، مطابق انتظار کار کند.</p>
 <p>برای جزئیات بیشتر، به صفحهٔ <a href="https://github.com/astral-sh/uv/pkgs/container/uv">GitHub Container</a>
 مراجعه کنید.</p>
-<h3 id="uv-installing-uv">نصب uv {#installing-uv}</h3>
+<h3 id="installing-uv"><a class="toclink" href="#installing-uv">نصب uv</a></h3>
 <p>از یکی از ایمیج‌های بالا با uv از پیش نصب‌شده استفاده کنید، یا uv را با کپی‌کردن باینری از ایمیج
 رسمی distroless مربوط به Docker نصب کنید:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim-trixie</span>
-<span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv:latest<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim-trixie</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv:latest<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
 </code></pre></div>
 <p>یا با نصب‌کننده:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim-trixie</span>
-
-<span class="c"># The installer requires curl (and certificates) to download the release archive</span>
-<span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--no-install-recommends<span class="w"> </span>curl<span class="w"> </span>ca-certificates
-
-<span class="c"># Download the latest installer</span>
-<span class="k">ADD</span><span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span>/uv-installer.sh
-
-<span class="c"># Run the installer then remove it</span>
-<span class="k">RUN</span><span class="w"> </span>sh<span class="w"> </span>/uv-installer.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>/uv-installer.sh
-
-<span class="c"># Ensure the installed binary is on the `PATH`</span>
-<span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/root/.local/bin/:</span><span class="nv">$PATH</span><span class="s2">"</span>
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim-trixie</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c"># The installer requires curl (and certificates) to download the release archive</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--no-install-recommends<span class="w"> </span>curl<span class="w"> </span>ca-certificates
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c"># Download the latest installer</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">ADD</span><span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span>/uv-installer.sh
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c"># Run the installer then remove it</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="k">RUN</span><span class="w"> </span>sh<span class="w"> </span>/uv-installer.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>/uv-installer.sh
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="c"># Ensure the installed binary is on the `PATH`</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/root/.local/bin/:</span><span class="nv">$PATH</span><span class="s2">"</span>
 </code></pre></div>
 <p>توجه کنید که این روش به در دسترس بودن <code>curl</code> نیاز دارد.</p>
 <p>در هر دو حالت، بهترین روش این است که به یک نسخهٔ مشخص از uv پین کنید، مثلاً با:</p>
-<div class="highlight"><pre><span></span><code><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv:0.13.9<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv:0.13.9<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>با اینکه مثال Dockerfile در بالا به یک tag مشخص پین می‌کند، می‌توان به یک SHA256 مشخص هم پین
 کرد. پین‌کردن یک SHA256 مشخص در environmentهایی که به buildهای قابل بازتولید نیاز دارند، بهترین
 روش محسوب می‌شود، زیرا tagها می‌توانند روی SHAهای commit مختلف جابه‌جا شوند.</p>
-<div class="highlight"><pre><span></span><code><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
 </code></pre></div>
 </div>
 <p>یا با نصب‌کننده:</p>
-<div class="highlight"><pre><span></span><code><span class="k">ADD</span><span class="w"> </span>https://astral.sh/uv/0.13.9/install.sh<span class="w"> </span>/uv-installer.sh
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">ADD</span><span class="w"> </span>https://astral.sh/uv/0.13.9/install.sh<span class="w"> </span>/uv-installer.sh
 </code></pre></div>
-<h3 id="project-installing-a-project">نصب یک project {#installing-a-project}</h3>
+<h3 id="installing-a-project"><a class="toclink" href="#installing-a-project">نصب یک project</a></h3>
 <p>اگر از uv برای مدیریت project خود استفاده می‌کنید، می‌توانید آن را در ایمیج کپی کنید و نصب کنید:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="c"># Copy the project into the image</span>
-<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
-
-<span class="c"># Disable development dependencies</span>
-<span class="k">ENV</span><span class="w"> </span><span class="nv">UV_NO_DEV</span><span class="o">=</span><span class="m">1</span>
-
-<span class="c"># Sync the project into a new environment, asserting the lockfile is up to date</span>
-<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
-<span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c"># Copy the project into the image</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c"># Disable development dependencies</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_NO_DEV</span><span class="o">=</span><span class="m">1</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c"># Sync the project into a new environment, asserting the lockfile is up to date</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked
 </code></pre></div>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
@@ -4090,8 +4190,8 @@ project مربوط به <a href="https://github.com/astral-sh/uv-docker-example"
 مربوط به project به platform محلی شما وابسته است و باید از صفر در ایمیج ساخته شود.</p>
 </div>
 <p>سپس، برای شروع برنامهٔ خود به‌صورت پیش‌فرض:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="c"># Presuming there is a `my_app` command provided by the project</span>
-<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"uv"</span><span class="p">,</span><span class="w"> </span><span class="s2">"run"</span><span class="p">,</span><span class="w"> </span><span class="s2">"my_app"</span><span class="p">]</span>
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c"># Presuming there is a `my_app` command provided by the project</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"uv"</span><span class="p">,</span><span class="w"> </span><span class="s2">"run"</span><span class="p">,</span><span class="w"> </span><span class="s2">"my_app"</span><span class="p">]</span>
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -4100,13 +4200,13 @@ dependencyها و خود project را جدا می‌کنند تا زمان build
 </div>
 <p>یک مثال کامل را در
 <a href="https://github.com/astral-sh/uv-docker-example/blob/main/Dockerfile">project مربوط به <code>uv-docker-example</code></a> ببینید.</p>
-<h3 id="environment-using-the-environment">استفاده از environment {#using-the-environment}</h3>
+<h3 id="using-the-environment"><a class="toclink" href="#using-the-environment">استفاده از environment</a></h3>
 <p>وقتی project نصب شد، می‌توانید یا virtual environment مربوط به project را با قرار دادن پوشهٔ
 باینری آن در ابتدای مسیر، <em>فعال</em> کنید:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/app/.venv/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/app/.venv/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
 </code></pre></div>
 <p>یا می‌توانید برای هر دستوری که به environment نیاز دارد، از <code>uv run</code> استفاده کنید:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>some_script.py
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>some_script.py
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -4115,40 +4215,40 @@ dependencyها و خود project را جدا می‌کنند تا زمان build
 پیش از sync کردن تنظیم کرد تا در system environment مربوط به Python نصب شود و فعال‌سازی
 environment به‌طور کامل نادیده گرفته شود.</p>
 </div>
-<h3 id="tool-using-installed-tools">استفاده از toolهای نصب‌شده {#using-installed-tools}</h3>
+<h3 id="using-installed-tools"><a class="toclink" href="#using-installed-tools">استفاده از toolهای نصب‌شده</a></h3>
 <p>برای استفاده از toolهای نصب‌شده، مطمئن شوید <a href="../../../concepts/tools/#tool-executables">پوشهٔ bin مربوط به tool</a> در مسیر قرار دارد:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span>/root/.local/bin:<span class="nv">$PATH</span>
-<span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>cowsay
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span>/root/.local/bin:<span class="nv">$PATH</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>cowsay
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span><span class="k">$(</span>docker<span class="w"> </span>build<span class="w"> </span>-q<span class="w"> </span>.<span class="k">)</span><span class="w"> </span>/bin/bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"cowsay -t hello"</span>
-<span class="go">  _____</span>
-<span class="go">| hello |</span>
-<span class="go">  =====</span>
-<span class="go">     \</span>
-<span class="go">      \</span>
-<span class="go">        ^__^</span>
-<span class="go">        (oo)\_______</span>
-<span class="go">        (__)\       )\/\</span>
-<span class="go">            ||----w |</span>
-<span class="go">            ||     ||</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span><span class="k">$(</span>docker<span class="w"> </span>build<span class="w"> </span>-q<span class="w"> </span>.<span class="k">)</span><span class="w"> </span>/bin/bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"cowsay -t hello"</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="go">  _____</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="go">| hello |</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="go">  =====</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="go">     \</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="go">      \</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="go">        ^__^</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="go">        (oo)\_______</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="go">        (__)\       )\/\</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="go">            ||----w |</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="go">            ||     ||</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>مکان پوشهٔ bin مربوط به tool را می‌توان با اجرای دستور <code>uv tool dir --bin</code> در کانتینر تعیین
 کرد.</p>
 <p>به‌جای آن، می‌توان آن را روی یک مکان ثابت تنظیم کرد:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_TOOL_BIN_DIR</span><span class="o">=</span>/opt/uv-bin/
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_TOOL_BIN_DIR</span><span class="o">=</span>/opt/uv-bin/
 </code></pre></div>
 </div>
-<h2 id="developing-in-a-container">توسعه در یک کانتینر {#developing-in-a-container}</h2>
+<h2 id="developing-in-a-container"><a class="toclink" href="#developing-in-a-container">توسعه در یک کانتینر</a></h2>
 <p>هنگام توسعه، mount کردن پوشهٔ project در یک کانتینر مفید است. با این راه‌اندازی، تغییرات project
 می‌تواند بلافاصله و بدون rebuild کردن ایمیج، در یک سرویس کانتینری‌شده منعکس شود. با این حال، مهم
 است که virtual environment مربوط به project (<code>.venv</code>) را در mount نگنجانید، زیرا virtual environment
 به platform وابسته است و باید همان نسخه‌ای که برای ایمیج ساخته شده است، نگه داشته شود.</p>
-<h3 id="mount-project-docker-run-mounting-the-project-with-docker-run">Mount کردن project با <code>docker run</code> {#mounting-the-project-with-docker-run}</h3>
+<h3 id="mounting-the-project-with-docker-run"><a class="toclink" href="#mounting-the-project-with-docker-run">Mount کردن project با <code>docker run</code></a></h3>
 <p>project را (در پوشهٔ کاری) با یک <a href="https://docs.docker.com/engine/storage/#volumes">volume ناشناس</a>
 به <code>/app</code> bind mount کنید، در حالی که پوشهٔ <code>.venv</code> حفظ می‌شود:</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--volume<span class="w"> </span>.:/app<span class="w"> </span>--volume<span class="w"> </span>/app/.venv<span class="w"> </span><span class="o">[</span>...<span class="o">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="gp">$ </span>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--volume<span class="w"> </span>.:/app<span class="w"> </span>--volume<span class="w"> </span>/app/.venv<span class="w"> </span><span class="o">[</span>...<span class="o">]</span>
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -4157,7 +4257,7 @@ environment به‌طور کامل نادیده گرفته شود.</p>
 </div>
 <p>یک مثال کامل را در
 <a href="https://github.com/astral-sh/uv-docker-example/blob/main/run.sh">project مربوط به <code>uv-docker-example</code></a> ببینید.</p>
-<h3 id="watch-docker-compose-configuring-watch-with-docker-compose">پیکربندی <code>watch</code> با <code>docker compose</code> {#configuring-watch-with-docker-compose}</h3>
+<h3 id="configuring-watch-with-docker-compose"><a class="toclink" href="#configuring-watch-with-docker-compose">پیکربندی <code>watch</code> با <code>docker compose</code></a></h3>
 <p>هنگام استفاده از Docker compose، toolهای پیچیده‌تری برای توسعهٔ کانتینر در دسترس‌اند. گزینهٔ
 <a href="https://docs.docker.com/compose/file-watch/#compose-watch-versus-bind-mounts"><code>watch</code></a> نسبت به
 bind mount، دانه‌بندی بیشتری فراهم می‌کند و از تحریک به‌روزرسانی‌های سرویس کانتینری‌شده هنگام تغییر
@@ -4171,42 +4271,42 @@ bind mount، دانه‌بندی بیشتری فراهم می‌کند و از �
 <a href="https://docs.docker.com/compose/compose-application-model/#the-compose-file">فایل Docker compose</a>
 خود پیکربندی کنید تا پوشهٔ project را بدون sync کردن virtual environment مربوط به project، mount
 کند و وقتی پیکربندی تغییر می‌کند، ایمیج را rebuild کند:</p>
-<div class="highlight"><span class="filename">compose.yaml</span><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">example</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
-
-<span class="w">    </span><span class="c1"># ...</span>
-
-<span class="w">    </span><span class="nt">develop</span><span class="p">:</span>
-<span class="w">      </span><span class="c1"># Create a `watch` configuration to update the app</span>
-<span class="w">      </span><span class="c1">#</span>
-<span class="w">      </span><span class="nt">watch</span><span class="p">:</span>
-<span class="w">        </span><span class="c1"># Sync the working directory with the `/app` directory in the container</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sync</span>
-<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
-<span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/app</span>
-<span class="w">          </span><span class="c1"># Exclude the project virtual environment</span>
-<span class="w">          </span><span class="nt">ignore</span><span class="p">:</span>
-<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.venv/</span>
-
-<span class="w">        </span><span class="c1"># Rebuild the image on changes to the `pyproject.toml`</span>
-<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rebuild</span>
-<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pyproject.toml</span>
+<div class="highlight"><span class="filename">compose.yaml</span><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">services</span><span class="p">:</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">example</span><span class="p">:</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="c1"># ...</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span><span class="nt">develop</span><span class="p">:</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">      </span><span class="c1"># Create a `watch` configuration to update the app</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">      </span><span class="c1">#</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">      </span><span class="nt">watch</span><span class="p">:</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">        </span><span class="c1"># Sync the working directory with the `/app` directory in the container</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sync</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="w">          </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/app</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="w">          </span><span class="c1"># Exclude the project virtual environment</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="w">          </span><span class="nt">ignore</span><span class="p">:</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.venv/</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="w">        </span><span class="c1"># Rebuild the image on changes to the `pyproject.toml`</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">action</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rebuild</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pyproject.toml</span>
 </code></pre></div>
 <p>سپس، برای اجرای کانتینر با راه‌اندازی توسعه، دستور <code>docker compose watch</code> را اجرا کنید.</p>
 <p>یک مثال کامل را در
 <a href="https://github.com/astral-sh/uv-docker-example/blob/main/compose.yml">project مربوط به <code>uv-docker-example</code></a> ببینید.</p>
-<h2 id="optimizations">بهینه‌سازی‌ها {#optimizations}</h2>
-<h3 id="compile-bytecode-compiling-bytecode">Compile کردن bytecode {#compiling-bytecode}</h3>
+<h2 id="optimizations"><a class="toclink" href="#optimizations">بهینه‌سازی‌ها</a></h2>
+<h3 id="compiling-bytecode"><a class="toclink" href="#compiling-bytecode">Compile کردن bytecode</a></h3>
 <p>Compile کردن فایل‌های منبع Python به bytecode معمولاً برای ایمیج‌های production مطلوب است، زیرا
 تمایل دارد زمان startup را بهبود دهد (به بهای افزایش زمان نصب و اندازهٔ ایمیج).</p>
 <p>برای فعال‌کردن compile کردن bytecode، از فلگ <code>--compile-bytecode</code> استفاده کنید:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span>--compile-bytecode
-<span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--compile-bytecode
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span>--compile-bytecode
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>sync<span class="w"> </span>--compile-bytecode
 </code></pre></div>
 <p>به‌جای آن، می‌توانید environment variable مربوط به <code>UV_COMPILE_BYTECODE</code> را تنظیم کنید تا مطمئن
 شوید همهٔ دستورها در Dockerfile، bytecode را compile می‌کنند:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_COMPILE_BYTECODE</span><span class="o">=</span><span class="m">1</span>
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_COMPILE_BYTECODE</span><span class="o">=</span><span class="m">1</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -4215,13 +4315,13 @@ bind mount، دانه‌بندی بیشتری فراهم می‌کند و از �
 آیا کتابخانهٔ استاندارد از پیش compile شده است یا نه. برای مثال، ایمیج رسمی <code>python</code> کتابخانهٔ
 استاندارد compile‌شده نخواهد داشت.</p>
 </div>
-<h3 id="caching-caching">Caching {#caching}</h3>
+<h3 id="caching"><a class="toclink" href="#caching">Caching</a></h3>
 <p>می‌توان از یک <a href="https://docs.docker.com/build/guide/mounts/#add-a-cache-mount">cache mount</a> برای
 بهبود عملکرد در buildها استفاده کرد:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_LINK_MODE</span><span class="o">=</span>copy
-
-<span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>uv<span class="w"> </span>sync
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_LINK_MODE</span><span class="o">=</span>copy
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span>uv<span class="w"> </span>sync
 </code></pre></div>
 <p>تغییر <a href="../../reference/settings.md#link-mode"><code>UV_LINK_MODE</code></a> هشدارها دربارهٔ ناتوانی در link کردن
 فایل‌ها را ساکت می‌کند، زیرا cache و هدف sync روی file systemهای جداگانه قرار دارند.</p>
@@ -4229,42 +4329,42 @@ bind mount، دانه‌بندی بیشتری فراهم می‌کند و از �
 ایمیج را کاهش داد.</p>
 <p>به‌طور پیش‌فرض، نصب‌های مدیریت‌شدهٔ Python پیش از نصب، cache نمی‌شوند. تنظیم <code>UV_PYTHON_CACHE_DIR</code>
 را می‌توان در ترکیب با یک cache mount استفاده کرد:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_PYTHON_CACHE_DIR</span><span class="o">=</span>/root/.cache/uv/python
-
-<span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>uv<span class="w"> </span>python<span class="w"> </span>install
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_PYTHON_CACHE_DIR</span><span class="o">=</span>/root/.cache/uv/python
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">    </span>uv<span class="w"> </span>python<span class="w"> </span>install
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>مکان پوشهٔ cache را می‌توان با اجرای دستور <code>uv cache dir</code> در کانتینر تعیین کرد.</p>
 <p>به‌جای آن، cache را می‌توان روی یک مکان ثابت تنظیم کرد:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_CACHE_DIR</span><span class="o">=</span>/opt/uv-cache/
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_CACHE_DIR</span><span class="o">=</span>/opt/uv-cache/
 </code></pre></div>
 </div>
-<h3 id="layer-intermediate-layers">Layerهای میانی {#intermediate-layers}</h3>
+<h3 id="intermediate-layers"><a class="toclink" href="#intermediate-layers">Layerهای میانی</a></h3>
 <p>اگر از uv برای مدیریت project خود استفاده می‌کنید، می‌توانید با انتقال نصب dependencyهای transitive
 به layer خودش، از طریق گزینه‌های <code>--no-install</code>، زمان build را بهبود دهید.</p>
 <p>دستور <code>uv sync --no-install-project</code>، dependencyهای project را نصب می‌کند، اما خود project را نصب
 نمی‌کند. از آنجا که project به‌طور مکرر تغییر می‌کند، اما dependencyهای آن معمولاً ثابت‌اند، این کار
 می‌تواند صرفه‌جویی زمانی زیادی داشته باشد.</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="c"># Install uv</span>
-<span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
-<span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv:latest<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
-
-<span class="c"># Change the working directory to the `app` directory</span>
-<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
-
-<span class="c"># Install dependencies</span>
-<span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>bind,source<span class="o">=</span>uv.lock,target<span class="o">=</span>uv.lock<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--no-install-project
-
-<span class="c"># Copy the project into the image</span>
-<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
-
-<span class="c"># Sync the project</span>
-<span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c"># Install uv</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv:latest<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="c"># Change the working directory to the `app` directory</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="c"># Install dependencies</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">    </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>bind,source<span class="o">=</span>uv.lock,target<span class="o">=</span>uv.lock<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--no-install-project
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="c"># Copy the project into the image</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
+<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="c"># Sync the project</span>
+<a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a><span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked
 </code></pre></div>
 <p>توجه کنید که فقط فایل <code>uv.lock</code> برای اولین sync، mount می‌شود. فایل <code>pyproject.toml</code> و
 <em>محتوای</em> project، پیش از دستور نهایی <code>uv sync</code> در ایمیج کپی می‌شوند.</p>
@@ -4273,30 +4373,30 @@ bind mount، دانه‌بندی بیشتری فراهم می‌کند و از �
 <p>اگر می‌خواهید packageهای مشخص دیگری را از sync حذف کنید، از
 <code>--no-install-package &lt;name&gt;</code> استفاده کنید.</p>
 </div>
-<h4 id="layer-workspace-intermediate-layers-in-workspaces">Layerهای میانی در workspaceها {#intermediate-layers-in-workspaces}</h4>
+<h4 id="intermediate-layers-in-workspaces"><a class="toclink" href="#intermediate-layers-in-workspaces">Layerهای میانی در workspaceها</a></h4>
 <p>اگر از یک <a href="../../../concepts/projects/workspaces/">workspace</a> استفاده می‌کنید، از فلگ
 <code>--no-install-workspace</code> استفاده کنید تا project <em>و</em> همهٔ memberهای workspace را از sync اولیه
 حذف کنید:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="c"># Install uv</span>
-<span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
-<span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv:latest<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
-
-<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
-
-<span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>bind,source<span class="o">=</span>uv.lock,target<span class="o">=</span>uv.lock<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--no-install-workspace
-
-<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
-
-<span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c"># Install uv</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv:latest<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">    </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>bind,source<span class="o">=</span>uv.lock,target<span class="o">=</span>uv.lock<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--no-install-workspace
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked
 </code></pre></div>
 <p>uv نمی‌تواند بدون فایل‌های <code>pyproject.toml</code> مربوط به project و memberهای workspace، تأیید کند که
 فایل <code>uv.lock</code> به‌روز است، پس به‌جای <code>--locked</code> از <code>--frozen</code> استفاده می‌کنیم تا بررسی را در sync
 اولیه نادیده بگیریم. sync بعدی، پس از کپی‌شدن همهٔ memberهای workspace، همچنان می‌تواند از
 <code>--locked</code> استفاده کند و بررسی می‌کند که lockfile برای همهٔ memberهای workspace درست است.</p>
-<h3 id="non-editable-non-editable-installs">نصب‌های non-editable {#non-editable-installs}</h3>
+<h3 id="non-editable-installs"><a class="toclink" href="#non-editable-installs">نصب‌های non-editable</a></h3>
 <p>به‌طور پیش‌فرض، uv، projectها و memberهای workspace را در حالت editable نصب می‌کند، به‌طوری که
 تغییرات کد منبع بلافاصله در environment منعکس می‌شوند.</p>
 <p>هر دو دستور <code>uv sync</code> و <code>uv run</code> یک فلگ <code>--no-editable</code> می‌پذیرند که به uv دستور می‌دهد project را
@@ -4305,115 +4405,115 @@ bind mount، دانه‌بندی بیشتری فراهم می‌کند و از �
 در virtual environment همگام‌شده از یک مرحله استفاده کرد، سپس فقط virtual environment (و نه کد
 منبع) را در ایمیج نهایی کپی کرد.</p>
 <p>برای مثال:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="c"># Install uv</span>
-<span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
-<span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv:latest<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
-
-<span class="c"># Use the system Python across both stages</span>
-<span class="k">ENV</span><span class="w"> </span><span class="nv">UV_PYTHON_DOWNLOADS</span><span class="o">=</span><span class="m">0</span>
-
-<span class="c"># Change the working directory to the `app` directory</span>
-<span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
-
-<span class="c"># Install dependencies</span>
-<span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>bind,source<span class="o">=</span>uv.lock,target<span class="o">=</span>uv.lock<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--no-install-project<span class="w"> </span>--no-editable
-
-<span class="c"># Copy the project into the intermediate image</span>
-<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
-
-<span class="c"># Sync the project</span>
-<span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--no-editable
-
-<span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
-
-<span class="c"># Copy the environment, but not the source code</span>
-<span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>builder<span class="w"> </span>/app/.venv<span class="w"> </span>/app/.venv
-
-<span class="c"># Run the application</span>
-<span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"/app/.venv/bin/hello"</span><span class="p">]</span>
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c"># Install uv</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>ghcr.io/astral-sh/uv:latest<span class="w"> </span>/uv<span class="w"> </span>/uvx<span class="w"> </span>/bin/
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="c"># Use the system Python across both stages</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_PYTHON_DOWNLOADS</span><span class="o">=</span><span class="m">0</span>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="c"># Change the working directory to the `app` directory</span>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="c"># Install dependencies</span>
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="w">    </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>bind,source<span class="o">=</span>uv.lock,target<span class="o">=</span>uv.lock<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--frozen<span class="w"> </span>--no-install-project<span class="w"> </span>--no-editable
+<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a>
+<a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a><span class="c"># Copy the project into the intermediate image</span>
+<a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a><span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>/app
+<a id="__codelineno-22-18" name="__codelineno-22-18" href="#__codelineno-22-18"></a>
+<a id="__codelineno-22-19" name="__codelineno-22-19" href="#__codelineno-22-19"></a><span class="c"># Sync the project</span>
+<a id="__codelineno-22-20" name="__codelineno-22-20" href="#__codelineno-22-20"></a><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">type</span><span class="o">=</span>cache,target<span class="o">=</span>/root/.cache/uv<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-22-21" name="__codelineno-22-21" href="#__codelineno-22-21"></a><span class="w">    </span>uv<span class="w"> </span>sync<span class="w"> </span>--locked<span class="w"> </span>--no-editable
+<a id="__codelineno-22-22" name="__codelineno-22-22" href="#__codelineno-22-22"></a>
+<a id="__codelineno-22-23" name="__codelineno-22-23" href="#__codelineno-22-23"></a><span class="k">FROM</span><span class="w"> </span><span class="s">python:3.12-slim</span>
+<a id="__codelineno-22-24" name="__codelineno-22-24" href="#__codelineno-22-24"></a>
+<a id="__codelineno-22-25" name="__codelineno-22-25" href="#__codelineno-22-25"></a><span class="c"># Copy the environment, but not the source code</span>
+<a id="__codelineno-22-26" name="__codelineno-22-26" href="#__codelineno-22-26"></a><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>builder<span class="w"> </span>/app/.venv<span class="w"> </span>/app/.venv
+<a id="__codelineno-22-27" name="__codelineno-22-27" href="#__codelineno-22-27"></a>
+<a id="__codelineno-22-28" name="__codelineno-22-28" href="#__codelineno-22-28"></a><span class="c"># Run the application</span>
+<a id="__codelineno-22-29" name="__codelineno-22-29" href="#__codelineno-22-29"></a><span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">"/app/.venv/bin/hello"</span><span class="p">]</span>
 </code></pre></div>
-<h3 id="uv-using-uv-temporarily">استفاده موقت از uv {#using-uv-temporarily}</h3>
+<h3 id="using-uv-temporarily"><a class="toclink" href="#using-uv-temporarily">استفاده موقت از uv</a></h3>
 <p>اگر در ایمیج نهایی به uv نیاز نیست، می‌توان باینری را در هر فراخوانی mount کرد:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">from</span><span class="o">=</span>ghcr.io/astral-sh/uv,source<span class="o">=</span>/uv,target<span class="o">=</span>/bin/uv<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>uv<span class="w"> </span>sync
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">RUN</span><span class="w"> </span>--mount<span class="o">=</span><span class="nv">from</span><span class="o">=</span>ghcr.io/astral-sh/uv,source<span class="o">=</span>/uv,target<span class="o">=</span>/bin/uv<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span>uv<span class="w"> </span>sync
 </code></pre></div>
-<h2 id="interface-pip-using-the-pip-interface">استفاده از interface مربوط به pip {#using-the-pip-interface}</h2>
-<h3 id="package-installing-a-package">نصب یک package {#installing-a-package}</h3>
+<h2 id="using-the-pip-interface"><a class="toclink" href="#using-the-pip-interface">استفاده از interface مربوط به pip</a></h2>
+<h3 id="installing-a-package"><a class="toclink" href="#installing-a-package">نصب یک package</a></h3>
 <p>استفاده از system environment مربوط به Python در این context امن است، زیرا کانتینر از پیش ایزوله
 شده است. می‌توان از فلگ <code>--system</code> برای نصب در system environment استفاده کرد:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--system<span class="w"> </span>ruff
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--system<span class="w"> </span>ruff
 </code></pre></div>
 <p>برای استفاده پیش‌فرض از system environment مربوط به Python، متغیر <code>UV_SYSTEM_PYTHON</code> را تنظیم
 کنید:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_SYSTEM_PYTHON</span><span class="o">=</span><span class="m">1</span>
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">UV_SYSTEM_PYTHON</span><span class="o">=</span><span class="m">1</span>
 </code></pre></div>
 <p>به‌جای آن، می‌توان یک virtual environment ساخت و آن را فعال کرد:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>venv<span class="w"> </span>/opt/venv
-<span class="c"># Use the virtual environment automatically</span>
-<span class="k">ENV</span><span class="w"> </span><span class="nv">VIRTUAL_ENV</span><span class="o">=</span>/opt/venv
-<span class="c"># Place entry points in the environment at the front of the path</span>
-<span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/opt/venv/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>venv<span class="w"> </span>/opt/venv
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="c"># Use the virtual environment automatically</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">VIRTUAL_ENV</span><span class="o">=</span>/opt/venv
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="c"># Place entry points in the environment at the front of the path</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/opt/venv/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
 </code></pre></div>
 <p>هنگام استفاده از یک virtual environment، فلگ <code>--system</code> باید از فراخوانی‌های uv حذف شود:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>ruff
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>ruff
 </code></pre></div>
-<h3 id="requirements-installing-requirements">نصب requirements {#installing-requirements}</h3>
+<h3 id="installing-requirements"><a class="toclink" href="#installing-requirements">نصب requirements</a></h3>
 <p>برای نصب فایل‌های requirements، آن‌ها را در کانتینر کپی کنید:</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">COPY</span><span class="w"> </span>requirements.txt<span class="w"> </span>.
-<span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">COPY</span><span class="w"> </span>requirements.txt<span class="w"> </span>.
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
 </code></pre></div>
-<h3 id="project-installing-a-project-1">نصب یک project {#installing-a-project-1}</h3>
+<h3 id="installing-a-project-1"><a class="toclink" href="#installing-a-project-1">نصب یک project</a></h3>
 <p>هنگام نصب یک project در کنار requirements، بهترین روش این است که کپی‌کردن requirements را از بقیهٔ
 کد منبع جدا کنید. این کار به dependencyهای project (که اغلب تغییر نمی‌کنند) امکان می‌دهد جداگانه از
 خود project (که خیلی مکرر تغییر می‌کند) در cache نگه داشته شوند.</p>
-<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><span class="k">COPY</span><span class="w"> </span>pyproject.toml<span class="w"> </span>.
-<span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>pyproject.toml
-<span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
-<span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+<div class="highlight"><span class="filename">Dockerfile</span><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">COPY</span><span class="w"> </span>pyproject.toml<span class="w"> </span>.
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>pyproject.toml
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="k">RUN</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 </code></pre></div>
-<h2 id="provenance-image-verifying-image-provenance">بررسی provenance مربوط به image {#verifying-image-provenance}</h2>
+<h2 id="verifying-image-provenance"><a class="toclink" href="#verifying-image-provenance">بررسی provenance مربوط به image</a></h2>
 <p>ایمیج‌های Docker در طول فرایند build امضا می‌شوند تا اثباتی از منشأ آن‌ها ارائه دهند. می‌توان از
 این attestationها برای بررسی اینکه یک image از یک کانال رسمی تولید شده است، استفاده کرد.</p>
 <p>برای مثال، می‌توانید attestationها را با
 <a href="https://cli.github.com/">ابزار GitHub CLI با نام <code>gh</code></a> بررسی کنید:</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>gh<span class="w"> </span>attestation<span class="w"> </span>verify<span class="w"> </span>--owner<span class="w"> </span>astral-sh<span class="w"> </span>oci://ghcr.io/astral-sh/uv:latest
-<span class="go">Loaded digest sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx for oci://ghcr.io/astral-sh/uv:latest</span>
-<span class="go">Loaded 1 attestation from GitHub API</span>
-
-<span class="go">The following policy criteria will be enforced:</span>
-<span class="go">- OIDC Issuer must match:................... https://token.actions.githubusercontent.com</span>
-<span class="go">- Source Repository Owner URI must match:... https://github.com/astral-sh</span>
-<span class="go">- Predicate type must match:................ https://slsa.dev/provenance/v1</span>
-<span class="go">- Subject Alternative Name must match regex: (?i)^https://github.com/astral-sh/</span>
-
-<span class="go">✓ Verification succeeded!</span>
-
-<span class="go">sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was attested by:</span>
-<span class="go">REPO          PREDICATE_TYPE                  WORKFLOW</span>
-<span class="go">astral-sh/uv  https://slsa.dev/provenance/v1  .github/workflows/build-docker.yml@refs/heads/main</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="gp">$ </span>gh<span class="w"> </span>attestation<span class="w"> </span>verify<span class="w"> </span>--owner<span class="w"> </span>astral-sh<span class="w"> </span>oci://ghcr.io/astral-sh/uv:latest
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="go">Loaded digest sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx for oci://ghcr.io/astral-sh/uv:latest</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="go">Loaded 1 attestation from GitHub API</span>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>
+<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="go">The following policy criteria will be enforced:</span>
+<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="go">- OIDC Issuer must match:................... https://token.actions.githubusercontent.com</span>
+<a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="go">- Source Repository Owner URI must match:... https://github.com/astral-sh</span>
+<a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="go">- Predicate type must match:................ https://slsa.dev/provenance/v1</span>
+<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="go">- Subject Alternative Name must match regex: (?i)^https://github.com/astral-sh/</span>
+<a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a>
+<a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="go">✓ Verification succeeded!</span>
+<a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a>
+<a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="go">sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx was attested by:</span>
+<a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a><span class="go">REPO          PREDICATE_TYPE                  WORKFLOW</span>
+<a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a><span class="go">astral-sh/uv  https://slsa.dev/provenance/v1  .github/workflows/build-docker.yml@refs/heads/main</span>
 </code></pre></div>
 <p>این به شما می‌گوید که ایمیج Docker مشخص توسط workflow رسمی مربوط به انتشار uv در GitHub ساخته شده
 و از آن زمان دست‌کاری نشده است.</p>
 <p>attestationهای GitHub بر <a href="https://www.sigstore.dev/">زیرساخت sigstore.dev</a> بنا شده‌اند. به همین
 دلیل می‌توانید از <a href="https://github.com/sigstore/cosign">دستور <code>cosign</code></a> هم برای بررسی blob مربوط به
 attestation در برابر manifest (چند platform) مربوط به <code>uv</code> استفاده کنید:</p>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span><span class="nv">REPO</span><span class="o">=</span>astral-sh/uv
-<span class="gp">$ </span>gh<span class="w"> </span>attestation<span class="w"> </span>download<span class="w"> </span>--repo<span class="w"> </span><span class="nv">$REPO</span><span class="w"> </span>oci://ghcr.io/<span class="si">${</span><span class="nv">REPO</span><span class="si">}</span>:latest
-<span class="go">Wrote attestations to file sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jsonl.</span>
-<span class="go">Any previous content has been overwritten</span>
-
-<span class="go">The trusted metadata is now available at sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jsonl</span>
-<span class="gp">$ </span>docker<span class="w"> </span>buildx<span class="w"> </span>imagetools<span class="w"> </span>inspect<span class="w"> </span>ghcr.io/<span class="si">${</span><span class="nv">REPO</span><span class="si">}</span>:latest<span class="w"> </span>--format<span class="w"> </span><span class="s2">"{{json .Manifest}}"</span><span class="w"> </span>&gt;<span class="w"> </span>manifest.json
-<span class="gp">$ </span>cosign<span class="w"> </span>verify-blob-attestation<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--new-bundle-format<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--bundle<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span>.digest<span class="w"> </span>manifest.json<span class="k">)</span><span class="s2">.jsonl"</span><span class="w">  </span><span class="se">\</span>
-<span class="w">    </span>--certificate-oidc-issuer<span class="o">=</span><span class="s2">"https://token.actions.githubusercontent.com"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--certificate-identity-regexp<span class="o">=</span><span class="s2">"^https://github\.com/</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/.*"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>&lt;<span class="o">(</span>jq<span class="w"> </span>-j<span class="w"> </span><span class="s1">'.|del(.digest,.size)'</span><span class="w"> </span>manifest.json<span class="o">)</span>
-<span class="go">Verified OK</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="gp">$ </span><span class="nv">REPO</span><span class="o">=</span>astral-sh/uv
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="gp">$ </span>gh<span class="w"> </span>attestation<span class="w"> </span>download<span class="w"> </span>--repo<span class="w"> </span><span class="nv">$REPO</span><span class="w"> </span>oci://ghcr.io/<span class="si">${</span><span class="nv">REPO</span><span class="si">}</span>:latest
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="go">Wrote attestations to file sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jsonl.</span>
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="go">Any previous content has been overwritten</span>
+<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>
+<a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="go">The trusted metadata is now available at sha256:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.jsonl</span>
+<a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="gp">$ </span>docker<span class="w"> </span>buildx<span class="w"> </span>imagetools<span class="w"> </span>inspect<span class="w"> </span>ghcr.io/<span class="si">${</span><span class="nv">REPO</span><span class="si">}</span>:latest<span class="w"> </span>--format<span class="w"> </span><span class="s2">"{{json .Manifest}}"</span><span class="w"> </span>&gt;<span class="w"> </span>manifest.json
+<a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a><span class="gp">$ </span>cosign<span class="w"> </span>verify-blob-attestation<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="w">    </span>--new-bundle-format<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a><span class="w">    </span>--bundle<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>jq<span class="w"> </span>-r<span class="w"> </span>.digest<span class="w"> </span>manifest.json<span class="k">)</span><span class="s2">.jsonl"</span><span class="w">  </span><span class="se">\</span>
+<a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="w">    </span>--certificate-oidc-issuer<span class="o">=</span><span class="s2">"https://token.actions.githubusercontent.com"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a><span class="w">    </span>--certificate-identity-regexp<span class="o">=</span><span class="s2">"^https://github\.com/</span><span class="si">${</span><span class="nv">REPO</span><span class="si">}</span><span class="s2">/.*"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a><span class="w">    </span>&lt;<span class="o">(</span>jq<span class="w"> </span>-j<span class="w"> </span><span class="s1">'.|del(.digest,.size)'</span><span class="w"> </span>manifest.json<span class="o">)</span>
+<a id="__codelineno-31-14" name="__codelineno-31-14" href="#__codelineno-31-14"></a><span class="go">Verified OK</span>
 </code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
@@ -4429,8 +4529,26 @@ image، مانند <code>ghcr.io/astral-sh/uv@sha256:32a7bb39b496babbd997b0a39a4
 
 
   
+    
+  
   
 
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="اخرین بروزرسانی">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 نوامبر 2026 05:57:54 UTC">23 نوامبر 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
 
 
 
@@ -4441,12 +4559,60 @@ image، مانند <code>ghcr.io/astral-sh/uv@sha256:32a7bb39b496babbd997b0a39a4
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
         
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="قبلی: راهنمای یکپارچه‌سازی‌ها">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                راهنمای یکپارچه‌سازی‌ها
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../jupyter/" class="md-footer__link md-footer__link--next" aria-label="بعدی: Jupyter">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                Jupyter
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4460,6 +4626,55 @@ image، مانند <code>ghcr.io/astral-sh/uv@sha256:32a7bb39b496babbd997b0a39a4
   
 </div>
       
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/astral-sh/uv" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://discord.com/invite/astral-sh" target="_blank" rel="noopener" title="discord.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://pypi.org/project/uv/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://x.com/astral_sh" target="_blank" rel="noopener" title="x.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+</div>
+      
     </div>
   </div>
 </footer>
@@ -4469,14 +4684,18 @@ image، مانند <code>ghcr.io/astral-sh/uv@sha256:32a7bb39b496babbd997b0a39a4
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.path", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.sections", "navigation.indexes", "navigation.tracking", "content.code.annotate", "toc.follow", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../js/extra.js"></script>
       
     
   </body>

@@ -6,15 +6,19 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="uv یک مدیر package و project بسیار سریع برای Python است که با Rust نوشته شده است.">
       
       
-        <link rel="canonical" href="https://github.io/pip/compatibility/">
+        <meta name="author" content="charliermarsh">
       
       
-        <link rel="prev" href="../">
+        <link rel="canonical" href="https://stableagent.github.io/uv-docs/pip/compatibility/">
       
       
-        <link rel="next" href="../compile/">
+        <link rel="prev" href="../compile/">
+      
+      
+        <link rel="next" href="../../reference/">
       
       
         
@@ -23,13 +27,14 @@
       <link rel="icon" href="../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
-    
-      
-        <title>سازگاری با pip و pip-tools {#compatibility-with-pip-and-pip-tools} - مستندات رسمی uv (ترجمه فارسی)</title>
-      
-    
+     
+<title>سازگاری با pip و pip-tools | uv</title>
+ 
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -48,16 +53,64 @@
       
     
     
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
     
     
+<link
+  rel="apple-touch-icon"
+  sizes="180x180"
+  href="https://docs.astral.sh/static/apple-touch-icon.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="32x32"
+  href="https://docs.astral.sh/static/favicon-32x32.png"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="16x16"
+  href="https://docs.astral.sh/static/favicon-16x16.png"
+/>
+<link rel="manifest" href="https://docs.astral.sh/static/site.webmanifest" />
+<link
+  rel="mask-icon"
+  href="https://docs.astral.sh/static/safari-pinned-tab.svg"
+  color="#2e183d"
+/>
+<meta name="msapplication-TileColor" content="#d7ff64" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="robots" content="index,follow" />
+<script type="application/ld+json">
+  {
+      
+      "datePublished": "2026-11-23 05:57:54Z",
+      "dateModified": "2026-11-23 05:57:54Z",
+      
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Astral Docs",
+      "url": "https://docs.astral.sh"
+  }
+</script>
+
   </head>
   
   
-    <body dir="rtl">
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -66,7 +119,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#pip-pip-tools-compatibility-with-pip-and-pip-tools" class="md-skip">
+        <a href="#compatibility-with-pip-and-pip-tools" class="md-skip">
           پرش به محتویات
         </a>
       
@@ -78,12 +131,13 @@
     
       
 
-<header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
-    <a href="../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-header__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
-      
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="uv" class="md-header__button md-logo" aria-label="uv" data-md-component="logo">
+      
+  <img src="../../assets/logo-letter.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -94,18 +148,54 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            مستندات رسمی uv (ترجمه فارسی)
+            uv
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              سازگاری با pip و pip-tools {#compatibility-with-pip-and-pip-tools}
+              سازگاری با pip و pip-tools
             
           </span>
         </div>
       </div>
     </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="تغییر به حالت روشن"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت روشن" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="astral-light" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="تغییر به حالت تیره"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="تغییر به حالت تیره" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="astral-dark" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="تغییر به ترجیح سیستم"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="تغییر به ترجیح سیستم" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
     
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
@@ -137,8 +227,6 @@
         </button>
       </nav>
       
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
     </form>
     <div class="md-search__output">
       <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
@@ -155,6 +243,18 @@
       
     
     
+      <div class="md-header__source">
+        <a href="https://github.com/astral-sh/uv" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    uv
+  </div>
+</a>
+      </div>
+    
   </nav>
   
 </header>
@@ -163,136 +263,6 @@
       
       
         
-          
-            
-<nav class="md-tabs" aria-label="زبانه‌ها" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-  
-  
-    <li class="md-tabs__item">
-      <a href="../.." class="md-tabs__link">
-        
-  
-  
-    
-  
-  uv {#uv}
-
-      </a>
-    </li>
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../concepts/" class="md-tabs__link">
-          
-  
-  
-  Concepts
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../getting-started/" class="md-tabs__link">
-          
-  
-  
-  Getting started
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../guides/" class="md-tabs__link">
-          
-  
-  
-  Guides
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../" class="md-tabs__link">
-          
-  
-  
-  Pip
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="../../reference/" class="md-tabs__link">
-          
-  
-  
-  Reference
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
           
         
       
@@ -307,19 +277,28 @@
                     
 
 
-  
 
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="هدایت" data-md-level="0">
+<nav class="md-nav md-nav--primary" aria-label="هدایت" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-nav__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
+    <a href="../.." title="uv" class="md-nav__button md-logo" aria-label="uv" data-md-component="logo">
       
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+  <img src="../../assets/logo-letter.svg" alt="logo">
 
     </a>
-    مستندات رسمی uv (ترجمه فارسی)
+    uv
   </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/astral-sh/uv" title="رفتن به مخزن" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    uv
+  </div>
+</a>
+    </div>
   
   <ul class="md-nav__list" data-md-scrollfix>
     
@@ -337,7 +316,7 @@
   <span class="md-ellipsis">
     
   
-    uv {#uv}
+    معرفی
   
 
     
@@ -358,29 +337,44 @@
   
     
     
-    
-    
       
+        
+          
+        
+      
+        
+      
+        
+      
+        
       
         
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Concepts
+    شروع کار
   
 
     
@@ -388,47 +382,27 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Concepts
+    شروع کار
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مرور کلی مفاهیم {#concepts-overview}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
             
               
                 
@@ -437,893 +411,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../concepts/build-backend/" class="md-nav__link">
+      <a href="../../getting-started/installation/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    بک‌اند بیلد uv {#the-uv-build-backend}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/cache/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    cache کردن {#caching}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/configuration-files/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    فایل‌های پیکربندی {#configuration-files}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/indexes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ایندکس‌های package {#package-indexes}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/preview/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    قابلیت‌های پیش‌نمایش {#preview-features}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/python-versions/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    نسخه‌های Python {#python-versions}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/resolution/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Resolution {#resolution}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/tools/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    toolها {#tools}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Authentication
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_10">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Authentication
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/authentication/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    احراز هویت {#authentication}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/authentication/certificates/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    گواهی‌های TLS {#tls-certificates}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/authentication/cli/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CLI ابزار uv auth {#the-uv-auth-cli}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/authentication/git/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    credentialهای Git {#git-credentials}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/authentication/http/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    credentialهای HTTP {#http-credentials}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/authentication/third-party/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    سرویس‌های شخص ثالث {#third-party-services}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Projects
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_11">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Projects
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/projects/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    projectها {#projects}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/projects/build/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ساخت distributionها {#building-distributions}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/projects/config/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    پیکربندی projectها {#configuring-projects}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/projects/dependencies/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مدیریت dependencies {#managing-dependencies}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/projects/export/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    خروجی گرفتن از یک lockfile
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/projects/init/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ایجاد پروژه‌ها {#creating-projects}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/projects/layout/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ساختار و فایل‌های project {#project-structure-and-files}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/projects/run/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    اجرای دستورها در projectها {#running-commands-in-projects}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/projects/sync/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    قفل کردن و همگام‌سازی {#locking-and-syncing}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../concepts/projects/workspaces/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از workspaceها {#using-workspaces}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Getting started
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Getting started
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../getting-started/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    شروع کار {#getting-started}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../getting-started/features/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    قابلیت‌ها {#features}
+    نصب uv
   
 
     
@@ -1351,7 +446,35 @@
   <span class="md-ellipsis">
     
   
-    قدم‌های اول با uv {#first-steps-with-uv}
+    قدم‌های اول با uv
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌ها
   
 
     
@@ -1379,35 +502,7 @@
   <span class="md-ellipsis">
     
   
-    دریافت کمک {#getting-help}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../getting-started/installation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    نصب uv {#installing-uv}
+    دریافت کمک
   
 
     
@@ -1436,29 +531,50 @@
   
     
     
-    
-    
       
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Guides
+    راهنماها
   
 
     
@@ -1466,46 +582,26 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Guides
+    راهنماها
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مرور کلی راهنماها {#guides-overview}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
               
@@ -1522,63 +618,7 @@
   <span class="md-ellipsis">
     
   
-    نصب و مدیریت Python
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/package/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ساخت و انتشار یک package
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/projects/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    کار کردن روی پروژه‌ها
+    نصب Python
   
 
     
@@ -1654,13 +694,74 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../guides/projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    کار کردن روی پروژه‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت و انتشار یک package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
-    
-    
-      
       
         
+          
+        
+      
+        
+      
+    
+    
+    
       
     
     
@@ -1668,17 +769,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
         
           
-          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/migration/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Integration
+    مهاجرت
   
 
     
@@ -1686,35 +788,177 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Integration
+    مهاجرت
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../guides/integration/" class="md-nav__link">
+      <a href="../../guides/migration/pip-to-project/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    راهنمای یکپارچه‌سازی‌ها {#integration-guides}
+    مهاجرت از pip به یک uv project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/integration/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    یکپارچه‌سازی‌ها
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    یکپارچه‌سازی‌ها
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
   
 
     
@@ -1735,14 +979,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/integration/aws-lambda/" class="md-nav__link">
+      <a href="../../guides/integration/jupyter/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    استفاده از uv با AWS Lambda
+    Jupyter
   
 
     
@@ -1763,14 +1007,182 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/integration/aws/" class="md-nav__link">
+      <a href="../../guides/integration/marimo/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    AWS CodeArtifact
+    marimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/gitlab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitLab CI/CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/pre-commit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-commit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/pytorch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyTorch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/fastapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FastAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/bazel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bazel
   
 
     
@@ -1819,202 +1231,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/integration/bazel/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با Bazel
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/integration/coiled/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با Coiled
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/integration/dependabot/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با Dependabot
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/integration/docker/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv در Docker
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/integration/fastapi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با FastAPI
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/integration/github/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv در GitHub Actions
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/integration/gitlab/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv در GitLab CI/CD
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../guides/integration/google/" class="md-nav__link">
         
   
@@ -2023,6 +1239,34 @@
     
   
     Google Artifact Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS CodeArtifact
   
 
     
@@ -2071,118 +1315,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../guides/integration/jupyter/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با Jupyter
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/integration/marimo/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با marimo
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/integration/pre-commit/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با pre-commit
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/integration/pytorch/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از uv با PyTorch
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../guides/integration/renovate/" class="md-nav__link">
         
   
@@ -2190,7 +1322,91 @@
   <span class="md-ellipsis">
     
   
-    استفاده از uv با Renovate
+    Renovate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/dependabot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependabot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/aws-lambda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS Lambda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/coiled/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coiled
   
 
     
@@ -2212,146 +1428,55 @@
 
               
             
-              
-                
+          </ul>
+        </nav>
+      
+    </li>
   
-  
-  
-  
-    
-    
-    
+
     
       
       
-        
-      
+  
+  
+    
+  
+  
+  
     
     
-    <li class="md-nav__item md-nav__item--nested">
       
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
         
           
-          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Migration
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Migration
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/migration/" class="md-nav__link">
+      
         
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    راهنماهای مهاجرت {#migration-guides}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../guides/migration/pip-to-project/" class="md-nav__link">
+      
         
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مهاجرت از pip به یک uv project {#migrating-from-pip-to-a-uv-project}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
       
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
+        
       
-    </li>
-  
-
-    
+        
       
+        
       
-  
-  
-    
-  
-  
-  
-    
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
       
         
-        
-      
-      
         
       
     
@@ -2360,17 +1485,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../concepts/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Pip
+    مفاهیم
   
 
     
@@ -2378,19 +1504,109 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Pip
+    مفاهیم
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../concepts/projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    projectها
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    projectها
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -2399,14 +1615,910 @@
   
   
     <li class="md-nav__item">
-      <a href="../" class="md-nav__link">
+      <a href="../../concepts/projects/layout/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    رابط pip {#the-pip-interface}
+    ساختار و فایل‌های project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/projects/init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایجاد پروژه‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/projects/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/projects/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اجرای دستورها در projectها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/projects/sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن و همگام‌سازی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/projects/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پیکربندی projectها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/projects/build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت distributionها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/projects/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خروجی گرفتن از یک lockfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/projects/workspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از workspaceها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    toolها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/python-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌های Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/configuration-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    فایل‌های پیکربندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایندکس‌های package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/build-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بک‌اند بیلد uv
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../concepts/authentication/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    احراز هویت
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    احراز هویت
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/authentication/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI ابزار uv auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/authentication/http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/authentication/git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای Git
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/authentication/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    گواهی‌های TLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/authentication/third-party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سرویس‌های شخص ثالث
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache کردن
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌های پیش‌نمایش
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_12" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    رابط pip
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    رابط pip
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از environment‌های Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت package‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بازرسی environment‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اعلام dependency‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن environment‌ها
   
 
     
@@ -2443,7 +2555,7 @@
   <span class="md-ellipsis">
     
   
-    سازگاری با pip و pip-tools {#compatibility-with-pip-and-pip-tools}
+    سازگاری با pip و pip-tools
   
 
     
@@ -2461,7 +2573,7 @@
   <span class="md-ellipsis">
     
   
-    سازگاری با pip و pip-tools {#compatibility-with-pip-and-pip-tools}
+    سازگاری با pip و pip-tools
   
 
     
@@ -2487,10 +2599,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#environment-variable-configuration-files-and-environment-variables" class="md-nav__link">
+  <a href="#configuration-files-and-environment-variables" class="md-nav__link">
     <span class="md-ellipsis">
       
-        فایل‌های پیکربندی و environment variable‌ها {#configuration-files-and-environment-variables}
+        فایل‌های پیکربندی و environment variable‌ها
       
     </span>
   </a>
@@ -2498,10 +2610,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pre-release-pre-release-compatibility" class="md-nav__link">
+  <a href="#pre-release-compatibility" class="md-nav__link">
     <span class="md-ellipsis">
       
-        سازگاری pre-release‌ها {#pre-release-compatibility}
+        سازگاری pre-release‌ها
       
     </span>
   </a>
@@ -2509,10 +2621,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#package-index-packages-that-exist-on-multiple-indexes" class="md-nav__link">
+  <a href="#packages-that-exist-on-multiple-indexes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        package‌هایی که در چند index وجود دارند {#packages-that-exist-on-multiple-indexes}
+        package‌هایی که در چند index وجود دارند
       
     </span>
   </a>
@@ -2520,10 +2632,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#build-pep-517-pep-517-build-isolation" class="md-nav__link">
+  <a href="#pep-517-build-isolation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ایزولاسیون build در PEP 517 {#pep-517-build-isolation}
+        ایزولاسیون build در PEP 517
       
     </span>
   </a>
@@ -2531,10 +2643,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dependency-url-transitive-url-dependencies" class="md-nav__link">
+  <a href="#transitive-url-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
-        dependency‌های URL انتقالی {#transitive-url-dependencies}
+        dependency‌های URL انتقالی
       
     </span>
   </a>
@@ -2542,10 +2654,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#virtual-environment-virtual-environments-by-default" class="md-nav__link">
+  <a href="#virtual-environments-by-default" class="md-nav__link">
     <span class="md-ellipsis">
       
-        virtual environment‌ها به‌صورت پیش‌فرض {#virtual-environments-by-default}
+        virtual environment‌ها به‌صورت پیش‌فرض
       
     </span>
   </a>
@@ -2553,10 +2665,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resolution-resolution-strategy" class="md-nav__link">
+  <a href="#resolution-strategy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        استراتژی resolution {#resolution-strategy}
+        استراتژی resolution
       
     </span>
   </a>
@@ -2564,10 +2676,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pip-check-pip-check" class="md-nav__link">
+  <a href="#pip-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        pip check {#pip-check}
+        pip check
       
     </span>
   </a>
@@ -2575,10 +2687,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#-user-scheme-user-user-and-the-user-install-scheme" class="md-nav__link">
+  <a href="#user-and-the-user-install-scheme" class="md-nav__link">
     <span class="md-ellipsis">
       
-        --user و scheme نصب user {#user-and-the-user-install-scheme}
+        --user و scheme نصب user
       
     </span>
   </a>
@@ -2586,10 +2698,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#-only-binary-only-binary-enforcement" class="md-nav__link">
+  <a href="#only-binary-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اعمال --only-binary {#only-binary-enforcement}
+        اعمال --only-binary
       
     </span>
   </a>
@@ -2597,10 +2709,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#-no-binary-no-binary-enforcement" class="md-nav__link">
+  <a href="#no-binary-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اعمال --no-binary {#no-binary-enforcement}
+        اعمال --no-binary
       
     </span>
   </a>
@@ -2608,10 +2720,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#manylinux_compatible-manylinuxcompatible-enforcement" class="md-nav__link">
+  <a href="#manylinuxcompatible-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اعمال manylinux_compatible {#manylinuxcompatible-enforcement}
+        اعمال manylinux_compatible
       
     </span>
   </a>
@@ -2622,7 +2734,7 @@
   <a href="#bytecode-compilation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        کامپایل بایت‌کد {#bytecode-compilation}
+        کامپایل بایت‌کد
       
     </span>
   </a>
@@ -2630,10 +2742,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#spec-strictness-and-spec-enforcement" class="md-nav__link">
+  <a href="#strictness-and-spec-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        سخت‌گیری و اعمال spec {#strictness-and-spec-enforcement}
+        سخت‌گیری و اعمال spec
       
     </span>
   </a>
@@ -2641,10 +2753,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#subcommand-pip-pip-command-line-options-and-subcommands" class="md-nav__link">
+  <a href="#pip-command-line-options-and-subcommands" class="md-nav__link">
     <span class="md-ellipsis">
       
-        گزینه‌ها و subcommandهای خط فرمان pip {#pip-command-line-options-and-subcommands}
+        گزینه‌ها و subcommandهای خط فرمان pip
       
     </span>
   </a>
@@ -2652,10 +2764,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#registry-registry-authentication" class="md-nav__link">
+  <a href="#registry-authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        احراز هویت registry {#registry-authentication}
+        احراز هویت registry
       
     </span>
   </a>
@@ -2663,10 +2775,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#egg-egg-support" class="md-nav__link">
+  <a href="#egg-support" class="md-nav__link">
     <span class="md-ellipsis">
       
-        پشتیبانی از egg {#egg-support}
+        پشتیبانی از egg
       
     </span>
   </a>
@@ -2674,10 +2786,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#build-constraint-build-constraints" class="md-nav__link">
+  <a href="#build-constraints" class="md-nav__link">
     <span class="md-ellipsis">
       
-        build constraint‌ها {#build-constraints}
+        build constraint‌ها
       
     </span>
   </a>
@@ -2685,10 +2797,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pip-compile-pip-compile-defaults" class="md-nav__link">
+  <a href="#pip-compile-defaults" class="md-nav__link">
     <span class="md-ellipsis">
       
-        پیش‌فرض‌های pip compile {#pip-compile-defaults}
+        پیش‌فرض‌های pip compile
       
     </span>
   </a>
@@ -2696,10 +2808,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#requires-python-requires-python-upper-bounds" class="md-nav__link">
+  <a href="#requires-python-upper-bounds" class="md-nav__link">
     <span class="md-ellipsis">
       
-        کران‌های بالای requires-python {#requires-python-upper-bounds}
+        کران‌های بالای requires-python
       
     </span>
   </a>
@@ -2707,10 +2819,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#specifier-requires-python-requires-python-specifiers" class="md-nav__link">
+  <a href="#requires-python-specifiers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        specifierهای requires-python {#requires-python-specifiers}
+        specifierهای requires-python
       
     </span>
   </a>
@@ -2718,10 +2830,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#package-package-priority" class="md-nav__link">
+  <a href="#package-priority" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اولویت package {#package-priority}
+        اولویت package
       
     </span>
   </a>
@@ -2729,10 +2841,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#wheel-metadata-wheel-filename-and-metadata-validation" class="md-nav__link">
+  <a href="#wheel-filename-and-metadata-validation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اعتبارسنجی نام فایل wheel و metadata {#wheel-filename-and-metadata-validation}
+        اعتبارسنجی نام فایل wheel و metadata
       
     </span>
   </a>
@@ -2740,10 +2852,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#package-package-name-normalization" class="md-nav__link">
+  <a href="#package-name-normalization" class="md-nav__link">
     <span class="md-ellipsis">
       
-        نرمال‌سازی نام package {#package-name-normalization}
+        نرمال‌سازی نام package
       
     </span>
   </a>
@@ -2759,141 +2871,9 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../compile/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    قفل کردن environment‌ها {#locking-environments}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../dependencies/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    اعلام dependency‌ها {#declaring-dependencies}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../environments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    استفاده از environment‌های Python {#using-python-environments}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../inspection/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    بازرسی environment‌ها {#inspecting-environments}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../packages/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مدیریت package‌ها {#managing-packages}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2914,29 +2894,56 @@
   
     
     
-    
-    
       
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
-            
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Reference
+    مرجع
   
 
     
@@ -2944,35 +2951,43 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Reference
+    مرجع
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
               
+            
+              
                 
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../reference/" class="md-nav__link">
+      <a href="https://docs.astral.sh/uv/reference/cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    مرجع {#reference}
+    دستورها
   
 
     
@@ -2993,14 +3008,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../reference/benchmarks/" class="md-nav__link">
+      <a href="https://docs.astral.sh/uv/reference/settings/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    بنچمارک‌ها {#benchmarks}
+    تنظیمات
   
 
     
@@ -3021,42 +3036,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../reference/contributing/" class="md-nav__link">
+      <a href="https://docs.astral.sh/uv/reference/environment/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Contributing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/installer/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    نصب‌کنندهٔ uv {#the-uv-installer}
+    متغیرهای environment
   
 
     
@@ -3084,7 +3071,35 @@
   <span class="md-ellipsis">
     
   
-    ذخیره‌سازی {#storage}
+    ذخیره‌سازی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب‌کنندهٔ uv
   
 
     
@@ -3106,11 +3121,18 @@
   
     
     
-    
-    
-      
       
         
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
       
     
     
@@ -3118,17 +3140,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
         
           
-          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/troubleshooting/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Internals
+    عیب‌یابی
   
 
     
@@ -3136,418 +3159,26 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Internals
+    عیب‌یابی
   
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    بخش‌های داخلی {#internals}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/internals/metadata/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    metadata مربوط به workspace {#workspace-metadata}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/internals/resolver/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    بخش‌های داخلی resolver {#resolver-internals}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Policies
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_7">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Policies
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/policies/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    سیاست‌ها {#policies}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/policies/license/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    مجوز {#license}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/policies/platforms/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    پشتیبانی از platform {#platform-support}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/policies/python/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    پشتیبانی از Python {#python-support}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/policies/rust/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    پشتیبانی از Rust {#rust-support}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/policies/versioning/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    نسخه‌بندی {#versioning}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
-        
-          
-          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Troubleshooting
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Troubleshooting
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../reference/troubleshooting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    عیب‌یابی {#troubleshooting}
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
               
             
               
@@ -3564,7 +3195,7 @@
   <span class="md-ellipsis">
     
   
-    عیب‌یابی خطاهای build {#troubleshooting-build-failures}
+    عیب‌یابی خطاهای build
   
 
     
@@ -3592,7 +3223,417 @@
   <span class="md-ellipsis">
     
   
-    مثال‌های قابل تکرار {#reproducible-examples}
+    مثال‌های قابل تکرار
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مشارکت
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/internals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_9" id="__nav_5_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    بخش‌های داخلی
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/internals/resolver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی resolver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/internals/metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    metadata مربوط به workspace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بنچمارک‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/policies/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سیاست‌ها
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5_11" id="__nav_5_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    سیاست‌ها
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌بندی
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Rust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مجوز
   
 
     
@@ -3648,10 +3689,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#environment-variable-configuration-files-and-environment-variables" class="md-nav__link">
+  <a href="#configuration-files-and-environment-variables" class="md-nav__link">
     <span class="md-ellipsis">
       
-        فایل‌های پیکربندی و environment variable‌ها {#configuration-files-and-environment-variables}
+        فایل‌های پیکربندی و environment variable‌ها
       
     </span>
   </a>
@@ -3659,10 +3700,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pre-release-pre-release-compatibility" class="md-nav__link">
+  <a href="#pre-release-compatibility" class="md-nav__link">
     <span class="md-ellipsis">
       
-        سازگاری pre-release‌ها {#pre-release-compatibility}
+        سازگاری pre-release‌ها
       
     </span>
   </a>
@@ -3670,10 +3711,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#package-index-packages-that-exist-on-multiple-indexes" class="md-nav__link">
+  <a href="#packages-that-exist-on-multiple-indexes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        package‌هایی که در چند index وجود دارند {#packages-that-exist-on-multiple-indexes}
+        package‌هایی که در چند index وجود دارند
       
     </span>
   </a>
@@ -3681,10 +3722,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#build-pep-517-pep-517-build-isolation" class="md-nav__link">
+  <a href="#pep-517-build-isolation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        ایزولاسیون build در PEP 517 {#pep-517-build-isolation}
+        ایزولاسیون build در PEP 517
       
     </span>
   </a>
@@ -3692,10 +3733,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dependency-url-transitive-url-dependencies" class="md-nav__link">
+  <a href="#transitive-url-dependencies" class="md-nav__link">
     <span class="md-ellipsis">
       
-        dependency‌های URL انتقالی {#transitive-url-dependencies}
+        dependency‌های URL انتقالی
       
     </span>
   </a>
@@ -3703,10 +3744,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#virtual-environment-virtual-environments-by-default" class="md-nav__link">
+  <a href="#virtual-environments-by-default" class="md-nav__link">
     <span class="md-ellipsis">
       
-        virtual environment‌ها به‌صورت پیش‌فرض {#virtual-environments-by-default}
+        virtual environment‌ها به‌صورت پیش‌فرض
       
     </span>
   </a>
@@ -3714,10 +3755,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resolution-resolution-strategy" class="md-nav__link">
+  <a href="#resolution-strategy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        استراتژی resolution {#resolution-strategy}
+        استراتژی resolution
       
     </span>
   </a>
@@ -3725,10 +3766,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pip-check-pip-check" class="md-nav__link">
+  <a href="#pip-check" class="md-nav__link">
     <span class="md-ellipsis">
       
-        pip check {#pip-check}
+        pip check
       
     </span>
   </a>
@@ -3736,10 +3777,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#-user-scheme-user-user-and-the-user-install-scheme" class="md-nav__link">
+  <a href="#user-and-the-user-install-scheme" class="md-nav__link">
     <span class="md-ellipsis">
       
-        --user و scheme نصب user {#user-and-the-user-install-scheme}
+        --user و scheme نصب user
       
     </span>
   </a>
@@ -3747,10 +3788,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#-only-binary-only-binary-enforcement" class="md-nav__link">
+  <a href="#only-binary-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اعمال --only-binary {#only-binary-enforcement}
+        اعمال --only-binary
       
     </span>
   </a>
@@ -3758,10 +3799,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#-no-binary-no-binary-enforcement" class="md-nav__link">
+  <a href="#no-binary-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اعمال --no-binary {#no-binary-enforcement}
+        اعمال --no-binary
       
     </span>
   </a>
@@ -3769,10 +3810,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#manylinux_compatible-manylinuxcompatible-enforcement" class="md-nav__link">
+  <a href="#manylinuxcompatible-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اعمال manylinux_compatible {#manylinuxcompatible-enforcement}
+        اعمال manylinux_compatible
       
     </span>
   </a>
@@ -3783,7 +3824,7 @@
   <a href="#bytecode-compilation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        کامپایل بایت‌کد {#bytecode-compilation}
+        کامپایل بایت‌کد
       
     </span>
   </a>
@@ -3791,10 +3832,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#spec-strictness-and-spec-enforcement" class="md-nav__link">
+  <a href="#strictness-and-spec-enforcement" class="md-nav__link">
     <span class="md-ellipsis">
       
-        سخت‌گیری و اعمال spec {#strictness-and-spec-enforcement}
+        سخت‌گیری و اعمال spec
       
     </span>
   </a>
@@ -3802,10 +3843,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#subcommand-pip-pip-command-line-options-and-subcommands" class="md-nav__link">
+  <a href="#pip-command-line-options-and-subcommands" class="md-nav__link">
     <span class="md-ellipsis">
       
-        گزینه‌ها و subcommandهای خط فرمان pip {#pip-command-line-options-and-subcommands}
+        گزینه‌ها و subcommandهای خط فرمان pip
       
     </span>
   </a>
@@ -3813,10 +3854,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#registry-registry-authentication" class="md-nav__link">
+  <a href="#registry-authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        احراز هویت registry {#registry-authentication}
+        احراز هویت registry
       
     </span>
   </a>
@@ -3824,10 +3865,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#egg-egg-support" class="md-nav__link">
+  <a href="#egg-support" class="md-nav__link">
     <span class="md-ellipsis">
       
-        پشتیبانی از egg {#egg-support}
+        پشتیبانی از egg
       
     </span>
   </a>
@@ -3835,10 +3876,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#build-constraint-build-constraints" class="md-nav__link">
+  <a href="#build-constraints" class="md-nav__link">
     <span class="md-ellipsis">
       
-        build constraint‌ها {#build-constraints}
+        build constraint‌ها
       
     </span>
   </a>
@@ -3846,10 +3887,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#pip-compile-pip-compile-defaults" class="md-nav__link">
+  <a href="#pip-compile-defaults" class="md-nav__link">
     <span class="md-ellipsis">
       
-        پیش‌فرض‌های pip compile {#pip-compile-defaults}
+        پیش‌فرض‌های pip compile
       
     </span>
   </a>
@@ -3857,10 +3898,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#requires-python-requires-python-upper-bounds" class="md-nav__link">
+  <a href="#requires-python-upper-bounds" class="md-nav__link">
     <span class="md-ellipsis">
       
-        کران‌های بالای requires-python {#requires-python-upper-bounds}
+        کران‌های بالای requires-python
       
     </span>
   </a>
@@ -3868,10 +3909,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#specifier-requires-python-requires-python-specifiers" class="md-nav__link">
+  <a href="#requires-python-specifiers" class="md-nav__link">
     <span class="md-ellipsis">
       
-        specifierهای requires-python {#requires-python-specifiers}
+        specifierهای requires-python
       
     </span>
   </a>
@@ -3879,10 +3920,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#package-package-priority" class="md-nav__link">
+  <a href="#package-priority" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اولویت package {#package-priority}
+        اولویت package
       
     </span>
   </a>
@@ -3890,10 +3931,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#wheel-metadata-wheel-filename-and-metadata-validation" class="md-nav__link">
+  <a href="#wheel-filename-and-metadata-validation" class="md-nav__link">
     <span class="md-ellipsis">
       
-        اعتبارسنجی نام فایل wheel و metadata {#wheel-filename-and-metadata-validation}
+        اعتبارسنجی نام فایل wheel و metadata
       
     </span>
   </a>
@@ -3901,10 +3942,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#package-package-name-normalization" class="md-nav__link">
+  <a href="#package-name-normalization" class="md-nav__link">
     <span class="md-ellipsis">
       
-        نرمال‌سازی نام package {#package-name-normalization}
+        نرمال‌سازی نام package
       
     </span>
   </a>
@@ -3922,18 +3963,87 @@
           
             <div class="md-content" data-md-component="content">
               
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="هدایت" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    معرفی
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../concepts/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    مفاهیم
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    رابط pip
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
               <article class="md-content__inner md-typeset">
                 
                   
 
 
+  
+  
 
-<h1 id="pip-pip-tools-compatibility-with-pip-and-pip-tools">سازگاری با <code>pip</code> و <code>pip-tools</code> {#compatibility-with-pip-and-pip-tools}</h1>
+
+<h1 id="compatibility-with-pip-and-pip-tools"><a class="toclink" href="#compatibility-with-pip-and-pip-tools">سازگاری با <code>pip</code> و <code>pip-tools</code></a></h1>
 <p>uv به‌عنوان یک جایگزین مستقیم برای گردش‌کارهای رایج <code>pip</code> و <code>pip-tools</code> طراحی شده است.</p>
 <p>به‌طور غیررسمی، هدف این است که کاربران فعلی <code>pip</code> و <code>pip-tools</code> بتوانند بدون ایجاد تغییرات معنادار در گردش‌کارهای packaging خود به uv مهاجرت کنند؛ و در بیشتر موارد، جایگزین کردن <code>pip install</code> با <code>uv pip install</code> باید «فقط کار کند».</p>
 <p>با این حال، uv قرار <em>نیست</em> یک کپی <em>دقیق</em> از <code>pip</code> باشد، و هرچه از گردش‌کارهای رایج <code>pip</code> بیشتر فاصله بگیرید، احتمال اینکه با تفاوت‌هایی در رفتار روبه‌رو شوید بیشتر می‌شود. در برخی موارد، آن تفاوت‌ها ممکن است شناخته‌شده و عمدی باشند؛ در موارد دیگر، ممکن است نتیجهٔ جزئیات پیاده‌سازی باشند؛ و در موارد دیگر، ممکن است باگ باشند.</p>
 <p>این سند تفاوت‌های شناخته‌شدهٔ بین uv و <code>pip</code> را همراه با دلیل، راه‌حل‌های جایگزین و بیانیه‌ای دربارهٔ قصد سازگاری در آینده شرح می‌دهد.</p>
-<h2 id="environment-variable-configuration-files-and-environment-variables">فایل‌های پیکربندی و environment variable‌ها {#configuration-files-and-environment-variables}</h2>
+<h2 id="configuration-files-and-environment-variables"><a class="toclink" href="#configuration-files-and-environment-variables">فایل‌های پیکربندی و environment variable‌ها</a></h2>
 <p>uv فایل‌های پیکربندی یا environment variableهایی را که مخصوص <code>pip</code> هستند، مانند <code>pip.conf</code> یا <code>PIP_INDEX_URL</code>، نمی‌خواند.</p>
 <p>خواندن فایل‌های پیکربندی و environment variableهایی که برای toolهای دیگر در نظر گرفته شده‌اند، معایب زیادی دارد:</p>
 <ol>
@@ -3944,7 +4054,7 @@
 <li>می‌تواند به سردرگمی کاربر منجر شود، چون uv تنظیماتی را می‌خواند که در واقع بر رفتار آن تأثیری ندارند، و بسیاری از کاربران ممکن است انتظار <em>نداشته باشند</em> که uv فایل‌های پیکربندیِ در نظر گرفته‌شده برای toolهای دیگر را بخواند.</li>
 </ol>
 <p>در عوض، uv از environment variableهای خودش پشتیبانی می‌کند، مانند <code>UV_INDEX_URL</code>. uv همچنین از پیکربندی پایدار در یک فایل <code>uv.toml</code> یا در بخش <code>[tool.uv.pip]</code> در فایل <code>pyproject.toml</code> پشتیبانی می‌کند. برای اطلاعات بیشتر، به <a href="../../concepts/configuration-files/">فایل‌های پیکربندی</a> مراجعه کنید.</p>
-<h2 id="pre-release-pre-release-compatibility">سازگاری pre-release‌ها {#pre-release-compatibility}</h2>
+<h2 id="pre-release-compatibility"><a class="toclink" href="#pre-release-compatibility">سازگاری pre-release‌ها</a></h2>
 <p>به‌صورت پیش‌فرض (<code>if-necessary</code>)، uv نسخه‌های پایدار را به pre-releaseها ترجیح می‌دهد و فقط زمانی به pre-releaseها بازمی‌گردد که همهٔ کاندیداهای پایداری که constraintهای فعال را برآورده می‌کنند، در جریان resolution رد شوند.</p>
 <p>برای مثال، فرض کنید فقط <code>c==1.0</code> و <code>c==2.0a1</code> در دسترس هستند. با هم، <code>c&gt;=1</code> و <code>a -&gt; c&gt;=0.5a1</code> هر دو نسخه را مجاز می‌دانند، اما uv بدون توجه به اینکه کدام requirement اول کشف شود، <code>c==1.0</code> را انتخاب می‌کند. اگر requirement فعال دیگری <code>c==1.0</code> را رد کند، uv به <code>c==2.0a1</code> بازمی‌گردد.</p>
 <p>برای در نظر گرفتن pre-releaseها برای هر package بدون ترجیح دادن اول کاندیداهای پایدار، از <code>--prerelease allow</code> استفاده کنید، یا برای حذف کامل آن‌ها از <code>--prerelease disallow</code> استفاده کنید.</p>
@@ -3954,7 +4064,7 @@
 <p>پیش از pip 26.0، این رفتار یکسان نبود.</p>
 </div>
 <p>مدل‌سازی pre-releaseها <a href="https://pubgrub-rs-guide.pages.dev/limitations/prerelease_versions">به‌طور مشهوری دشوار</a> است، چون requirementهای dependency در جریان resolution به‌تدریج کشف می‌شوند. uv در حالی که کاندیداهای پایدار را پیش از pre-releaseها امتحان می‌کند، جهان کاندیداها را برای هر package ثابت نگه می‌دارد، بنابراین بازگشت به عقب می‌تواند بدون بی‌اعتبار کردن ناسازگاری‌های آموخته‌شدهٔ PubGrub به یک pre-release برسد.</p>
-<h2 id="package-index-packages-that-exist-on-multiple-indexes">package‌هایی که در چند index وجود دارند {#packages-that-exist-on-multiple-indexes}</h2>
+<h2 id="packages-that-exist-on-multiple-indexes"><a class="toclink" href="#packages-that-exist-on-multiple-indexes">package‌هایی که در چند index وجود دارند</a></h2>
 <p>هم در uv و هم در <code>pip</code>، کاربران می‌توانند چند index مربوط به package را مشخص کنند تا نسخه‌های در دسترس یک package مشخص را از آن‌ها جست‌وجو کنند. با این حال، uv و <code>pip</code> در نحوهٔ برخورد با packageهایی که در چند index وجود دارند تفاوت دارند.</p>
 <p>برای مثال، تصور کنید یک شرکت نسخهٔ داخلی <code>requests</code> را در یک index خصوصی (<code>--extra-index-url</code>) منتشر می‌کند، اما به‌صورت پیش‌فرض اجازهٔ نصب packageها از PyPI را نیز می‌دهد. در این حالت، <code>requests</code> خصوصی با <a href="https://pypi.org/project/requests/"><code>requests</code></a> عمومی در PyPI تداخل پیدا می‌کند.</p>
 <p>وقتی uv یک package را در چند index جست‌وجو می‌کند، indexها را به ترتیب بررسی می‌کند (<code>--extra-index-url</code> را به index پیش‌فرض ترجیح می‌دهد) و به‌محض اینکه موردی مطابق پیدا کند، جست‌وجو را متوقف می‌کند. این یعنی اگر یک package در چند index وجود داشته باشد، uv نسخه‌های کاندیدای آن را به موارد موجود در اولین indexای که شامل package است محدود می‌کند.</p>
@@ -3968,82 +4078,82 @@
 </ul>
 <p>اگرچه <code>unsafe-best-match</code> نزدیک‌ترین رفتار به <code>pip</code> است، کاربران را در معرض خطر حمله‌های «dependency confusion» قرار می‌دهد.</p>
 <p>uv همچنین از پین کردن packageها به indexهای اختصاصی پشتیبانی می‌کند (به <a href="../../concepts/indexes/#pinning-a-package-to-an-index"><em>Indexها</em></a> مراجعه کنید)، به‌گونه‌ای که یک package مشخص <em>همیشه</em> از یک index خاص نصب می‌شود.</p>
-<h2 id="build-pep-517-pep-517-build-isolation">ایزولاسیون build در PEP 517 {#pep-517-build-isolation}</h2>
+<h2 id="pep-517-build-isolation"><a class="toclink" href="#pep-517-build-isolation">ایزولاسیون build در PEP 517</a></h2>
 <p>uv به‌صورت پیش‌فرض از ایزولاسیون build مطابق <a href="https://peps.python.org/pep-0517/">PEP 517</a> استفاده می‌کند (مشابه <code>pip install --use-pep517</code>)، با پیروی از <code>pypa/build</code> و با پیش‌بینی اینکه <code>pip</code> در آینده به‌صورت پیش‌فرض به buildهای PEP 517 روی آورد (<a href="https://github.com/pypa/pip/issues/9175">pypa/pip#9175</a>).</p>
 <p>اگر نصب یک package به دلیل نبود یک dependency زمان build ناموفق بود، سعی کنید از نسخهٔ جدیدتری از package استفاده کنید؛ اگر مشکل ادامه داشت، با maintainer package یک issue ثبت کنید و از او بخواهید تنظیمات packaging را به‌روز کند تا dependencyهای صحیح زمان build در PEP 517 اعلام شوند.</p>
 <p>به‌عنوان یک راه فرار، می‌توانید dependencyهای build یک package را از پیش نصب کنید و سپس <code>uv pip install</code> را با <code>--no-build-isolation</code> اجرا کنید، مانند:</p>
-<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>wheel<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<span class="w"> </span><span class="nv">biopython</span><span class="o">==</span><span class="m">1</span>.77
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>wheel<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-build-isolation<span class="w"> </span><span class="nv">biopython</span><span class="o">==</span><span class="m">1</span>.77
 </code></pre></div>
 <p>برای فهرست packageهایی که مشخص است در ایزولاسیون build در PEP 517 ناموفق می‌شوند، به <a href="https://github.com/astral-sh/uv/issues/2252">#2252</a> مراجعه کنید.</p>
-<h2 id="dependency-url-transitive-url-dependencies">dependency‌های URL انتقالی {#transitive-url-dependencies}</h2>
+<h2 id="transitive-url-dependencies"><a class="toclink" href="#transitive-url-dependencies">dependency‌های URL انتقالی</a></h2>
 <p>اگرچه uv پشتیبانی درجه‌یک از dependencyهای URL دارد (مثلاً <code>ruff @ https://...</code>)، در برخورد با dependencyهای URL <em>انتقالی</em> در دو جنبه با pip تفاوت دارد.</p>
 <p>اول اینکه، uv فرض می‌کند dependencyهای غیر URL، dependencyهای URL را وارد resolution نمی‌کنند. به عبارت دیگر، فرض می‌کند dependencyهایی که از یک registry دریافت می‌شوند، خودشان به URLها وابسته نیستند. اگر یک dependency غیر URL یک dependency URL را <em>معرفی کند</em>، uv در جریان resolution آن dependency URL را رد می‌کند. (توجه کنید که PyPI اجازه نمی‌دهد packageهای منتشرشده به dependencyهای URL وابسته باشند؛ registryهای دیگر ممکن است سهل‌گیرتر باشند.)</p>
 <p>دوم اینکه، اگر یک constraint (<code>--constraint</code>) یا override (<code>--override</code>) با استفاده از یک dependency مستقیم URL تعریف شود و package محدودشده خودش یک dependency مستقیم URL داشته باشد، uv <em>ممکن است</em> آن dependency مستقیم URL انتقالی را در جریان resolution رد کند، اگر URL در جای دیگری از مجموعهٔ requirementهای ورودی ارجاع داده نشده باشد.</p>
 <p>اگر uv یک dependency URL انتقالی را رد کند، بهترین کار این است که dependency URL را به‌عنوان یک dependency مستقیم در فایل <code>pyproject.toml</code> یا <code>requirement.in</code> مربوطه ارائه دهید، چون constraintهای بالا برای dependencyهای مستقیم اعمال نمی‌شوند.</p>
-<h2 id="virtual-environment-virtual-environments-by-default">virtual environment‌ها به‌صورت پیش‌فرض {#virtual-environments-by-default}</h2>
+<h2 id="virtual-environments-by-default"><a class="toclink" href="#virtual-environments-by-default">virtual environment‌ها به‌صورت پیش‌فرض</a></h2>
 <p><code>uv pip install</code> و <code>uv pip sync</code> طوری طراحی شده‌اند که به‌صورت پیش‌فرض با virtual environmentها کار کنند.</p>
 <p>به‌طور مشخص، uv همیشه packageها را در virtual environment فعال فعلی نصب می‌کند، یا به دنبال یک virtual environment به نام <code>.venv</code> در پوشهٔ فعلی یا هر پوشهٔ والد می‌گردد (حتی اگر فعال نشده باشد).</p>
 <p>این با <code>pip</code> تفاوت دارد؛ <code>pip</code> اگر هیچ virtual environmentای فعال نباشد، packageها را در یک environment سراسری نصب می‌کند و به دنبال virtual environmentهای غیرفعال نمی‌گردد.</p>
 <p>در uv، می‌توانید با ارائهٔ یک مسیر به یک فایل اجرایی Python از طریق گزینهٔ <code>--python /path/to/python</code>، یا با فلگ <code>--system</code> که در اولین interpreter Python یافت‌شده در <code>PATH</code> نصب می‌کند، مانند <code>pip</code>، در environmentهای غیرمجازی نصب کنید.</p>
 <p>به عبارت دیگر، uv پیش‌فرض را برعکس می‌کند و برای نصب در Python سیستم نیازمند انتخاب صریح است؛ کاری که می‌تواند به خرابی‌ها و پیچیدگی‌های دیگر منجر شود و فقط باید در شرایط محدود انجام شود.</p>
 <p>برای اطلاعات بیشتر، به <a href="../environments/#using-arbitrary-python-environments">«استفاده از environment‌های دلخواه Python»</a> مراجعه کنید.</p>
-<h2 id="resolution-resolution-strategy">استراتژی resolution {#resolution-strategy}</h2>
+<h2 id="resolution-strategy"><a class="toclink" href="#resolution-strategy">استراتژی resolution</a></h2>
 <p>برای یک مجموعهٔ مشخص از specifierهای dependency، اغلب هیچ مجموعهٔ «صحیح» یکتایی از packageها برای نصب وجود ندارد. در عوض، مجموعه‌های معتبر زیادی از packageها وجود دارند که specifierها را برآورده می‌کنند.</p>
 <p>نه <code>pip</code> و نه uv هیچ تضمینی دربارهٔ مجموعهٔ <em>دقیق</em> packageهایی که نصب خواهند شد نمی‌دهند؛ فقط تضمین می‌کنند که resolution سازگار، قطعی و مطابق با specifierها خواهد بود. به همین دلیل، در برخی موارد <code>pip</code> و uv resolutionهای متفاوتی می‌دهند؛ با این حال، هر دو resolution <em>باید</em> به یک اندازه معتبر باشند.</p>
 <p>برای مثال، در نظر بگیرید:</p>
-<div class="highlight"><span class="filename">requirements.in</span><pre><span></span><code>starlette
-fastapi
+<div class="highlight"><span class="filename">requirements.in</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">starlette</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">fastapi</span>
 </code></pre></div>
 <p>در زمان نوشتن، جدیدترین نسخهٔ <code>starlette</code> برابر <code>0.37.2</code> و جدیدترین نسخهٔ <code>fastapi</code> برابر <code>0.110.0</code> است. با این حال، <code>fastapi==0.110.0</code> به <code>starlette</code> نیز وابسته است و یک کران بالا معرفی می‌کند: <code>starlette&gt;=0.36.3,&lt;0.37.0</code>.</p>
 <p>اگر یک resolver در اولویت قرار دادن جدیدترین نسخهٔ <code>starlette</code> را در نظر بگیرد، باید از نسخهٔ قدیمی‌تری از <code>fastapi</code> استفاده کند که کران بالا روی <code>starlette</code> را حذف می‌کند. در عمل، این کار نیازمند بازگشت به <code>fastapi==0.1.17</code> است:</p>
-<div class="highlight"><span class="filename">requirements.txt</span><pre><span></span><code># This file was autogenerated by uv via the following command:
-#    uv pip compile requirements.in
-annotated-types==0.6.0
-    # via pydantic
-anyio==4.3.0
-    # via starlette
-fastapi==0.1.17
-idna==3.6
-    # via anyio
-pydantic==2.6.3
-    # via fastapi
-pydantic-core==2.16.3
-    # via pydantic
-sniffio==1.3.1
-    # via anyio
-starlette==0.37.2
-    # via fastapi
-typing-extensions==4.10.0
-    # via
-    #   pydantic
-    #   pydantic-core
+<div class="highlight"><span class="filename">requirements.txt</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># This file was autogenerated by uv via the following command:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1">#    uv pip compile requirements.in</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">annotated</span><span class="o">-</span><span class="n">types</span><span class="o">==</span><span class="mf">0.6.0</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="c1"># via pydantic</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">anyio</span><span class="o">==</span><span class="mf">4.3.0</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="c1"># via starlette</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">fastapi</span><span class="o">==</span><span class="mf">0.1.17</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">idna</span><span class="o">==</span><span class="mf">3.6</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="c1"># via anyio</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">pydantic</span><span class="o">==</span><span class="mf">2.6.3</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="c1"># via fastapi</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">pydantic</span><span class="o">-</span><span class="n">core</span><span class="o">==</span><span class="mf">2.16.3</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="c1"># via pydantic</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="n">sniffio</span><span class="o">==</span><span class="mf">1.3.1</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="c1"># via anyio</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">starlette</span><span class="o">==</span><span class="mf">0.37.2</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="c1"># via fastapi</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="n">typing</span><span class="o">-</span><span class="n">extensions</span><span class="o">==</span><span class="mf">4.10.0</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="c1"># via</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="c1">#   pydantic</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="c1">#   pydantic-core</span>
 </code></pre></div>
 <p>در مقابل، اگر یک resolver جدیدترین نسخهٔ <code>fastapi</code> را در اولویت قرار دهد، باید از نسخهٔ قدیمی‌تری از <code>starlette</code> استفاده کند که کران بالا را برآورده کند. در عمل، این کار نیازمند بازگشت به <code>starlette==0.36.3</code> است:</p>
-<div class="highlight"><span class="filename">requirements.txt</span><pre><span></span><code># This file was autogenerated by uv via the following command:
-#    uv pip compile requirements.in
-annotated-types==0.6.0
-    # via pydantic
-anyio==4.3.0
-    # via starlette
-fastapi==0.110.0
-idna==3.6
-    # via anyio
-pydantic==2.6.3
-    # via fastapi
-pydantic-core==2.16.3
-    # via pydantic
-sniffio==1.3.1
-    # via anyio
-starlette==0.36.3
-    # via fastapi
-typing-extensions==4.10.0
-    # via
-    #   fastapi
-    #   pydantic
-    #   pydantic-core
+<div class="highlight"><span class="filename">requirements.txt</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># This file was autogenerated by uv via the following command:</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1">#    uv pip compile requirements.in</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">annotated</span><span class="o">-</span><span class="n">types</span><span class="o">==</span><span class="mf">0.6.0</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="c1"># via pydantic</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">anyio</span><span class="o">==</span><span class="mf">4.3.0</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="c1"># via starlette</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">fastapi</span><span class="o">==</span><span class="mf">0.110.0</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">idna</span><span class="o">==</span><span class="mf">3.6</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="c1"># via anyio</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="n">pydantic</span><span class="o">==</span><span class="mf">2.6.3</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="c1"># via fastapi</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">pydantic</span><span class="o">-</span><span class="n">core</span><span class="o">==</span><span class="mf">2.16.3</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="c1"># via pydantic</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">sniffio</span><span class="o">==</span><span class="mf">1.3.1</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="c1"># via anyio</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="n">starlette</span><span class="o">==</span><span class="mf">0.36.3</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="c1"># via fastapi</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="n">typing</span><span class="o">-</span><span class="n">extensions</span><span class="o">==</span><span class="mf">4.10.0</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="c1"># via</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    <span class="c1">#   fastapi</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    <span class="c1">#   pydantic</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>    <span class="c1">#   pydantic-core</span>
 </code></pre></div>
 <p>وقتی resolutionهای uv به شیوه‌ای نامطلوب با <code>pip</code> تفاوت دارند، اغلب نشانهٔ این است که specifierها بیش از حد آزاد هستند و کاربر باید سفت کردن آن‌ها را در نظر بگیرد. برای مثال، در مورد <code>starlette</code> و <code>fastapi</code>، کاربر می‌تواند <code>fastapi&gt;=0.110.0</code> را الزامی کند.</p>
-<h2 id="pip-check-pip-check"><code>pip check</code> {#pip-check}</h2>
+<h2 id="pip-check"><a class="toclink" href="#pip-check"><code>pip check</code></a></h2>
 <p>در حال حاضر، <code>uv pip check</code> تشخیص‌های زیر را نشان می‌دهد:</p>
 <ul>
 <li>یک package فایل <code>METADATA</code> ندارد، یا فایل <code>METADATA</code> قابل تجزیه نیست.</li>
@@ -4053,42 +4163,42 @@ typing-extensions==4.10.0
 <li>چند نسخه از یک package در virtual environment نصب شده‌اند.</li>
 </ul>
 <p>در برخی موارد، <code>uv pip check</code> تشخیص‌هایی را نشان می‌دهد که <code>pip check</code> نشان نمی‌دهد، و برعکس. برای مثال، برخلاف <code>uv pip check</code>، <code>pip check</code> وقتی چند نسخه از یک package در environment فعلی نصب شده باشند، هشدار <em>نمی‌دهد</em>.</p>
-<h2 id="-user-scheme-user-user-and-the-user-install-scheme"><code>--user</code> و scheme نصب <code>user</code> {#user-and-the-user-install-scheme}</h2>
+<h2 id="user-and-the-user-install-scheme"><a class="toclink" href="#user-and-the-user-install-scheme"><code>--user</code> و scheme نصب <code>user</code></a></h2>
 <p>uv از فلگ <code>--user</code> پشتیبانی نمی‌کند؛ فلگی که packageها را بر اساس scheme نصب <code>user</code> نصب می‌کند. در عوض، توصیه می‌کنیم برای جداسازی نصب packageها از virtual environmentها استفاده کنید.</p>
 <p>علاوه بر این، pip اگر تشخیص دهد کاربر مجوز نوشتن در پوشهٔ هدف را ندارد، به scheme نصب <code>user</code> بازمی‌گردد، همان‌طور که در برخی سیستم‌ها هنگام نصب در Python سیستم اتفاق می‌افتد. uv چنین بازگشتی را پیاده‌سازی نمی‌کند.</p>
 <p>برای اطلاعات بیشتر، به <a href="https://github.com/astral-sh/uv/issues/2077">#2077</a> مراجعه کنید.</p>
-<h2 id="-only-binary-only-binary-enforcement">اعمال <code>--only-binary</code> {#only-binary-enforcement}</h2>
+<h2 id="only-binary-enforcement"><a class="toclink" href="#only-binary-enforcement">اعمال <code>--only-binary</code></a></h2>
 <p>از آرگومان <code>--only-binary</code> برای محدود کردن نصب به distributionهای باینری از پیش ساخته‌شده استفاده می‌شود. وقتی <code>--only-binary :all:</code> داده شود، هم pip و هم uv از build کردن distributionهای منبع از PyPI و registryهای دیگر خودداری می‌کنند.</p>
 <p>با این حال، وقتی یک dependency به‌عنوان یک URL مستقیم ارائه شود (مثلاً <code>uv pip install https://...</code>)، pip گزینهٔ <code>--only-binary</code> را اعمال <em>نمی‌کند</em> و distributionهای منبع را برای همهٔ چنین packageهایی build می‌کند.</p>
 <p>در همین حال، uv گزینهٔ <code>--only-binary</code> را برای dependencyهای مستقیم URL اعمال <em>می‌کند</em>، با یک استثنا: با توجه به <code>uv pip install https://... --only-binary flask</code>، اگر uv نتواند نام package را از پیش استنباط کند، distribution منبع در URL داده‌شده را build <em>خواهد کرد</em>، چون uv نمی‌تواند بدون build کردن metadata آن تعیین کند که آیا package در چنین مواردی «مجاز» است یا نه.</p>
 <p>هم pip و هم uv اجازه می‌دهند requirementهای قابل ویرایش حتی وقتی <code>--only-binary</code> داده شده است، build و نصب شوند. برای مثال، <code>uv pip install -e . --only-binary :all:</code> مجاز است.</p>
-<h2 id="-no-binary-no-binary-enforcement">اعمال <code>--no-binary</code> {#no-binary-enforcement}</h2>
+<h2 id="no-binary-enforcement"><a class="toclink" href="#no-binary-enforcement">اعمال <code>--no-binary</code></a></h2>
 <p>از آرگومان <code>--no-binary</code> برای محدود کردن نصب به distributionهای منبع استفاده می‌شود. وقتی <code>--no-binary</code> داده شود، uv از نصب distributionهای باینری از پیش ساخته‌شده خودداری می‌کند، اما distributionهای باینری‌ای را که از قبل در cache محلی موجود هستند <em>دوباره استفاده می‌کند</em>.</p>
 <p>علاوه بر این، و برخلاف pip، resolver در uv وقتی <code>--no-binary</code> داده شود، همچنان metadata را از distributionهای باینری از پیش ساخته‌شده می‌خواند.</p>
-<h2 id="manylinux_compatible-manylinuxcompatible-enforcement">اعمال <code>manylinux_compatible</code> {#manylinuxcompatible-enforcement}</h2>
+<h2 id="manylinuxcompatible-enforcement"><a class="toclink" href="#manylinuxcompatible-enforcement">اعمال <code>manylinux_compatible</code></a></h2>
 <p><a href="https://peps.python.org/pep-0600/#package-installers">PEP 600</a> سازوکاری را توصیف می‌کند که از طریق آن توزیع‌کنندگان Python می‌توانند با تعریف یک تابع <code>manylinux_compatible</code> روی module کتابخانهٔ استاندارد <code>_manylinux</code>، از سازگاری <code>manylinux</code> خارج شوند.</p>
 <p>uv به <code>manylinux_compatible</code> احترام می‌گذارد، اما فقط در برابر نسخهٔ فعلی glibc آزمایش می‌کند و مقدار بازگشتی <code>manylinux_compatible</code> را به‌صورت سراسری اعمال می‌کند.</p>
 <p>به عبارت دیگر، اگر <code>manylinux_compatible</code> مقدار <code>True</code> برگرداند، uv سیستم را سازگار با <code>manylinux</code> در نظر می‌گیرد؛ اگر مقدار <code>False</code> برگرداند، uv سیستم را ناسازگار با <code>manylinux</code> در نظر می‌گیرد، بدون اینکه <code>manylinux_compatible</code> را برای هر نسخهٔ glibc فراخوانی کند.</p>
 <p>این رویکرد پیاده‌سازی کاملی از spec نیست، اما با پیاده‌سازی‌های رایج و کلی <code>manylinux_compatible</code> مانند <a href="https://pypi.org/project/no-manylinux/"><code>no-manylinux</code></a> سازگار است:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
-
-<span class="n">manylinux1_compatible</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="n">manylinux2010_compatible</span> <span class="o">=</span> <span class="kc">False</span>
-<span class="n">manylinux2014_compatible</span> <span class="o">=</span> <span class="kc">False</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">manylinux_compatible</span><span class="p">(</span><span class="o">*</span><span class="n">_</span><span class="p">,</span> <span class="o">**</span><span class="n">__</span><span class="p">):</span>  <span class="c1"># PEP 600</span>
-    <span class="k">return</span> <span class="kc">False</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">manylinux1_compatible</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">manylinux2010_compatible</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">manylinux2014_compatible</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">def</span><span class="w"> </span><span class="nf">manylinux_compatible</span><span class="p">(</span><span class="o">*</span><span class="n">_</span><span class="p">,</span> <span class="o">**</span><span class="n">__</span><span class="p">):</span>  <span class="c1"># PEP 600</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">return</span> <span class="kc">False</span>
 </code></pre></div>
-<h2 id="bytecode-compilation">کامپایل بایت‌کد {#bytecode-compilation}</h2>
+<h2 id="bytecode-compilation"><a class="toclink" href="#bytecode-compilation">کامپایل بایت‌کد</a></h2>
 <p>برخلاف <code>pip</code>، uv به‌صورت پیش‌فرض هنگام نصب فایل‌های <code>.py</code> را به فایل‌های <code>.pyc</code> کامپایل نمی‌کند (یعنی uv پوشه‌های <code>__pycache__</code> را ایجاد یا پر نمی‌کند). برای فعال کردن کامپایل بایت‌کد هنگام نصب، فلگ <code>--compile-bytecode</code> را به <code>uv pip install</code> یا <code>uv pip sync</code> بدهید، یا environment variable به نام <code>UV_COMPILE_BYTECODE</code> را روی <code>1</code> تنظیم کنید.</p>
 <p>نادیده گرفتن کامپایل بایت‌کد می‌تواند در گردش‌کارها نامطلوب باشد؛ برای مثال، توصیه می‌کنیم کامپایل بایت‌کد را در <a href="../../guides/integration/docker/">buildهای Docker</a> فعال کنید تا زمان راه‌اندازی بهبود یابد (به قیمت افزایش زمان build).</p>
 <p>از آنجا که کامپایل بایت‌کد هشدارهای مختلف صادرشده توسط interpreter Python را سرکوب می‌کند، در موارد نادر ممکن است هنگام اجرای کد Pythonای که با uv نصب شده است، پیام‌های <code>SyntaxWarning</code> یا <code>DeprecationWarning</code> ببینید که هنگام استفاده از <code>pip</code> ظاهر نمی‌شوند. این‌ها هشدارهای معتبری هستند، اما معمولاً در فرایند کامپایل بایت‌کد پنهان می‌مانند و می‌توان آن‌ها را نادیده گرفت، در بالادست اصلاح کرد یا با فعال کردن کامپایل بایت‌کد در uv به همین ترتیب سرکوب کرد.</p>
-<h2 id="spec-strictness-and-spec-enforcement">سخت‌گیری و اعمال spec {#strictness-and-spec-enforcement}</h2>
+<h2 id="strictness-and-spec-enforcement"><a class="toclink" href="#strictness-and-spec-enforcement">سخت‌گیری و اعمال spec</a></h2>
 <p>uv معمولاً سخت‌گیرتر از <code>pip</code> است و اغلب packageهایی را که <code>pip</code> نصب می‌کند رد می‌کند. برای مثال، uv indexهای HTML با fragmentهای نامعتبر URL را رد می‌کند (به <a href="https://peps.python.org/pep-0503/">PEP 503</a> مراجعه کنید)، در حالی که <code>pip</code> چنین fragmentهایی را نادیده می‌گیرد.</p>
 <p>در برخی موارد، uv برای packageهای محبوبی که مشخص است مشکلات خاصی در تطابق با spec دارند، رفتار سهل‌گیرانه‌ای پیاده می‌کند.</p>
 <p>اگر uv یک package را که <code>pip</code> به دلیل نقض spec نصب می‌کند رد کرد، بهترین کار این است که اول سعی کنید نسخهٔ جدیدتری از package را نصب کنید؛ و اگر این کار ناموفق بود، مشکل را به maintainer package گزارش دهید.</p>
-<h2 id="subcommand-pip-pip-command-line-options-and-subcommands">گزینه‌ها و subcommandهای خط فرمان <code>pip</code> {#pip-command-line-options-and-subcommands}</h2>
+<h2 id="pip-command-line-options-and-subcommands"><a class="toclink" href="#pip-command-line-options-and-subcommands">گزینه‌ها و subcommandهای خط فرمان <code>pip</code></a></h2>
 <p>uv از مجموعهٔ کامل گزینه‌های خط فرمان و subcommandهای <code>pip</code> پشتیبانی نمی‌کند، هرچند از زیرمجموعهٔ بزرگی از آن‌ها پشتیبانی می‌کند.</p>
 <p>گزینه‌ها و subcommandهای گمشده بر اساس تقاضای کاربر و پیچیدگی پیاده‌سازی اولویت‌بندی می‌شوند و معمولاً در issueهای جداگانه پیگیری می‌شوند. برای مثال:</p>
 <ul>
@@ -4096,47 +4206,47 @@ typing-extensions==4.10.0
 <li><a href="https://github.com/astral-sh/uv/issues/2077"><code>--user</code></a></li>
 </ul>
 <p>اگر با یک گزینه یا subcommand گمشده روبه‌رو شدید، لطفاً در issue tracker جست‌وجو کنید تا ببینید آیا قبلاً گزارش شده است یا نه، و اگر نشده است، ثبت یک issue جدید را در نظر بگیرید. برای ابراز علاقهٔ خود، می‌توانید به issueهای موجود رأی مثبت بدهید.</p>
-<h2 id="registry-registry-authentication">احراز هویت registry {#registry-authentication}</h2>
+<h2 id="registry-authentication"><a class="toclink" href="#registry-authentication">احراز هویت registry</a></h2>
 <p>uv از گزینه‌های <code>auto</code> یا <code>import</code> در <code>pip</code> برای <code>--keyring-provider</code> پشتیبانی نمی‌کند. در حال حاضر، فقط گزینهٔ <code>subprocess</code> پشتیبانی می‌شود.</p>
 <p>برخلاف <code>pip</code>، uv احراز هویت keyring را به‌صورت پیش‌فرض فعال نمی‌کند.</p>
 <p>uv می‌تواند از credentialهایی استفاده کند که همراه یک درخواست ارائه شده‌اند یا برای URL آن پیش از اینکه سرور یک HTTP 401 برگرداند، cache شده‌اند. برای قواعد حاکم بر جست‌وجوی credential، به <a href="../../concepts/indexes/#using-credential-providers">credential providerها</a> مراجعه کنید.</p>
-<h2 id="egg-egg-support">پشتیبانی از <code>egg</code> {#egg-support}</h2>
+<h2 id="egg-support"><a class="toclink" href="#egg-support">پشتیبانی از <code>egg</code></a></h2>
 <p>uv از قابلیت‌هایی که در <code>pip</code> قدیمی یا منسوخ محسوب می‌شوند پشتیبانی نمی‌کند. برای مثال، uv از distributionهای به سبک <code>.egg</code> پشتیبانی نمی‌کند.</p>
 <p>با این حال، uv تا حدی از (۱) distributionهای به سبک <code>.egg-info</code> (که گاهی در imageهای Docker و environmentهای Conda یافت می‌شوند) و (۲) distributionهای قدیمی و قابل ویرایش به سبک <code>.egg-link</code> پشتیبانی می‌کند.</p>
 <p>به‌طور مشخص، uv از نصب distributionهای جدید به سبک <code>.egg-info</code> یا <code>.egg-link</code> پشتیبانی نمی‌کند، اما در جریان resolution به distributionهای موجود از این دست احترام می‌گذارد، آن‌ها را با <code>uv pip list</code> و <code>uv pip freeze</code> فهرست می‌کند و با <code>uv pip uninstall</code> حذف نصب می‌کند.</p>
-<h2 id="build-constraint-build-constraints">build constraint‌ها {#build-constraints}</h2>
+<h2 id="build-constraints"><a class="toclink" href="#build-constraints">build constraint‌ها</a></h2>
 <p>وقتی constraintها از طریق <code>--constraint</code> (یا <code>UV_CONSTRAINT</code>) ارائه شوند، uv هنگام حل dependencyهای build (یعنی برای build کردن یک distribution منبع)، constraintها را اعمال <em>نمی‌کند</em>. در عوض، build constraintها باید از طریق تنظیم اختصاصی <code>--build-constraint</code> (یا <code>UV_BUILD_CONSTRAINT</code>) ارائه شوند.</p>
 <p>در همین حال، pip وقتی constraintها از طریق <code>PIP_CONSTRAINT</code> مشخص شده باشند، آن‌ها را برای dependencyهای build اعمال می‌کند، اما وقتی از طریق <code>--constraint</code> در خط فرمان ارائه شده باشند، اعمال نمی‌کند.</p>
 <p>برای مثال، برای اینکه مطمئن شوید <code>setuptools 60.0.0</code> برای build کردن هر packageای که dependency build روی <code>setuptools</code> دارد استفاده می‌شود، به‌جای <code>--constraint</code> از <code>--build-constraint</code> استفاده کنید.</p>
-<h2 id="pip-compile-pip-compile-defaults">پیش‌فرض‌های <code>pip compile</code> {#pip-compile-defaults}</h2>
+<h2 id="pip-compile-defaults"><a class="toclink" href="#pip-compile-defaults">پیش‌فرض‌های <code>pip compile</code></a></h2>
 <p>چند تفاوت کوچک اما قابل‌توجه در رفتارهای پیش‌فرض <code>pip compile</code> و <code>pip-tools</code> وجود دارد.</p>
 <p>به‌صورت پیش‌فرض، uv requirementهای کامپایل‌شده را در یک فایل خروجی نمی‌نویسد. در عوض، uv نیاز دارد که کاربر یک فایل خروجی را به‌صورت صریح با گزینهٔ <code>-o</code> یا <code>--output-file</code> مشخص کند.</p>
 <p>به‌صورت پیش‌فرض، uv هنگام خروجی دادن requirementهای کامپایل‌شده، extraها را حذف می‌کند. به عبارت دیگر، uv به‌صورت پیش‌فرض از <code>--strip-extras</code> استفاده می‌کند، در حالی که <code>pip-compile</code> به‌صورت پیش‌فرض از <code>--no-strip-extras</code> استفاده می‌کند. قرار است <code>pip-compile</code> این پیش‌فرض را در نسخهٔ اصلی بعدی (v8.0.0) تغییر دهد و در آن زمان هر دو tool به‌صورت پیش‌فرض از <code>--strip-extras</code> استفاده خواهند کرد. برای حفظ extraها با uv، فلگ <code>--no-strip-extras</code> را به <code>uv pip compile</code> بدهید.</p>
 <p>به‌صورت پیش‌فرض، uv هیچ URL مربوط به index را در فایل خروجی نمی‌نویسد، در حالی که <code>pip-compile</code> هر <code>--index-url</code> یا <code>--extra-index-url</code> را که با پیش‌فرض (PyPI) مطابقت نداشته باشد، خروجی می‌دهد. برای گنجاندن URLهای index در فایل خروجی، فلگ <code>--emit-index-url</code> را به <code>uv pip compile</code> بدهید. برخلاف <code>pip-compile</code>، وقتی <code>--emit-index-url</code> داده شود، uv همهٔ URLهای index را شامل می‌شود، از جمله URL پیش‌فرض index.</p>
-<h2 id="requires-python-requires-python-upper-bounds">کران‌های بالای <code>requires-python</code> {#requires-python-upper-bounds}</h2>
+<h2 id="requires-python-upper-bounds"><a class="toclink" href="#requires-python-upper-bounds">کران‌های بالای <code>requires-python</code></a></h2>
 <p>هنگام ارزیابی بازه‌های <code>requires-python</code> برای dependencyها، uv فقط کران‌های پایین را در نظر می‌گیرد و کران‌های بالا را کاملاً نادیده می‌گیرد. برای مثال، <code>&gt;=3.8, &lt;4</code> به‌عنوان <code>&gt;=3.8</code> در نظر گرفته می‌شود. رعایت کران‌های بالا روی <code>requires-python</code> اغلب به resolutionهایی منجر می‌شود که از نظر صوری درست اما از نظر عملی نادرست هستند، چون مثلاً resolverها به اولین نسخهٔ منتشرشده‌ای بازمی‌گردند که کران بالا را حذف کرده است (به <a href="https://discuss.python.org/t/requires-python-upper-limits/12663">محدودیت‌های بالای <code>Requires-Python</code></a> مراجعه کنید).</p>
-<h2 id="specifier-requires-python-requires-python-specifiers">specifierهای <code>requires-python</code> {#requires-python-specifiers}</h2>
+<h2 id="requires-python-specifiers"><a class="toclink" href="#requires-python-specifiers">specifierهای <code>requires-python</code></a></h2>
 <p>هنگام ارزیابی Python versionها در برابر specifierهای <code>requires-python</code>، uv نسخهٔ کاندیدا را تا اجزای major و minor و patch کوتاه می‌کند و شناسه‌های pre-release و post-release را نادیده می‌گیرد.</p>
 <p>برای مثال، یک project که <code>requires-python: &gt;=3.13</code> را اعلام می‌کند، Python 3.13.0b1 را می‌پذیرد. اگرچه 3.13.0b1 از نظر دقیق بزرگ‌تر از 3.13 نیست، وقتی شناسهٔ pre-release حذف شود، بزرگ‌تر از 3.13 است.</p>
 <p>اگرچه این کار دقیقاً با <a href="https://peps.python.org/pep-0440/">PEP 440</a> مطابقت ندارد، با <a href="https://github.com/pypa/pip/blob/24.1.1/src/pip/_internal/resolution/resolvelib/candidates.py#L540">pip</a> سازگار <em>است</em>.</p>
-<h2 id="package-package-priority">اولویت package {#package-priority}</h2>
+<h2 id="package-priority"><a class="toclink" href="#package-priority">اولویت package</a></h2>
 <p>معمولاً با توجه به مجموعه‌ای از requirementها، راه‌حل‌های ممکن زیادی وجود دارد و یک resolver باید بین آن‌ها انتخاب کند. resolver در uv و resolver در pip مجموعهٔ متفاوتی از اولویت‌های package دارند. اگرچه هر دو resolver ترتیب ارائه‌شده توسط کاربر را به‌عنوان یکی از اولویت‌های خود استفاده می‌کنند، pip <a href="https://pip.pypa.io/en/stable/topics/more-dependency-resolution/#the-resolver-algorithm">اولویت‌های</a> بیشتری دارد که uv ندارد. بنابراین، uv بیشتر از pip تحت تأثیر تغییر در ترتیب کاربر قرار می‌گیرد.</p>
 <p>برای مثال، <code>uv pip install foo bar</code> نسخه‌های جدیدتر <code>foo</code> را نسبت به <code>bar</code> در اولویت قرار می‌دهد و می‌تواند به resolution متفاوتی نسبت به <code>uv pip install bar foo</code> منجر شود. به همین ترتیب، این رفتار برای ترتیب requirementها در فایل‌های ورودی <code>uv pip compile</code> نیز صدق می‌کند.</p>
-<h2 id="wheel-metadata-wheel-filename-and-metadata-validation">اعتبارسنجی نام فایل wheel و metadata {#wheel-filename-and-metadata-validation}</h2>
+<h2 id="wheel-filename-and-metadata-validation"><a class="toclink" href="#wheel-filename-and-metadata-validation">اعتبارسنجی نام فایل wheel و metadata</a></h2>
 <p>به‌صورت پیش‌فرض، uv wheelهایی را رد می‌کند که نام فایل آن‌ها با metadata داخل فایل ناسازگار است. برای مثال، یک wheel به نام <code>foo-1.0.0-py3-none-any.whl</code> که metadataای شامل نسخهٔ <code>1.0.1</code> دارد، توسط uv رد می‌شود، اما توسط pip پذیرفته می‌شود.</p>
 <p>برای اینکه uv را مجبور کنید چنین wheelهایی را بپذیرد، مقدار <code>UV_SKIP_WHEEL_FILENAME_CHECK=1</code> را در environment تنظیم کنید.</p>
-<h2 id="package-package-name-normalization">نرمال‌سازی نام package {#package-name-normalization}</h2>
+<h2 id="package-name-normalization"><a class="toclink" href="#package-name-normalization">نرمال‌سازی نام package</a></h2>
 <p>به‌صورت پیش‌فرض، uv نام packageها را نرمال می‌کند تا با <a href="https://packaging.python.org/en/latest/specifications/name-normalization/#name-normalization">شکل‌های مطابق PEP 503</a> آن‌ها مطابقت داشته باشند و از آن نام‌های نرمال‌شده در همهٔ زمینه‌های خروجی استفاده می‌کند. این با pip تفاوت دارد؛ pip تمایل دارد نام package را دقیقاً همان‌طور که در registry منتشر شده است حفظ کند.</p>
 <p>برای مثال، <code>uv pip list</code> نام‌های نرمال‌شدهٔ packageها را نمایش می‌دهد (مثلاً <code>docstring-parser</code>)، در حالی که <code>pip list</code> نام‌های نرمال‌نشدهٔ packageها را نمایش می‌دهد (مثلاً <code>docstring_parser</code>):</p>
-<div class="highlight"><pre><span></span><code><span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>diff<span class="w"> </span>--side-by-side<span class="w">  </span>&lt;<span class="o">(</span>pip<span class="w"> </span>list<span class="o">)</span><span class="w"> </span>&lt;<span class="o">(</span>uv<span class="w"> </span>pip<span class="w"> </span>list<span class="o">)</span>
-Package<span class="w">          </span>Version<span class="w">                    </span>Package<span class="w">          </span>Version
-----------------<span class="w"> </span>-------<span class="w">                    </span>----------------<span class="w"> </span>-------
-docstring_parser<span class="w"> </span><span class="m">0</span>.16<span class="w">                         </span><span class="p">|</span><span class="w"> </span>docstring-parser<span class="w"> </span><span class="m">0</span>.16
-jaraco.classes<span class="w">   </span><span class="m">3</span>.4.0<span class="w">                        </span><span class="p">|</span><span class="w"> </span>jaraco-classes<span class="w">   </span><span class="m">3</span>.4.0
-more-itertools<span class="w">   </span><span class="m">10</span>.7.0<span class="w">                         </span>more-itertools<span class="w">   </span><span class="m">10</span>.7.0
-pip<span class="w">              </span><span class="m">25</span>.1<span class="w">                           </span>pip<span class="w">              </span><span class="m">25</span>.1
-PyMuPDFb<span class="w">         </span><span class="m">1</span>.24.10<span class="w">                      </span><span class="p">|</span><span class="w"> </span>pymupdfb<span class="w">         </span><span class="m">1</span>.24.10
-PyPDF2<span class="w">           </span><span class="m">3</span>.0.1<span class="w">                        </span><span class="p">|</span><span class="w"> </span>pypdf2<span class="w">           </span><span class="m">3</span>.0.1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">(</span>venv<span class="o">)</span><span class="w"> </span>$<span class="w"> </span>diff<span class="w"> </span>--side-by-side<span class="w">  </span>&lt;<span class="o">(</span>pip<span class="w"> </span>list<span class="o">)</span><span class="w"> </span>&lt;<span class="o">(</span>uv<span class="w"> </span>pip<span class="w"> </span>list<span class="o">)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Package<span class="w">          </span>Version<span class="w">                    </span>Package<span class="w">          </span>Version
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>----------------<span class="w"> </span>-------<span class="w">                    </span>----------------<span class="w"> </span>-------
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>docstring_parser<span class="w"> </span><span class="m">0</span>.16<span class="w">                         </span><span class="p">|</span><span class="w"> </span>docstring-parser<span class="w"> </span><span class="m">0</span>.16
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>jaraco.classes<span class="w">   </span><span class="m">3</span>.4.0<span class="w">                        </span><span class="p">|</span><span class="w"> </span>jaraco-classes<span class="w">   </span><span class="m">3</span>.4.0
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>more-itertools<span class="w">   </span><span class="m">10</span>.7.0<span class="w">                         </span>more-itertools<span class="w">   </span><span class="m">10</span>.7.0
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>pip<span class="w">              </span><span class="m">25</span>.1<span class="w">                           </span>pip<span class="w">              </span><span class="m">25</span>.1
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>PyMuPDFb<span class="w">         </span><span class="m">1</span>.24.10<span class="w">                      </span><span class="p">|</span><span class="w"> </span>pymupdfb<span class="w">         </span><span class="m">1</span>.24.10
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>PyPDF2<span class="w">           </span><span class="m">3</span>.0.1<span class="w">                        </span><span class="p">|</span><span class="w"> </span>pypdf2<span class="w">           </span><span class="m">3</span>.0.1
 </code></pre></div>
 
 
@@ -4145,6 +4255,27 @@ PyPDF2<span class="w">           </span><span class="m">3</span>.0.1<span class=
 
 
 
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="اخرین بروزرسانی">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="23 نوامبر 2026 05:57:54 UTC">23 نوامبر 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
 
 
 
@@ -4155,12 +4286,60 @@ PyPDF2<span class="w">           </span><span class="m">3</span>.0.1<span class=
             </div>
           
           
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
 <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
         </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  برگشت به بالا
+</button>
         
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="پاورقی" >
+        
+          
+          <a href="../compile/" class="md-footer__link md-footer__link--prev" aria-label="قبلی: قفل کردن environment‌ها">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                قبلی
+              </span>
+              <div class="md-ellipsis">
+                قفل کردن environment‌ها
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../reference/" class="md-footer__link md-footer__link--next" aria-label="بعدی: مرجع">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                بعدی
+              </span>
+              <div class="md-ellipsis">
+                مرجع
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4174,6 +4353,55 @@ PyPDF2<span class="w">           </span><span class="m">3</span>.0.1<span class=
   
 </div>
       
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/astral-sh/uv" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://discord.com/invite/astral-sh" target="_blank" rel="noopener" title="discord.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://pypi.org/project/uv/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://x.com/astral_sh" target="_blank" rel="noopener" title="x.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+</div>
+      
     </div>
   </div>
 </footer>
@@ -4183,14 +4411,18 @@ PyPDF2<span class="w">           </span><span class="m">3</span>.0.1<span class=
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.sections", "navigation.indexes", "navigation.tracking", "content.code.annotate", "toc.follow", "navigation.footer", "navigation.top", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../js/extra.js"></script>
       
     
   </body>
