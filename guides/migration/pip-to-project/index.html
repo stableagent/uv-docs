@@ -1,0 +1,4107 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/guides/migration/pip-to-project/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../../pip/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>مهاجرت از pip به یک uv project {#migrating-from-pip-to-a-uv-project} - مستندات رسمی uv (ترجمه فارسی)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="rtl">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pip-uv-project-migrating-from-pip-to-a-uv-project" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-header__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            مستندات رسمی uv (ترجمه فارسی)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              مهاجرت از pip به یک uv project {#migrating-from-pip-to-a-uv-project}
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="زبانه‌ها" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  uv {#uv}
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../concepts/" class="md-tabs__link">
+          
+  
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../getting-started/" class="md-tabs__link">
+          
+  
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../pip/" class="md-tabs__link">
+          
+  
+  
+  Pip
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-nav__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    مستندات رسمی uv (ترجمه فارسی)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uv {#uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرور کلی مفاهیم {#concepts-overview}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/build-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بک‌اند بیلد uv {#the-uv-build-backend}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache کردن {#caching}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/configuration-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    فایل‌های پیکربندی {#configuration-files}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایندکس‌های package {#package-indexes}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌های پیش‌نمایش {#preview-features}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/python-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌های Python {#python-versions}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolution {#resolution}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    toolها {#tools}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authentication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    احراز هویت {#authentication}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    گواهی‌های TLS {#tls-certificates}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI ابزار uv auth {#the-uv-auth-cli}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای Git {#git-credentials}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای HTTP {#http-credentials}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/third-party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سرویس‌های شخص ثالث {#third-party-services}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    projectها {#projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت distributionها {#building-distributions}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پیکربندی projectها {#configuring-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت dependencies {#managing-dependencies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خروجی گرفتن از یک lockfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایجاد پروژه‌ها {#creating-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساختار و فایل‌های project {#project-structure-and-files}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اجرای دستورها در projectها {#running-commands-in-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن و همگام‌سازی {#locking-and-syncing}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/workspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از workspaceها {#using-workspaces}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    شروع کار {#getting-started}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌ها {#features}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/first-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قدم‌های اول با uv {#first-steps-with-uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    دریافت کمک {#getting-help}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب uv {#installing-uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرور کلی راهنماها {#guides-overview}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب و مدیریت Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت و انتشار یک package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    کار کردن روی پروژه‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اجرای scriptها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از toolها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    راهنمای یکپارچه‌سازی‌ها {#integration-guides}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/aws-lambda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با AWS Lambda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS CodeArtifact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/azure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/bazel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Bazel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/coiled/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Coiled
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/dependabot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Dependabot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/fastapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با FastAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/gitlab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در GitLab CI/CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/google/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Artifact Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/jfrog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JFrog Artifactory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/jupyter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Jupyter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/marimo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با marimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/pre-commit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با pre-commit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/pytorch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با PyTorch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../integration/renovate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Renovate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Migration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    راهنماهای مهاجرت {#migration-guides}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مهاجرت از pip به یک uv project {#migrating-from-pip-to-a-uv-project}
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مهاجرت از pip به یک uv project {#migrating-from-pip-to-a-uv-project}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-pip-understanding-pip-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درک workflowهای pip {#understanding-pip-workflows}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درک workflowهای pip {#understanding-pip-workflows}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependency-project-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای پروژه {#project-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements-requirements-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        فایل‌های requirements {#requirements-files}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependency-development-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای توسعه {#development-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependency-platform-platform-specific-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای مخصوص platform {#platform-specific-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv-project-migrating-to-a-uv-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مهاجرت به یک uv project {#migrating-to-a-uv-project}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="مهاجرت به یک uv project {#migrating-to-a-uv-project}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pyprojecttoml-the-pyprojecttoml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        فایل pyproject.toml {#the-pyprojecttoml}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lockfile-uv-the-uv-lockfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lockfile مربوط به uv {#the-uv-lockfile}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements-importing-requirements-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        وارد کردن فایل‌های requirements {#importing-requirements-files}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="وارد کردن فایل‌های requirements {#importing-requirements-files}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constraint-platform-importing-platform-specific-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        وارد کردن constraintهای مخصوص platform {#importing-platform-specific-constraints}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependency-importing-development-dependency-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        وارد کردن فایل‌های dependency توسعه {#importing-development-dependency-files}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-dependency-importing-dependency-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        وارد کردن sourceهای dependency {#importing-dependency-sources}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-project-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        environmentهای پروژه {#project-environments}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        گام‌های بعدی {#next-steps}
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pip
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pip
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    رابط pip {#the-pip-interface}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سازگاری با pip و pip-tools {#compatibility-with-pip-and-pip-tools}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/compile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن environment‌ها {#locking-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اعلام dependency‌ها {#declaring-dependencies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از environment‌های Python {#using-python-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بازرسی environment‌ها {#inspecting-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت package‌ها {#managing-packages}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرجع {#reference}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بنچمارک‌ها {#benchmarks}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب‌کنندهٔ uv {#the-uv-installer}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ذخیره‌سازی {#storage}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی {#internals}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/internals/metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    metadata مربوط به workspace {#workspace-metadata}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/internals/resolver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی resolver {#resolver-internals}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سیاست‌ها {#policies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مجوز {#license}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از platform {#platform-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Python {#python-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Rust {#rust-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌بندی {#versioning}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Troubleshooting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عیب‌یابی {#troubleshooting}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/troubleshooting/build-failures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عیب‌یابی خطاهای build {#troubleshooting-build-failures}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/troubleshooting/reproducible-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مثال‌های قابل تکرار {#reproducible-examples}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#workflow-pip-understanding-pip-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درک workflowهای pip {#understanding-pip-workflows}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درک workflowهای pip {#understanding-pip-workflows}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependency-project-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای پروژه {#project-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements-requirements-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        فایل‌های requirements {#requirements-files}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependency-development-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای توسعه {#development-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependency-platform-platform-specific-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای مخصوص platform {#platform-specific-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uv-project-migrating-to-a-uv-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مهاجرت به یک uv project {#migrating-to-a-uv-project}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="مهاجرت به یک uv project {#migrating-to-a-uv-project}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pyprojecttoml-the-pyprojecttoml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        فایل pyproject.toml {#the-pyprojecttoml}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lockfile-uv-the-uv-lockfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lockfile مربوط به uv {#the-uv-lockfile}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requirements-importing-requirements-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        وارد کردن فایل‌های requirements {#importing-requirements-files}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="وارد کردن فایل‌های requirements {#importing-requirements-files}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constraint-platform-importing-platform-specific-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        وارد کردن constraintهای مخصوص platform {#importing-platform-specific-constraints}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dependency-importing-development-dependency-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        وارد کردن فایل‌های dependency توسعه {#importing-development-dependency-files}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-dependency-importing-dependency-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        وارد کردن sourceهای dependency {#importing-dependency-sources}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#environment-project-environments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        environmentهای پروژه {#project-environments}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        گام‌های بعدی {#next-steps}
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pip-uv-project-migrating-from-pip-to-a-uv-project">مهاجرت از pip به یک uv project {#migrating-from-pip-to-a-uv-project}</h1>
+<p>در این راهنما، تبدیل از یک workflow مبتنی بر <code>pip</code> و <code>pip-tools</code> که حول فایل‌های <code>requirements</code> می‌چرخد، به workflow پروژهٔ uv با استفاده از یک فایل <code>pyproject.toml</code> و یک فایل <code>uv.lock</code> بررسی می‌شود.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>اگر به دنبال مهاجرت از <code>pip</code> و <code>pip-tools</code> به رابط جایگزین (drop-in) uv هستید یا از یک workflow موجود که در آن از پیش از یک <code>pyproject.toml</code> استفاده می‌کنید، آن راهنماها هنوز نوشته نشده‌اند. برای پیگیری پیشرفت، <a href="https://github.com/astral-sh/uv/issues/5200">#5200</a> را ببینید.</p>
+</div>
+<p>با یک مرور کلی بر توسعه با <code>pip</code> شروع می‌کنیم، سپس به مهاجرت به uv می‌پردازیم.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>اگر با این اکوسیستم آشنا هستید، می‌توانید مستقیم به دستورالعمل‌های
+<a href="#importing-requirements-files">وارد کردن فایل‌های requirements</a> بروید.</p>
+</div>
+<h2 id="workflow-pip-understanding-pip-workflows">درک workflowهای pip {#understanding-pip-workflows}</h2>
+<h3 id="dependency-project-dependencies">dependencyهای پروژه {#project-dependencies}</h3>
+<p>وقتی می‌خواهید از یک package در پروژهٔ خود استفاده کنید، ابتدا باید آن را نصب کنید. <code>pip</code> از نصب دستوری (imperative) packageها پشتیبانی می‌کند، برای نمونه:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>fastapi
+</code></pre></div>
+<p>این کار package را در environmentای نصب می‌کند که <code>pip</code> در آن نصب شده است. این environment ممکن است یک virtual environment باشد، یا environment سراسری نصب Python سیستم شما.</p>
+<p>سپس می‌توانید یک اسکریپت Python را که به آن package نیاز دارد اجرا کنید:</p>
+<div class="highlight"><span class="filename">example.py</span><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">fastapi</span>
+</code></pre></div>
+<p>بهترین روش این است که برای هر پروژه یک virtual environment ایجاد کنید تا از قاطی شدن packageها بین آن‌ها جلوگیری شود. برای نمونه:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>venv
+<span class="gp">$ </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<span class="gp">$ </span>pip<span class="w"> </span>...
+</code></pre></div>
+<p>ما در بخش <a href="#project-environments">environmentهای پروژه</a> زیر دوباره به این موضوع بازمی‌گردیم.</p>
+<h3 id="requirements-requirements-files">فایل‌های requirements {#requirements-files}</h3>
+<p>هنگام به اشتراک گذاشتن پروژه‌ها با دیگران، مفید است که همهٔ packageهایی را که نیاز دارید از پیش اعلام کنید. <code>pip</code> از نصب requirementها از یک فایل پشتیبانی می‌کند، برای نمونه:</p>
+<div class="highlight"><span class="filename">requirements.txt</span><pre><span></span><code>fastapi
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</code></pre></div>
+<p>توجه کنید که در بالا، <code>fastapi</code> به یک نسخهٔ مشخص «قفل» نشده است — هر کسی که روی پروژه کار می‌کند ممکن است نسخهٔ متفاوتی از <code>fastapi</code> را نصب کرده باشد. <code>pip-tools</code> برای بهبود این تجربه ساخته شد.</p>
+<p>هنگام استفاده از <code>pip-tools</code>، فایل‌های requirements هم dependencyهای پروژهٔ شما را مشخص می‌کنند و هم dependencyها را به یک نسخهٔ مشخص قفل می‌کنند — پسوند فایل برای تمایز بین این دو به کار می‌رود. برای نمونه، اگر به <code>fastapi</code> و <code>pydantic</code> نیاز دارید، آن‌ها را در یک فایل <code>requirements.in</code> مشخص می‌کنید:</p>
+<div class="highlight"><span class="filename">requirements.in</span><pre><span></span><code>fastapi
+pydantic&gt;2
+</code></pre></div>
+<p>توجه کنید که روی <code>pydantic</code> یک version constraint وجود دارد — این یعنی فقط نسخه‌های <code>pydantic</code> که بعد از <code>2.0.0</code> هستند می‌توانند استفاده شوند. در مقابل، <code>fastapi</code> هیچ version constraintای ندارد — هر نسخه‌ای می‌تواند استفاده شود.</p>
+<p>این dependencyها را می‌توان در یک فایل <code>requirements.txt</code> کامپایل کرد:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>pip-compile<span class="w"> </span>requirements.in<span class="w"> </span>-o<span class="w"> </span>requirements.txt
+</code></pre></div>
+<div class="highlight"><span class="filename">requirements.txt</span><pre><span></span><code>annotated-types==0.7.0
+    # via pydantic
+anyio==4.8.0
+    # via starlette
+fastapi==0.115.11
+    # via -r requirements.in
+idna==3.10
+    # via anyio
+pydantic==2.10.6
+    # via
+    #   -r requirements.in
+    #   fastapi
+pydantic-core==2.27.2
+    # via pydantic
+sniffio==1.3.1
+    # via anyio
+starlette==0.46.1
+    # via fastapi
+typing-extensions==4.12.2
+    # via
+    #   fastapi
+    #   pydantic
+    #   pydantic-core
+</code></pre></div>
+<p>در اینجا همهٔ version constraintها <em>دقیق</em> هستند. فقط یک نسخهٔ واحد از هر package می‌تواند استفاده شود. مثال بالا با <code>uv pip compile</code> ساخته شده است، اما می‌توانست با <code>pip-compile</code> از <code>pip-tools</code> نیز ساخته شود.</p>
+<p>هرچند کمتر رایج است، فایل <code>requirements.txt</code> را می‌توان با استفاده از <code>pip freeze</code> نیز ساخت؛ به این صورت که ابتدا dependencyهای ورودی را در environment نصب می‌کنید و سپس نسخه‌های نصب‌شده را صادر می‌کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.in
+<span class="gp">$ </span>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>requirements.txt
+</code></pre></div>
+<div class="highlight"><span class="filename">requirements.txt</span><pre><span></span><code>annotated-types==0.7.0
+anyio==4.8.0
+fastapi==0.115.11
+idna==3.10
+pydantic==2.10.6
+pydantic-core==2.27.2
+sniffio==1.3.1
+starlette==0.46.1
+typing-extensions==4.12.2
+</code></pre></div>
+<p>پس از کامپایل dependencyها به یک مجموعهٔ قفل‌شده از نسخه‌ها، این فایل‌ها در کنترل نسخه ثبت و همراه با پروژه توزیع می‌شوند.</p>
+<p>سپس، وقتی کسی می‌خواهد از پروژه استفاده کند، از فایل requirements نصب می‌کند:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</code></pre></div>
+<!--- TODO: Discuss equivalent commands for `uv pip compile` and `pip compile` -->
+
+<h3 id="dependency-development-dependencies">dependencyهای توسعه {#development-dependencies}</h3>
+<p>قالب فایل requirements در هر بار فقط می‌تواند یک مجموعهٔ واحد از dependencyها را توصیف کند. این یعنی اگر _group_های دیگری از dependencyها دارید، مانند dependencyهای توسعه، به فایل‌های جداگانه نیاز دارند. برای نمونه، یک فایل dependency برای <code>-dev</code> ایجاد می‌کنیم:</p>
+<div class="highlight"><span class="filename">requirements-dev.in</span><pre><span></span><code>-r requirements.in
+-c requirements.txt
+
+pytest
+</code></pre></div>
+<p>توجه کنید که requirementهای پایه با <code>-r requirements.in</code> گنجانده شده‌اند. این کار تضمین می‌کند که environment توسعه <em>همهٔ</em> dependencyها را با هم در نظر می‌گیرد. <code>-c requirements.txt</code> نسخهٔ package را <em>محدود</em> می‌کند تا مطمئن شود <code>requirements-dev.txt</code> از همان نسخه‌هایی استفاده می‌کند که <code>requirements.txt</code> استفاده می‌کند.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>رایج است که به‌جای استفاده از هر دو مورد
+<code>-r requirements.in</code> و <code>-c requirements.txt</code>، مستقیم از <code>-r requirements.txt</code> استفاده شود. در نسخه‌های حاصلِ package هیچ تفاوتی نیست، اما استفاده از هر دو فایل حاشیه‌نویسی‌هایی (annotation) تولید می‌کند که به شما امکان می‌دهد تشخیص دهید کدام dependencyها <em>مستقیم</em> هستند (با <code>-r requirements.in</code> حاشیه‌نویسی شده‌اند) و کدام‌ها <em>غیرمستقیم</em> هستند (فقط با <code>-c requirements.txt</code> حاشیه‌نویسی شده‌اند).</p>
+</div>
+<p>dependencyهای توسعهٔ کامپایل‌شده به این شکل‌اند:</p>
+<div class="highlight"><span class="filename">requirements-dev.txt</span><pre><span></span><code>annotated-types==0.7.0
+    # via
+    #   -c requirements.txt
+    #   pydantic
+anyio==4.8.0
+    # via
+    #   -c requirements.txt
+    #   starlette
+fastapi==0.115.11
+    # via
+    #   -c requirements.txt
+    #   -r requirements.in
+idna==3.10
+    # via
+    #   -c requirements.txt
+    #   anyio
+iniconfig==2.0.0
+    # via pytest
+packaging==24.2
+    # via pytest
+pluggy==1.5.0
+    # via pytest
+pydantic==2.10.6
+    # via
+    #   -c requirements.txt
+    #   -r requirements.in
+    #   fastapi
+pydantic-core==2.27.2
+    # via
+    #   -c requirements.txt
+    #   pydantic
+pytest==8.3.5
+    # via -r requirements-dev.in
+sniffio==1.3.1
+    # via
+    #   -c requirements.txt
+    #   anyio
+starlette==0.46.1
+    # via
+    #   -c requirements.txt
+    #   fastapi
+typing-extensions==4.12.2
+    # via
+    #   -c requirements.txt
+    #   fastapi
+    #   pydantic
+    #   pydantic-core
+</code></pre></div>
+<p>مانند فایل‌های dependency پایه، این‌ها نیز در کنترل نسخه ثبت و همراه با پروژه توزیع می‌شوند. وقتی کسی می‌خواهد روی پروژه کار کند، از فایل requirements نصب می‌کند:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements-dev.txt
+</code></pre></div>
+<h3 id="dependency-platform-platform-specific-dependencies">dependencyهای مخصوص platform {#platform-specific-dependencies}</h3>
+<p>هنگام کامپایل dependencyها با <code>pip</code> یا <code>pip-tools</code>، نتیجه فقط روی همان platformای قابل استفاده است که روی آن ساخته شده است. این موضوع برای پروژه‌هایی که باید روی چند platform قابل استفاده باشند، مانند Windows و macOS، مشکل ایجاد می‌کند.</p>
+<p>برای نمونه، یک dependency ساده را در نظر بگیرید:</p>
+<div class="highlight"><span class="filename">requirements.in</span><pre><span></span><code>tqdm
+</code></pre></div>
+<p>روی Linux، این به صورت زیر کامپایل می‌شود:</p>
+<div class="highlight"><span class="filename">requirements-linux.txt</span><pre><span></span><code>tqdm==4.67.1
+    # via -r requirements.in
+</code></pre></div>
+<p>در حالی که روی Windows، به صورت زیر کامپایل می‌شود:</p>
+<div class="highlight"><span class="filename">requirements-win.txt</span><pre><span></span><code>colorama==0.4.6
+    # via tqdm
+tqdm==4.67.1
+    # via -r requirements.in
+</code></pre></div>
+<p><code>colorama</code> یک dependency مخصوص Windows برای <code>tqdm</code> است.</p>
+<p>هنگام استفاده از <code>pip</code> و <code>pip-tools</code>، یک پروژه باید برای هر platform پشتیبانی‌شده یک فایل قفل requirements اعلام کند.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>resolver مربوط به uv می‌تواند dependencyها را برای چند platform به‌صورت هم‌زمان کامپایل کند (ببینید <a href="../../../concepts/resolution/#universal-resolution">"universal resolution"</a>)،
+و به شما امکان می‌دهد از یک فایل <code>requirements.txt</code> واحد برای همهٔ platformها استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>pip<span class="w"> </span>compile<span class="w"> </span>--universal<span class="w"> </span>requirements.in
+</code></pre></div>
+<div class="highlight"><span class="filename">requirements.txt</span><pre><span></span><code>colorama==0.4.6 ; sys_platform == 'win32'
+    # via tqdm
+tqdm==4.67.1
+    # via -r requirements.in
+</code></pre></div>
+<p>این حالت resolution هنگام استفاده از یک <code>pyproject.toml</code> و <code>uv.lock</code> نیز به کار می‌رود.</p>
+</div>
+<h2 id="uv-project-migrating-to-a-uv-project">مهاجرت به یک uv project {#migrating-to-a-uv-project}</h2>
+<h3 id="pyprojecttoml-the-pyprojecttoml">فایل <code>pyproject.toml</code> {#the-pyprojecttoml}</h3>
+<p>فایل <code>pyproject.toml</code> یک فایل استاندارد برای metadata پروژهٔ Python است. این فایل جایگزین فایل‌های <code>requirements.in</code> می‌شود و به شما امکان می‌دهد groupهای دلخواه از dependencyهای پروژه را نمایش دهید. همچنین یک مکان متمرکز برای metadata دربارهٔ پروژهٔ شما، مانند build system یا تنظیمات tool، فراهم می‌کند.</p>
+<!-- TODO: Link to the official docs on this or write more -->
+
+<p>برای نمونه، فایل‌های <code>requirements.in</code> و <code>requirements-dev.in</code> بالا را می‌توان به‌صورت زیر به یک <code>pyproject.toml</code> ترجمه کرد:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"example"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.0.1"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"fastapi"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"pydantic&gt;2"</span>
+<span class="p">]</span>
+
+<span class="k">[dependency-groups]</span>
+<span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pytest"</span><span class="p">]</span>
+</code></pre></div>
+<p>دستورهای لازم برای خودکارسازی این وارد کردن‌ها را در ادامه بررسی می‌کنیم.</p>
+<h3 id="lockfile-uv-the-uv-lockfile">lockfile مربوط به uv {#the-uv-lockfile}</h3>
+<p>uv از یک lockfile (<code>uv.lock</code>) برای قفل کردن نسخه‌های package استفاده می‌کند. قالب این فایل مخصوص uv است و به uv امکان می‌دهد از قابلیت‌های پیشرفته پشتیبانی کند. این فایل جایگزین فایل‌های <code>requirements.txt</code> می‌شود.</p>
+<p>lockfile هنگام افزودن dependencyها به‌صورت خودکار ایجاد و پر می‌شود، اما می‌توانید آن را به‌صراحت با <code>uv lock</code> ایجاد کنید.</p>
+<p>برخلاف فایل‌های <code>requirements.txt</code>، فایل <code>uv.lock</code> می‌تواند groupهای دلخواه از dependencyها را نمایش دهد، پس برای قفل کردن dependencyهای توسعه به چند فایل نیاز نیست.</p>
+<p>lockfile مربوط به uv همیشه <a href="../../../concepts/resolution/#universal-resolution">universal</a> است، پس برای
+<a href="#platform-specific-dependencies">قفل کردن dependencyها برای هر platform</a> به چند فایل نیاز نیست. این کار تضمین می‌کند که همهٔ توسعه‌دهندگان، صرف‌نظر از ماشین خود، از نسخه‌های قفل‌شدهٔ سازگار dependencyها استفاده می‌کنند.</p>
+<p>lockfile مربوط به uv همچنین از مفاهیمی مانند
+<a href="../../../concepts/indexes/#pinning-a-package-to-an-index">سنجاق کردن (pin) packageها به indexهای مشخص</a> پشتیبانی می‌کند،
+که در فایل‌های <code>requirements.txt</code> قابل نمایش نیست.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>اگر فقط نیاز دارید برای زیرمجموعه‌ای از platformها قفل کنید، از تنظیم
+<a href="../../../concepts/resolution/#limited-resolution-environments"><code>tool.uv.environments</code></a> استفاده کنید
+تا resolution و lockfile را محدود کنید.</p>
+</div>
+<p>برای یادگیری بیشتر، مستندات <a href="../../../concepts/projects/layout/#the-lockfile">lockfile</a> را ببینید.</p>
+<h3 id="requirements-importing-requirements-files">وارد کردن فایل‌های requirements {#importing-requirements-files}</h3>
+<p>ابتدا، اگر هنوز یک <code>pyproject.toml</code> ایجاد نکرده‌اید، ایجاد کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>init
+</code></pre></div>
+<p>سپس، ساده‌ترین راه برای وارد کردن requirementها استفاده از <code>uv add</code> است:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>-r<span class="w"> </span>requirements.in
+</code></pre></div>
+<p>با این حال، در این گذار ظرافت‌هایی وجود دارد. توجه کنید که ما از فایل <code>requirements.in</code> استفاده کردیم که نسخه‌های package را به نسخه‌های دقیق سنجاق نمی‌کند، پس uv برای این packageها نسخه‌های جدید را حل می‌کند. ممکن است بخواهید همچنان از نسخه‌های قفل‌شدهٔ پیشین خود از <code>requirements.txt</code> استفاده کنید تا هنگام جابه‌جایی به uv، هیچ‌یک از نسخه‌های dependency شما تغییر نکند.</p>
+<p>راه‌حل این است که نسخه‌های قفل‌شدهٔ خود را به‌عنوان <em>constraint</em> اضافه کنید. uv از استفاده از این‌ها در <code>add</code> برای حفظ نسخه‌های قفل‌شده پشتیبانی می‌کند:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>-r<span class="w"> </span>requirements.in<span class="w"> </span>-c<span class="w"> </span>requirements.txt
+</code></pre></div>
+<p>نسخه‌های موجود شما هنگام تولید یک فایل <code>uv.lock</code> حفظ می‌شوند.</p>
+<h4 id="constraint-platform-importing-platform-specific-constraints">وارد کردن constraintهای مخصوص platform {#importing-platform-specific-constraints}</h4>
+<p>اگر dependencyهای مخصوص platform شما در فایل‌های جداگانه کامپایل شده‌اند، همچنان می‌توانید به یک lockfile universal گذار کنید. با این حال، نمی‌توانید فقط از <code>-c</code> برای مشخص کردن constraintها از فایل‌های <code>requirements.txt</code> مخصوص platform خود استفاده کنید، چون آن‌ها markerهایی را که environment را توصیف می‌کنند شامل نمی‌شوند و در نتیجه با هم در تضاد قرار می‌گیرند.</p>
+<p>برای افزودن markerهای لازم، از <code>uv pip compile</code> برای تبدیل فایل‌های موجود خود استفاده کنید. برای نمونه، با توجه به مورد زیر:</p>
+<div class="highlight"><span class="filename">requirements-win.txt</span><pre><span></span><code>colorama==0.4.6
+    # via tqdm
+tqdm==4.67.1
+    # via -r requirements.in
+</code></pre></div>
+<p>markerها را می‌توان با این دستور اضافه کرد:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>pip<span class="w"> </span>compile<span class="w"> </span>requirements.in<span class="w"> </span>-o<span class="w"> </span>requirements-win.txt<span class="w"> </span>--python-platform<span class="w"> </span>windows<span class="w"> </span>--no-strip-markers
+</code></pre></div>
+<p>توجه کنید که خروجی حاصل شامل یک marker مربوط به Windows روی <code>colorama</code> است:</p>
+<div class="highlight"><span class="filename">requirements-win.txt</span><pre><span></span><code>colorama==0.4.6 ; sys_platform == 'win32'
+    # via tqdm
+tqdm==4.67.1
+    # via -r requirements.in
+</code></pre></div>
+<p>هنگام استفاده از <code>-o</code>، uv نسخه‌ها را به‌گونه‌ای محدود می‌کند که در صورت امکان با فایل خروجی موجود مطابقت داشته باشند.</p>
+<p>markerها را می‌توان با تغییر مقدارهای <code>--python-platform</code> و <code>-o</code> برای هر فایل requirements که باید وارد کنید، برای platformهای دیگر نیز اضافه کرد؛ برای نمونه، به <code>linux</code> و <code>macos</code>.</p>
+<p>وقتی هر فایل <code>requirements.txt</code> تبدیل شد، dependencyها را می‌توان با <code>uv add</code> به <code>pyproject.toml</code> و <code>uv.lock</code> وارد کرد:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>-r<span class="w"> </span>requirements.in<span class="w"> </span>-c<span class="w"> </span>requirements-win.txt<span class="w"> </span>-c<span class="w"> </span>requirements-linux.txt
+</code></pre></div>
+<h4 id="dependency-importing-development-dependency-files">وارد کردن فایل‌های dependency توسعه {#importing-development-dependency-files}</h4>
+<p>همان‌طور که در بخش <a href="#development-dependencies">dependencyهای توسعه</a> بحث شد، رایج است که groupهایی از dependencyها برای اهداف توسعه وجود داشته باشد.</p>
+<p>برای وارد کردن dependencyهای توسعه، هنگام <code>uv add</code> از فلگ <code>--dev</code> استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>-r<span class="w"> </span>requirements-dev.in<span class="w"> </span>-c<span class="w"> </span>requirements-dev.txt
+</code></pre></div>
+<p>اگر فایل <code>requirements-dev.in</code> فایل <code>requirements.in</code> والد را از طریق <code>-r</code> شامل می‌شود، باید آن را حذف کنید تا از افزودن requirementهای پایه به dependency group مربوط به <code>dev</code> جلوگیری شود. مثال زیر از <code>sed</code> برای حذف خط‌هایی که با <code>-r</code> شروع می‌شوند استفاده می‌کند و سپس نتیجه را به <code>uv add</code> می‌فرستد (pipe می‌کند):</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>sed<span class="w"> </span><span class="s1">'/^-r /d'</span><span class="w"> </span>requirements-dev.in<span class="w"> </span><span class="p">|</span><span class="w"> </span>uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>-r<span class="w"> </span>-<span class="w"> </span>-c<span class="w"> </span>requirements-dev.txt
+</code></pre></div>
+<p>علاوه بر dependency group مربوط به <code>dev</code>، uv از نام‌های دلخواه group نیز پشتیبانی می‌کند. برای نمونه، اگر یک مجموعهٔ اختصاصی از dependencyها برای ساخت مستندات خود نیز دارید، می‌توان آن‌ها را به یک group با نام <code>docs</code> وارد کرد:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>-r<span class="w"> </span>requirements-docs.in<span class="w"> </span>-c<span class="w"> </span>requirements-docs.txt<span class="w"> </span>--group<span class="w"> </span>docs
+</code></pre></div>
+<h4 id="source-dependency-importing-dependency-sources">وارد کردن sourceهای dependency {#importing-dependency-sources}</h4>
+<p>هنگام وارد کردن requirementها روی مسیرهای محلی یا مخزن‌های Git، برای نمونه:</p>
+<div class="highlight"><span class="filename">requirements.in</span><pre><span></span><code>./path-dep
+-e ./editable-path-dep
+git-dep @ git+https://github.com/astral-sh/git-dep
+</code></pre></div>
+<p>uv آن‌ها را به <a href="../../../concepts/projects/dependencies/#dependency-sources">dependency sourceها</a> در جدول <code>[tool.uv.sources]</code> در <code>pyproject.toml</code> نگاشت می‌کند:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"path-dep"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"editable-path-dep"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"git-dep"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">path-dep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"./path-dep"</span><span class="w"> </span><span class="p">}</span>
+<span class="n">editable-path-dep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"./editable-path-dep"</span><span class="p">,</span><span class="w"> </span><span class="n">editable</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="n">git-dep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/astral-sh/git-dep"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<h3 id="environment-project-environments">environmentهای پروژه {#project-environments}</h3>
+<p>برخلاف <code>pip</code>، uv حول مفهوم یک virtual environment «فعال» متمرکز نیست. در عوض، uv برای هر پروژه از یک virtual environment اختصاصی در یک پوشهٔ <code>.venv</code> استفاده می‌کند. این environment به‌صورت خودکار مدیریت می‌شود، پس وقتی یک دستور را اجرا می‌کنید، مانند <code>uv add</code>، environment با dependencyهای پروژه همگام می‌شود.</p>
+<p>روش ترجیحی برای اجرای دستورها در environment استفاده از <code>uv run</code> است، برای نمونه:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>run<span class="w"> </span>pytest
+</code></pre></div>
+<p>پیش از هر فراخوانی <code>uv run</code>، uv بررسی می‌کند که lockfile با <code>pyproject.toml</code> به‌روز باشد و environment با lockfile به‌روز باشد، و پروژهٔ شما را بدون نیاز به دخالت دستی همگام نگه می‌دارد. <code>uv run</code> تضمین می‌کند که دستور شما در یک environment سازگار و قفل‌شده اجرا شود.</p>
+<p>project environment را می‌توان به‌صراحت با <code>uv sync</code> نیز ایجاد کرد؛ برای نمونه، برای استفاده با ویرایشگرها.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>وقتی در پروژه‌ها هستید، uv به‌صورت پیش‌فرض یک <code>.venv</code> را در پوشهٔ پروژه ترجیح می‌دهد و environment فعال را که با متغیر <code>VIRTUAL_ENV</code> اعلام شده است نادیده می‌گیرد. می‌توانید با فلگ <code>--active</code> استفاده از environment فعال را انتخاب کنید.</p>
+</div>
+<p>برای یادگیری بیشتر، مستندات
+<a href="../../../concepts/projects/layout/#the-project-environment">project environment</a> را ببینید.</p>
+<h2 id="next-steps">گام‌های بعدی {#next-steps}</h2>
+<p>حالا که به uv مهاجرت کرده‌اید، صفحهٔ
+<a href="../../../concepts/projects/">مفهوم پروژه</a> را برای جزئیات بیشتر دربارهٔ پروژه‌های uv ببینید.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

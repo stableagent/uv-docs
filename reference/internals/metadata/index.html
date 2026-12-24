@@ -1,0 +1,3958 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/reference/internals/metadata/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../resolver/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>metadata مربوط به workspace {#workspace-metadata} - مستندات رسمی uv (ترجمه فارسی)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="rtl">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#metadata-workspace-workspace-metadata" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-header__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            مستندات رسمی uv (ترجمه فارسی)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              metadata مربوط به workspace {#workspace-metadata}
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="زبانه‌ها" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  uv {#uv}
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../concepts/" class="md-tabs__link">
+          
+  
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../getting-started/" class="md-tabs__link">
+          
+  
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guides/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../pip/" class="md-tabs__link">
+          
+  
+  
+  Pip
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-nav__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    مستندات رسمی uv (ترجمه فارسی)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uv {#uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرور کلی مفاهیم {#concepts-overview}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/build-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بک‌اند بیلد uv {#the-uv-build-backend}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache کردن {#caching}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/configuration-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    فایل‌های پیکربندی {#configuration-files}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایندکس‌های package {#package-indexes}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌های پیش‌نمایش {#preview-features}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/python-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌های Python {#python-versions}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolution {#resolution}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    toolها {#tools}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authentication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    احراز هویت {#authentication}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    گواهی‌های TLS {#tls-certificates}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI ابزار uv auth {#the-uv-auth-cli}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای Git {#git-credentials}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای HTTP {#http-credentials}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/authentication/third-party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سرویس‌های شخص ثالث {#third-party-services}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    projectها {#projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت distributionها {#building-distributions}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پیکربندی projectها {#configuring-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت dependencies {#managing-dependencies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خروجی گرفتن از یک lockfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایجاد پروژه‌ها {#creating-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساختار و فایل‌های project {#project-structure-and-files}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اجرای دستورها در projectها {#running-commands-in-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن و همگام‌سازی {#locking-and-syncing}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/projects/workspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از workspaceها {#using-workspaces}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    شروع کار {#getting-started}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌ها {#features}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/first-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قدم‌های اول با uv {#first-steps-with-uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    دریافت کمک {#getting-help}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب uv {#installing-uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرور کلی راهنماها {#guides-overview}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/install-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب و مدیریت Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت و انتشار یک package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    کار کردن روی پروژه‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اجرای scriptها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از toolها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    راهنمای یکپارچه‌سازی‌ها {#integration-guides}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/aws-lambda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با AWS Lambda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS CodeArtifact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/azure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/bazel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Bazel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/coiled/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Coiled
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/dependabot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Dependabot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/fastapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با FastAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/gitlab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در GitLab CI/CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/google/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Artifact Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/jfrog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JFrog Artifactory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/jupyter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Jupyter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/marimo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با marimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/pre-commit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با pre-commit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/pytorch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با PyTorch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/renovate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Renovate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Migration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    راهنماهای مهاجرت {#migration-guides}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/migration/pip-to-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مهاجرت از pip به یک uv project {#migrating-from-pip-to-a-uv-project}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pip
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pip
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    رابط pip {#the-pip-interface}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سازگاری با pip و pip-tools {#compatibility-with-pip-and-pip-tools}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/compile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن environment‌ها {#locking-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اعلام dependency‌ها {#declaring-dependencies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از environment‌های Python {#using-python-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بازرسی environment‌ها {#inspecting-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت package‌ها {#managing-packages}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرجع {#reference}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بنچمارک‌ها {#benchmarks}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب‌کنندهٔ uv {#the-uv-installer}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ذخیره‌سازی {#storage}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی {#internals}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    metadata مربوط به workspace {#workspace-metadata}
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    metadata مربوط به workspace {#workspace-metadata}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#package-installed-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        packageهای نصب‌شده {#installed-packages}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#package-handling-multiple-versions-of-a-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        برخورد با چند نسخه از یک package {#handling-multiple-versions-of-a-package}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema {#schema}
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resolver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی resolver {#resolver-internals}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سیاست‌ها {#policies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../policies/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مجوز {#license}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../policies/platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از platform {#platform-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../policies/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Python {#python-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../policies/rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Rust {#rust-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../policies/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌بندی {#versioning}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Troubleshooting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عیب‌یابی {#troubleshooting}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/build-failures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عیب‌یابی خطاهای build {#troubleshooting-build-failures}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/reproducible-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مثال‌های قابل تکرار {#reproducible-examples}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#package-installed-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        packageهای نصب‌شده {#installed-packages}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#package-handling-multiple-versions-of-a-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        برخورد با چند نسخه از یک package {#handling-multiple-versions-of-a-package}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-schema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Schema {#schema}
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="metadata-workspace-workspace-metadata">metadata مربوط به workspace {#workspace-metadata}</h1>
+<p><code>uv workspace metadata</code> اطلاعاتی را که uv دربارهٔ workspace یا script مربوط به PEP 723 شما دارد،
+به‌صورت JSON صادر می‌کند تا toolهای دیگر بتوانند از آن استفاده کنند. اگر به اطلاعات موجود در یک
+<code>uv.lock</code> یا lockfile مربوط به script دسترسی می‌خواهید، خروجی این دستور را ترجیح دهید: قالب
+lockfile تضمین‌شده نیست که پایدار بماند. برای درخواست metadata مربوط به یک script،
+<code>--script path/to/script.py</code> را ارسال کنید.</p>
+<p>برای نصب packageهای انتخاب‌شده پیش از جمع‌آوری اطلاعات مالکیت module، <code>--sync</code> را ارسال کنید.
+همگام‌سازی به‌طور پیش‌فرض packageهای نصب‌شدهٔ نامرتبط را حفظ می‌کند؛ برای حذف آن‌ها <code>--exact</code> را
+اضافه کنید.</p>
+<p>ساختار اصلی، فیلد "resolution" است که گراف dependency را با نسخه‌های دقیق package که یک <code>uv.lock</code>
+رمزگذاری می‌کند، در بر می‌گیرد.</p>
+<p>یال‌های گراف، <code>dependencies</code>ای هستند که هر node تعریف می‌کند. این‌ها نیز باید هنگام نصب node نصب
+شوند، همراه با <code>dependencies</code> آن‌ها به‌صورت بازگشتی. چرخه‌ها در این گراف عادی هستند. هر ورودی
+dependency شامل یک <code>id</code> برای node‌ای است که به آن اشاره می‌کند و یک <code>marker</code> اختیاری که
+<a href="https://packaging.python.org/en/latest/specifications/dependency-specifiers/#dependency-specifiers">مشخص می‌کند dependency روی چه platformهایی لازم است</a>
+(اگر marker‌ای نباشد، dependency همیشه لازم است).</p>
+<p>nodeهای مشتق از package در گراف، به‌صورت یکتا با <code>name</code> و <code>version</code> و <code>source</code> و <code>kind</code> مربوط به
+package شناسایی می‌شوند. nodeهای script و workspace با مسیرشان شناسایی می‌شوند. nodeهای group
+مربوط به dependency در ریشهٔ workspace با نام group و مسیر workspace شناسایی می‌شوند. همهٔ idهای
+node باید به‌عنوان مبهم (opaque) در نظر گرفته شوند.</p>
+<p>۵ نوع node در گراف وجود دارد:</p>
+<ul>
+<li><code>"script"</code> -- یک script مربوط به PEP 723 و dependencyهای مستقیم آن</li>
+<li><code>"workspace"</code> -- یک ریشهٔ workspace و groupهای dependency مختص workspace آن</li>
+<li><code>"package"</code> -- خود package</li>
+<li><code>{ "extra": "extraname" }</code> -- یک extra که package تعریف می‌کند</li>
+<li><code>{ "group": "groupname" }</code> -- یک dependency group که یک package یا ریشهٔ workspace تعریف می‌کند</li>
+</ul>
+<p>(در آینده nodeهای "build" را برای dependencyهای
+<a href="../../../concepts/projects/config/#build-isolation">environmentهای build</a> اضافه خواهیم کرد.)</p>
+<p>اگر می‌خواهید <code>mypackage</code> را نصب کنید، node با <code>"kind": "package"</code> آن را پیدا کنید. این node
+همچنین اطلاعاتی دربارهٔ sdist آن، wheelهای آن، extraهای آن (<code>optional_dependencies</code>) و dependency
+groupهای آن (<code>dependency_groups</code>) شامل می‌شود.</p>
+<p>اگر می‌خواهید <code>mypackage[myextra]</code> را نصب کنید، node با <code>"kind": { "extra": "myextra" }</code> را برای
+<code>mypackage</code> پیدا کنید (این node همیشه به <code>mypackage</code> وابسته خواهد بود). اگر می‌خواهید
+<code>mypackage[extra1, extra2]</code> را نصب کنید، دو node مربوط به <code>mypackage[extra1]</code> و
+<code>mypackage[extra2]</code> را پیدا کنید.</p>
+<p>اگر می‌خواهید dependency group با نام <code>mypackage:mygroup</code> را نصب کنید، node با
+<code>"kind": { "group": "mygroup" }</code> را برای <code>mypackage</code> پیدا کنید (این node به <code>mypackage</code> وابسته
+<em>نخواهد</em> بود، چون dependency groupها فقط فهرست‌هایی از چیزهایی هستند که ممکن است هنگام کار روی
+خود package بخواهید).</p>
+<p>اگر ریشهٔ workspace dependency groupهایی تعریف کند اما خودش یک package نباشد، node با نام
+<code>"workspace"</code> آن، idهای node مربوط به group را از طریق <code>dependency_groups</code> ارائه می‌دهد.</p>
+<h2 id="package-installed-packages">packageهای نصب‌شده {#installed-packages}</h2>
+<p>وقتی یک environment وجود داشته باشد، <code>environment.packages</code> فهرستی از distributionهای نصب‌شدهٔ آن
+است، از جمله مواردی که در lockfile نیستند. هر ورودی شامل نام نصب‌شده، نسخه، مسیر metadata و وضعیت
+editable است.</p>
+<p>یک distribution نصب‌شده بر اساس نام نرمال‌شده با یک package در resolution انتخاب‌شده تطبیق داده
+می‌شود. یک ورودی تطبیق‌داده‌شده سپس از ID مربوط به node مربوط به resolution در آن package استفاده
+می‌کند. فیلد <code>version</code> در ورودی، نسخهٔ واقعی نصب‌شده را گزارش می‌دهد؛ IDهای node باید به‌عنوان
+مبهم (opaque) در نظر گرفته شوند.</p>
+<p>فیلد <code>modules</code> نام‌های module قابل import را به شیءهایی نگاشت می‌کند که آرایهٔ <code>owners</code> آن‌ها شامل
+ارجاع‌های <code>package_id</code> به <code>environment.packages</code> است. IDهای packageهای خارج از resolution
+انتخاب‌شده در <code>resolution</code> ظاهر نمی‌شوند. وقتی map خالی باشد، حذف می‌شود.</p>
+<h2 id="package-handling-multiple-versions-of-a-package">برخورد با چند نسخه از یک package {#handling-multiple-versions-of-a-package}</h2>
+<p>دو نسخه از یک package نمی‌توانند در یک Python environment نصب شوند، اما گراف dependency ممکن است
+همچنان چند نسخه از یک package را شامل شود. این موضوع به دو دلیل متفاوت می‌تواند رخ دهد.</p>
+<p>راه اول این است که
+<a href="https://packaging.python.org/en/latest/specifications/dependency-specifiers/#dependency-specifiers">platformهای مختلف</a>
+requirementهای متناقضی داشته باشند که استفاده از نسخه‌های متفاوت یک package را اجبار می‌کنند.</p>
+<p>راه دوم وقتی است که یک workspace دارای
+<a href="../../../concepts/resolution/#conflicting-dependencies">تعارض‌ها</a> باشد؛ به این معنا که بعضی از
+اعضای workspace یا extraهای آن‌ها با یکدیگر ناسازگارند و فقط یکی از آن‌ها می‌تواند در یک زمان نصب
+شود. اطلاعات مربوط به تعارض‌ها را می‌توان در فیلد سطح بالای <code>conflicts</code> پیدا کرد.</p>
+<p>تضمین مشخصی که ما ارائه می‌دهیم این است که <strong>برای هر انتخاب مشخص از
+<a href="https://packaging.python.org/en/latest/specifications/dependency-specifiers/#dependency-specifiers">markerها</a>،
+اگر مجموعه‌ای از packageها را برای نصب انتخاب کنید که هیچ
+<a href="../../../concepts/resolution/#conflicting-dependencies">تعارضی</a> نداشته باشد، مجموعهٔ حاصل از
+packageها برای نصب، چند نسخه از یک package نخواهد داشت</strong>.</p>
+<p>اگر فقط می‌خواهید «هر نسخه از pydantic که این workspace استفاده می‌کند» را بگیرید، آزادید که در
+فهرست nodeها پیمایش کنید و هر نمونه را جمع کنید. اما اگر می‌خواهید به‌طور خاص گراف را تحلیل کنید و
+resolutionهای واقعی را بگیرید، احتمالاً باید به <code>conflicts</code> مراجعه کنید و باید بدانید چگونه
+<code>marker</code>ها را برای یک platform مشخص حل کنید.</p>
+<p>بهترین راه برای جلوگیری از اشتباه هنگام کار با چند نسخه از یک package این است که پرس‌وجوهای خود
+در گراف dependency را بر عملیات روی ریشهٔ workspace، اعضای workspace یا script درخواستی متمرکز
+کنید. این‌ها نقطه‌های ورود طبیعی به گراف هستند و می‌توانند پاسخ‌های منسجمی برای عملیات‌هایی مثل
+«نصب group با نام <code>dev</code> در workspace»، «نصب <code>member1</code> و <code>member2[extra]</code>» یا «نصب dependencyهای
+اعلام‌شدهٔ این script» ارائه دهند.</p>
+<p>به بیان دیگر، وقتی ممکن است <em>باید از پیمایش روی شیء <code>resolution</code> برای پیدا کردن یک node پرهیز
+کنید</em>. فقط با استفاده از idهایی که بخش دیگری از metadata ارائه کرده است، به <code>resolution</code> مثل یک
+map دسترسی پیدا کنید. برای یک workspace، ریشهٔ workspace برابر <code>workspace.id</code> است و نقطه‌های ورود
+package در آرایهٔ <code>members</code> فهرست شده‌اند. برای یک script، id اولیه برابر <code>script.id</code> است. از آنجا
+می‌توانید با دنبال کردن یال‌های dependency، packageهای دیگر را به‌صورت بازگشتی کشف کنید.</p>
+<p>پس به‌جای اینکه مستقیماً سعی کنید node‌ای برای anyio در گراف dependency پیدا کنید، باید تصمیم
+بگیرید که کدام عضو (یا اعضای) workspace را می‌خواهید تحلیل کنید، گویی قرار است نصب شوند. هنگام
+پیمایش <code>dependencies</code> چیزهایی که می‌خواهید نصب کنید، ممکن است به یک نمونه از anyio برسید که همان
+نمونه‌ای است که باید استفاده کنید. اگر به چند نمونه از anyio برسید، یعنی مجموعه‌ای متناقض از
+چیزهایی را برای نصب انتخاب کرده‌اید که uv هرگز آن‌ها را انتخاب نمی‌کند.</p>
+<p>پس اگر می‌خواستید مثلاً نصب dependency group با نام <code>dev</code> مربوط به عضو workspace با نام
+<code>mypackage</code> را تحلیل کنید، چیزی شبیه به این خواهد بود:</p>
+<div class="highlight"><pre><span></span><code><span class="n">member</span> <span class="o">=</span> <span class="n">find_by_name</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">members</span><span class="p">,</span> <span class="s2">"mypackage"</span><span class="p">)</span>
+<span class="n">member_node</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="n">member</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+<span class="n">group</span> <span class="o">=</span> <span class="n">find_by_name</span><span class="p">(</span><span class="n">member_node</span><span class="o">.</span><span class="n">dependency_groups</span><span class="p">,</span> <span class="s2">"dev"</span><span class="p">)</span>
+<span class="n">group_node</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="n">group</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+<span class="n">visit</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="p">[</span><span class="n">group_node</span><span class="p">])</span>
+</code></pre></div>
+<p>برای یک dependency group که روی ریشهٔ workspace تعریف شده است، آن را از طریق node مربوط به
+workspace جستجو کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="n">workspace_node</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="n">metadata</span><span class="o">.</span><span class="n">workspace</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+<span class="n">group</span> <span class="o">=</span> <span class="n">find_by_name</span><span class="p">(</span><span class="n">workspace_node</span><span class="o">.</span><span class="n">dependency_groups</span><span class="p">,</span> <span class="s2">"dev"</span><span class="p">)</span>
+<span class="n">group_node</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="n">group</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+<span class="n">visit</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="p">[</span><span class="n">group_node</span><span class="p">])</span>
+</code></pre></div>
+<p>اگر می‌خواستید دو عضو خاص از workspace را که با هم نصب شده‌اند تحلیل کنید، چیزی شبیه به این خواهد
+بود:</p>
+<div class="highlight"><pre><span></span><code><span class="n">to_analyze</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">member_name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"package1"</span><span class="p">,</span> <span class="s2">"package2"</span><span class="p">]:</span>
+    <span class="n">member</span> <span class="o">=</span> <span class="n">find_by_name</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">members</span><span class="p">,</span> <span class="n">member_name</span><span class="p">)</span>
+    <span class="n">member_node</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="n">member</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+    <span class="n">to_analyze</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">member_node</span><span class="p">)</span>
+<span class="n">visit</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">to_analyze</span><span class="p">)</span>
+</code></pre></div>
+<p>برای یک script، دقیقاً به همان روش از node مربوط به resolution آن شروع کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="n">script_node</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="n">metadata</span><span class="o">.</span><span class="n">script</span><span class="o">.</span><span class="n">id</span><span class="p">]</span>
+<span class="n">visit</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="p">[</span><span class="n">script_node</span><span class="p">])</span>
+</code></pre></div>
+<p>که در آن <code>visit</code> الگوریتم پیمایش گراف مورد علاقهٔ شماست، مثل جستجوی عمق‌اول (depth-first-search):</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">visit</span><span class="p">(</span><span class="n">metadata</span><span class="p">:</span> <span class="n">UvMetadata</span><span class="p">,</span> <span class="n">to_analyze</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Node</span><span class="p">]):</span>
+    <span class="n">visited</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">to_analyze</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">to_analyze</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+
+        <span class="c1"># Handle cycles by avoiding revisiting nodes</span>
+        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">id</span> <span class="ow">in</span> <span class="n">visited</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">visited</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+
+        <span class="c1"># We also need to analyze its dependencies</span>
+        <span class="k">for</span> <span class="n">dependency</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">dependencies</span><span class="p">:</span>
+            <span class="c1"># Only follow edges if they satisfy the desired platform's markers</span>
+            <span class="k">if</span> <span class="n">dependency</span><span class="o">.</span><span class="n">marker</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">satisfies</span><span class="p">(</span><span class="n">platform</span><span class="p">,</span> <span class="n">dependency</span><span class="o">.</span><span class="n">marker</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">to_analyze</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">metadata</span><span class="o">.</span><span class="n">resolution</span><span class="p">[</span><span class="n">dependency</span><span class="o">.</span><span class="n">id</span><span class="p">])</span>
+
+        <span class="c1"># Analyze any package node we encounter</span>
+        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"package"</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">version</span><span class="p">,</span> <span class="n">node</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="schema-schema">Schema {#schema}</h2>
+<p>برای درخواست schema با نام <code>preview</code>، از <code>uv workspace metadata --output-version preview</code> استفاده
+کنید. در حال حاضر این تنها نسخهٔ پشتیبانی‌شده است. اگر فلگ را حذف کنید یا نسخهٔ
+پشتیبانی‌نشده‌ای را درخواست کنید، uv جدیدترین schema‌ای را که پشتیبانی می‌کند برمی‌گرداند. فیلد
+<code>schema.version</code> نسخهٔ برگردانده‌شده را مشخص می‌کند.</p>
+<p>یک JSON schema کامل برای این قالب، وقتی قالب نهایی شد، ارائه خواهد شد.</p>
+<p>در ادامه یک مثال حاشیه‌نویسی‌شده و خوانا برای انسان آمده است:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="c1">// Information about the schema of this output</span>
+<span class="w">  </span><span class="s2">"schema"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The version of this output, currently "preview"</span>
+<span class="w">    </span><span class="s2">"version"</span><span class="o">:</span><span class="w"> </span><span class="s2">"preview"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="c1">// The directory the uv.lock can be found in</span>
+<span class="w">  </span><span class="s2">"workspace_root"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace"</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">// Information about the environment, available when an environment exists or `--sync` is used</span>
+<span class="w">  </span><span class="s2">"environment"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The absolute path to the environment root</span>
+<span class="w">    </span><span class="s2">"root"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace/.venv"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// Information about the Python interpreter in the environment</span>
+<span class="w">    </span><span class="s2">"python"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// The absolute path to the Python executable</span>
+<span class="w">      </span><span class="s2">"path"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace/.venv/bin/python"</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// The full Python version</span>
+<span class="w">      </span><span class="s2">"version"</span><span class="o">:</span><span class="w"> </span><span class="s2">"3.12.12"</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// The Python implementation name</span>
+<span class="w">      </span><span class="s2">"implementation"</span><span class="o">:</span><span class="w"> </span><span class="s2">"cpython"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="c1">// Installed distributions, keyed by opaque node IDs</span>
+<span class="w">    </span><span class="s2">"packages"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"idna==3.10@unmanaged+/workspace/.venv/lib/python3.12/site-packages/idna-3.10.dist-info"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"idna"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"version"</span><span class="o">:</span><span class="w"> </span><span class="s2">"3.10"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"path"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace/.venv/lib/python3.12/site-packages/idna-3.10.dist-info"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"editable"</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="c1">// Information about the script target, only present with `--script`.</span>
+<span class="w">  </span><span class="c1">// Workspace metadata uses `workspace` and `members` below as graph entry-points instead.</span>
+<span class="w">  </span><span class="s2">"script"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The absolute path to the script</span>
+<span class="w">    </span><span class="s2">"path"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace/script.py"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// The id of the script's node in the `resolution` map below</span>
+<span class="w">    </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"script+/workspace/script.py"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="c1">// Information about the workspace target, omitted when `--script` is used.</span>
+<span class="w">  </span><span class="s2">"workspace"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The absolute path to the workspace root</span>
+<span class="w">    </span><span class="s2">"path"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// The id of the workspace's node in the `resolution` map below</span>
+<span class="w">    </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"workspace+/workspace"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="c1">// Any requirements on the python version this workspace has</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// `marker` fields all have this as an implicit constraint that is omitted for cleanliness</span>
+<span class="w">  </span><span class="s2">"requires_python"</span><span class="o">:</span><span class="w"> </span><span class="s2">"&gt;=3.12"</span><span class="p">,</span>
+<span class="w">  </span><span class="c1">// Module owners refer to entries in `environment.packages`.</span>
+<span class="w">  </span><span class="c1">// Matched package IDs also refer to nodes in `resolution`.</span>
+<span class="w">  </span><span class="s2">"modules"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"idna"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"owners"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"package_id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"idna==3.10@unmanaged+/workspace/.venv/lib/python3.12/site-packages/idna-3.10.dist-info"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="c1">// A list of workspace members</span>
+<span class="w">  </span><span class="s2">"members"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// The name of the package</span>
+<span class="w">      </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage"</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// The directory that contains its pyproject.toml</span>
+<span class="w">      </span><span class="s2">"path"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace/packages/mypackage"</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// The id of this package's info in the `resolution` map below</span>
+<span class="w">      </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage==0.1.0@editable+/workspace/packages/mypackage"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="c1">// A list-of-sets of workspace items that are mutually-exclusive to install,</span>
+<span class="w">  </span><span class="c1">// presumably because they need to install different versions of the same package.</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// Any attempt to install two things that belong to the same set must be rejected.</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// There are 3 kinds of item:</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// * Project -- "kind": "project"</span>
+<span class="w">  </span><span class="c1">// * Extra   -- "kind": { "extra": "extraname" }</span>
+<span class="w">  </span><span class="c1">// * Group   -- "kind": { "group": "groupname" }</span>
+<span class="w">  </span><span class="s2">"conflicts"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="s2">"sets"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"items"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">          </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">"package"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"extra"</span><span class="o">:</span><span class="w"> </span><span class="s2">"myextra"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage[myextra]==0.1.0@editable+/workspace/packages/mypackage"</span><span class="p">,</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">          </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">"package"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"group"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mygroup"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">            </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage:mygroup==0.1.0@editable+/workspace/packages/mypackage"</span><span class="p">,</span>
+<span class="w">          </span><span class="p">}</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// Resolved information about packages and dependencies.</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// Each entry in this map is a node in the dependency graph. There are currently</span>
+<span class="w">  </span><span class="c1">// 5 kinds of node in the dependency graph, although more are planned in the future.</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// * Scripts  -- "kind": "script"</span>
+<span class="w">  </span><span class="c1">// * Workspaces -- "kind": "workspace"</span>
+<span class="w">  </span><span class="c1">// * Packages -- "kind": "package"</span>
+<span class="w">  </span><span class="c1">// * Extras   -- "kind": { "extra": "extraname" }</span>
+<span class="w">  </span><span class="c1">// * Groups   -- "kind": { "group": "groupname" }</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// Package nodes contain most of the metadata, while other nodes are mostly just a list</span>
+<span class="w">  </span><span class="c1">// of dependencies. The different kinds of node are included like this to encourage correct</span>
+<span class="w">  </span><span class="c1">// analysis of the graph. For instance, a node for `mypackage[someextra]` always depends on</span>
+<span class="w">  </span><span class="c1">// `mypackage`, while `mypackage:somegroup` does not (because dependency-groups are just a</span>
+<span class="w">  </span><span class="c1">// list of packages you might want to install while working on `mypackage`). Sugars like</span>
+<span class="w">  </span><span class="c1">// `mypackage[extra1, extra2]` are decomposed into separate dependencies on `mypackage[extra1]`</span>
+<span class="w">  </span><span class="c1">// and `mypackage[extra2]`.</span>
+<span class="w">  </span><span class="c1">//</span>
+<span class="w">  </span><span class="c1">// The ids used here are human-readable but should be handled as opaque (the nodes contain</span>
+<span class="w">  </span><span class="c1">// the same information in a more convenient form).</span>
+<span class="w">  </span><span class="s2">"resolution"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// The script node is present when metadata was requested with `--script`. Its dependencies</span>
+<span class="w">    </span><span class="c1">// are the direct requirements declared by the script.</span>
+<span class="w">    </span><span class="s2">"script+/workspace/script.py"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="s2">"script"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"path"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace/script.py"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"dependencies"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"iniconfig==2.0.0@registry+https://pypi.org/simple"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+
+<span class="w">    </span><span class="c1">// The workspace node owns metadata defined directly on the workspace root.</span>
+<span class="w">    </span><span class="s2">"workspace+/workspace"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="s2">"workspace"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"path"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"dependencies"</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">      </span><span class="s2">"dependency_groups"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"dev"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"workspace+/workspace:dev"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+
+<span class="w">    </span><span class="c1">// This node is a dependency group defined on the non-package workspace root.</span>
+<span class="w">    </span><span class="s2">"workspace+/workspace:dev"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"group"</span><span class="o">:</span><span class="w"> </span><span class="s2">"dev"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="s2">"path"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"dependencies"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"iniconfig==2.0.0@registry+https://pypi.org/simple"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+
+<span class="w">    </span><span class="c1">// This node is a workspace member</span>
+<span class="w">    </span><span class="s2">"mypackage==0.1.0@editable+/workspace/packages/mypackage"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// The name of the package</span>
+<span class="w">      </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage"</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// The version of the package (this may be missing, as source trees do not need versions)</span>
+<span class="w">      </span><span class="s2">"version"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// The source of the package, in this case it's an editable whose path relative to the</span>
+<span class="w">      </span><span class="c1">// `workspace_root` is `./packages/mypackage`</span>
+<span class="w">      </span><span class="s2">"source"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"editable"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace/packages/mypackage"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="c1">// The kind of the node, in this case "package" (see the docs on `resolution` above for details)</span>
+<span class="w">      </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="s2">"package"</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// The dependencies that must be installed to also install this node into an environment</span>
+<span class="w">      </span><span class="s2">"dependencies"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="c1">// The id of the node to lookup for details</span>
+<span class="w">          </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"iniconfig==2.0.0@registry+https://pypi.org/simple"</span>
+<span class="w">          </span><span class="s2">"marker"</span><span class="o">:</span><span class="w"> </span><span class="s2">"marker"</span><span class="o">:</span><span class="w"> </span><span class="s2">"sys_platform == 'linux'"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="c1">// The extras that this package defines</span>
+<span class="w">      </span><span class="s2">"optional_dependencies"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"myextra"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage[myextra]==0.1.0@editable+/workspace/packages/mypackage"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">],</span>
+<span class="w">      </span><span class="c1">// The dependency groups this package defines</span>
+<span class="w">      </span><span class="s2">"dependency_groups"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mygroup"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage:mygroup==0.1.0@editable+/workspace/packages/mypackage"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+
+<span class="w">    </span><span class="c1">// This node is an extra on a workspace member</span>
+<span class="w">    </span><span class="s2">"mypackage[myextra]==0.1.0@editable+/workspace/packages/mypackage"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// These fields will match the package node above</span>
+<span class="w">      </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"version"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"source"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"editable"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace/packages/mypackage"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="c1">// But these two will differ from the package node above</span>
+<span class="w">      </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"extra"</span><span class="o">:</span><span class="w"> </span><span class="s2">"myextra"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="s2">"dependencies"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage==0.1.0@editable+/workspace/packages/mypackage"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"anyio==2.0.0@registry+https://pypi.org/simple"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+
+<span class="w">    </span><span class="c1">// This node is a dependency-group on a workspace member</span>
+<span class="w">    </span><span class="s2">"mypackage:mygroup==0.1.0@editable+/workspace/packages/mypackage"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// These fields will match the package node above</span>
+<span class="w">      </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"mypackage"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"version"</span><span class="o">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"source"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"editable"</span><span class="o">:</span><span class="w"> </span><span class="s2">"/workspace/packages/mypackage"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="c1">// But these two will differ from the package node above</span>
+<span class="w">      </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s2">"extra"</span><span class="o">:</span><span class="w"> </span><span class="s2">"myextra"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="s2">"dependencies"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"id"</span><span class="o">:</span><span class="w"> </span><span class="s2">"anyio==1.0.0@registry+https://pypi.org/simple"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+
+<span class="w">    </span><span class="c1">// This node is a package on pypi</span>
+<span class="w">    </span><span class="s2">"iniconfig==2.0.0@registry+https://pypi.org/simple"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="s2">"name"</span><span class="o">:</span><span class="w"> </span><span class="s2">"iniconfig"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"version"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2.0.0"</span><span class="p">,</span>
+<span class="w">      </span><span class="c1">// registry sources look like this</span>
+<span class="w">      </span><span class="s2">"source"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="s2">"registry"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://pypi.org/simple"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="s2">"kind"</span><span class="o">:</span><span class="w"> </span><span class="s2">"package"</span><span class="p">,</span>
+<span class="w">      </span><span class="s2">"dependencies"</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+<span class="w">      </span><span class="c1">// Details on the package's source distribution</span>
+<span class="w">      </span><span class="s2">"sdist"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// May alternatively be `path`</span>
+<span class="w">        </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://files.pythonhosted.org/packages/d7/4b/cbd8e699e64a6f16ca3a8220661b5f83792b3017d0f79807cb8708d33913/iniconfig-2.0.0.tar.gz"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"hashes"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="s2">"sha256"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2d91e135bf72d31a410b17c16da610a82cb55f6b0477d1a902134b24a455b8b3"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="s2">"size"</span><span class="o">:</span><span class="w"> </span><span class="mf">4646</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"upload_time"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2023-01-07T11:08:11.254Z"</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="c1">// The wheels we found for this package</span>
+<span class="w">      </span><span class="s2">"wheels"</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="c1">// May alternatively be `path`</span>
+<span class="w">          </span><span class="s2">"url"</span><span class="o">:</span><span class="w"> </span><span class="s2">"https://files.pythonhosted.org/packages/ef/a6/62565a6e1cf69e10f5727360368e451d4b7f58beeac6173dc9db836a5b46/iniconfig-2.0.0-py3-none-any.whl"</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"hashes"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s2">"sha256"</span><span class="o">:</span><span class="w"> </span><span class="s2">"b6a85871a79d2e3b22d2d1b94ac2824226a63c6b741c88f7ae975f18b6778374"</span>
+<span class="w">          </span><span class="p">},</span>
+<span class="w">          </span><span class="s2">"size"</span><span class="o">:</span><span class="w"> </span><span class="mf">5892</span><span class="p">,</span>
+<span class="w">          </span><span class="s2">"upload_time"</span><span class="o">:</span><span class="w"> </span><span class="s2">"2023-01-07T11:08:09.864Z"</span><span class="p">,</span>
+<span class="w">          </span><span class="c1">// Parsing this name is how you know what platform a wheel supports</span>
+<span class="w">          </span><span class="s2">"filename"</span><span class="o">:</span><span class="w"> </span><span class="s2">"iniconfig-2.0.0-py3-none-any.whl"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// ...and so on</span>
+<span class="w">    </span><span class="s2">"anyio==1.0.0@registry+https://pypi.org/simple"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="s2">"anyio==2.0.0@registry+https://pypi.org/simple"</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

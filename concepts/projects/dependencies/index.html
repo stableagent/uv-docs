@@ -1,0 +1,4826 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/concepts/projects/dependencies/">
+      
+      
+        <link rel="prev" href="../config/">
+      
+      
+        <link rel="next" href="../export/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>مدیریت dependencies {#managing-dependencies} - مستندات رسمی uv (ترجمه فارسی)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="rtl">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dependencies-managing-dependencies" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-header__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            مستندات رسمی uv (ترجمه فارسی)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              مدیریت dependencies {#managing-dependencies}
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="زبانه‌ها" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  uv {#uv}
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../getting-started/" class="md-tabs__link">
+          
+  
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guides/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../pip/" class="md-tabs__link">
+          
+  
+  
+  Pip
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../reference/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-nav__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    مستندات رسمی uv (ترجمه فارسی)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uv {#uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرور کلی مفاهیم {#concepts-overview}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بک‌اند بیلد uv {#the-uv-build-backend}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache کردن {#caching}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    فایل‌های پیکربندی {#configuration-files}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایندکس‌های package {#package-indexes}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌های پیش‌نمایش {#preview-features}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../python-versions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌های Python {#python-versions}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolution {#resolution}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    toolها {#tools}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authentication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    احراز هویت {#authentication}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authentication/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    گواهی‌های TLS {#tls-certificates}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authentication/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI ابزار uv auth {#the-uv-auth-cli}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authentication/git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای Git {#git-credentials}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authentication/http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای HTTP {#http-credentials}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authentication/third-party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سرویس‌های شخص ثالث {#third-party-services}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    projectها {#projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت distributionها {#building-distributions}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پیکربندی projectها {#configuring-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت dependencies {#managing-dependencies}
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت dependencies {#managing-dependencies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-dependency-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        فیلدهای dependency {#dependency-fields}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-adding-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        افزودن dependencyها {#adding-dependencies}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="افزودن dependencyها {#adding-dependencies}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependency-requirements-importing-dependencies-from-requirements-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        وارد کردن dependencyها از فایل‌های requirements {#importing-dependencies-from-requirements-files}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-removing-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        حذف dependencyها {#removing-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-changing-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تغییر dependencyها {#changing-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-platform-platform-specific-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای مخصوص platform {#platform-specific-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-project-project-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای project {#project-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-dependency-dependency-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sourceهای dependency {#dependency-sources}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sourceهای dependency {#dependency-sources}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#index-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Index {#index}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git {#git}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL {#url}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path {#path}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workspace-workspace-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        عضو workspace {#workspace-member}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-platform-platform-specific-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sourceهای مخصوص platform {#platform-specific-sources}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-multiple-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        چند source {#multiple-sources}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-disabling-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        غیرفعال کردن sourceها {#disabling-sources}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-optional-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای اختیاری {#optional-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-development-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای توسعه {#development-dependencies}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="dependencyهای توسعه {#development-dependencies}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#group-dependency-dependency-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        groupهای dependency {#dependency-groups}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nesting-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        گروه‌های تو در تو {#nesting-groups}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group-default-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        groupهای پیش‌فرض {#default-groups}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group-requires-python-group-requires-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group از نوع requires-python {#group-requires-python}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dev-dependencies-legacy-dev-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dev-dependencies قدیمی {#legacy-dev-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-build-build-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای build {#build-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-editable-editable-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای editable {#editable-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-virtual-virtual-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای virtual {#virtual-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-specifier-dependency-specifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependency specifierها {#dependency-specifiers}
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خروجی گرفتن از یک lockfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایجاد پروژه‌ها {#creating-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساختار و فایل‌های project {#project-structure-and-files}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اجرای دستورها در projectها {#running-commands-in-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن و همگام‌سازی {#locking-and-syncing}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از workspaceها {#using-workspaces}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    شروع کار {#getting-started}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌ها {#features}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/first-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قدم‌های اول با uv {#first-steps-with-uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    دریافت کمک {#getting-help}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب uv {#installing-uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرور کلی راهنماها {#guides-overview}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/install-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب و مدیریت Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت و انتشار یک package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    کار کردن روی پروژه‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اجرای scriptها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از toolها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    راهنمای یکپارچه‌سازی‌ها {#integration-guides}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/aws-lambda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با AWS Lambda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS CodeArtifact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/azure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/bazel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Bazel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/coiled/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Coiled
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/dependabot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Dependabot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/fastapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با FastAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/gitlab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در GitLab CI/CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/google/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Artifact Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/jfrog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JFrog Artifactory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/jupyter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Jupyter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/marimo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با marimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/pre-commit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با pre-commit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/pytorch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با PyTorch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/renovate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Renovate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Migration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    راهنماهای مهاجرت {#migration-guides}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/migration/pip-to-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مهاجرت از pip به یک uv project {#migrating-from-pip-to-a-uv-project}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pip
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pip
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    رابط pip {#the-pip-interface}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سازگاری با pip و pip-tools {#compatibility-with-pip-and-pip-tools}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/compile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن environment‌ها {#locking-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اعلام dependency‌ها {#declaring-dependencies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از environment‌های Python {#using-python-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بازرسی environment‌ها {#inspecting-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pip/packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت package‌ها {#managing-packages}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرجع {#reference}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بنچمارک‌ها {#benchmarks}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب‌کنندهٔ uv {#the-uv-installer}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ذخیره‌سازی {#storage}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی {#internals}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/internals/metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    metadata مربوط به workspace {#workspace-metadata}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/internals/resolver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی resolver {#resolver-internals}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سیاست‌ها {#policies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مجوز {#license}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از platform {#platform-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Python {#python-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Rust {#rust-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/policies/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌بندی {#versioning}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Troubleshooting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عیب‌یابی {#troubleshooting}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/troubleshooting/build-failures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عیب‌یابی خطاهای build {#troubleshooting-build-failures}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../reference/troubleshooting/reproducible-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مثال‌های قابل تکرار {#reproducible-examples}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-dependency-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        فیلدهای dependency {#dependency-fields}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-adding-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        افزودن dependencyها {#adding-dependencies}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="افزودن dependencyها {#adding-dependencies}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependency-requirements-importing-dependencies-from-requirements-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        وارد کردن dependencyها از فایل‌های requirements {#importing-dependencies-from-requirements-files}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-removing-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        حذف dependencyها {#removing-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-changing-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تغییر dependencyها {#changing-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-platform-platform-specific-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای مخصوص platform {#platform-specific-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-project-project-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای project {#project-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-dependency-dependency-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sourceهای dependency {#dependency-sources}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="sourceهای dependency {#dependency-sources}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#index-index" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Index {#index}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git {#git}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL {#url}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path-path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path {#path}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workspace-workspace-member" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        عضو workspace {#workspace-member}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-platform-platform-specific-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sourceهای مخصوص platform {#platform-specific-sources}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-multiple-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        چند source {#multiple-sources}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-disabling-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        غیرفعال کردن sourceها {#disabling-sources}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-optional-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای اختیاری {#optional-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-development-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای توسعه {#development-dependencies}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="dependencyهای توسعه {#development-dependencies}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#group-dependency-dependency-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        groupهای dependency {#dependency-groups}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nesting-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        گروه‌های تو در تو {#nesting-groups}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group-default-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        groupهای پیش‌فرض {#default-groups}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#group-requires-python-group-requires-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group از نوع requires-python {#group-requires-python}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dev-dependencies-legacy-dev-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dev-dependencies قدیمی {#legacy-dev-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-build-build-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای build {#build-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-editable-editable-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای editable {#editable-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-virtual-virtual-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependencyهای virtual {#virtual-dependencies}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-specifier-dependency-specifiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dependency specifierها {#dependency-specifiers}
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="dependencies-managing-dependencies">مدیریت dependencies {#managing-dependencies}</h1>
+<h2 id="dependency-dependency-fields">فیلدهای dependency {#dependency-fields}</h2>
+<p>dependencyهای project در چند فیلد تعریف می‌شوند:</p>
+<ul>
+<li><a href="#project-dependencies"><code>project.dependencies</code></a>: dependencyهای منتشرشده.</li>
+<li><a href="#optional-dependencies"><code>project.optional-dependencies</code></a>: dependencyهای اختیاری منتشرشده، یا
+  «extra»ها.</li>
+<li><a href="#dependency-groups"><code>dependency-groups</code></a>: dependencyهای محلی برای توسعه.</li>
+<li><a href="#dependency-sources"><code>tool.uv.sources</code></a>: sourceهای جایگزین برای dependencyها در طول توسعه.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>فیلدهای <code>project.dependencies</code> و <code>project.optional-dependencies</code> را می‌توان حتی اگر قرار
+نیست project منتشر شود هم استفاده کرد. <code>dependency-groups</code> یک قابلیت تازه استانداردشده است
+و ممکن است هنوز همهٔ toolها از آن پشتیبانی نکنند.</p>
+</div>
+<p>uv از تغییر dependencyهای project با <code>uv add</code> و <code>uv remove</code> پشتیبانی می‌کند، اما metadata مربوط
+به dependency را می‌توان با ویرایش مستقیم <code>pyproject.toml</code> هم به‌روز کرد.</p>
+<h2 id="dependency-adding-dependencies">افزودن dependencyها {#adding-dependencies}</h2>
+<p>برای افزودن یک dependency:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>httpx
+</code></pre></div>
+<p>یک ورودی در فیلد <code>project.dependencies</code> اضافه خواهد شد:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"example"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<span class="hll"><span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"httpx&gt;=0.27.2"</span><span class="p">]</span>
+</span></code></pre></div>
+<p>می‌توان از فلگ‌های <a href="#development-dependencies"><code>--dev</code></a>، <a href="#dependency-groups"><code>--group</code></a> یا
+<a href="#optional-dependencies"><code>--optional</code></a> برای افزودن dependencyها به یک فیلد جایگزین استفاده کرد.</p>
+<p>dependency شامل یک constraint خواهد بود، مثلاً <code>&gt;=0.27.2</code>، برای جدیدترین نسخهٔ سازگار package.
+نوع bound را می‌توان با
+<a href="../../reference/settings.md#add-bounds"><code>--bounds</code></a> تنظیم کرد، یا constraint را می‌توان مستقیم
+ارائه داد:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"httpx&gt;=0.20"</span>
+</code></pre></div>
+<p>هنگام افزودن یک dependency از یک source غیر از registry پکیج، uv یک ورودی در فیلد sources اضافه
+می‌کند. برای مثال، هنگام افزودن <code>httpx</code> از GitHub:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"httpx @ git+https://github.com/encode/httpx"</span>
+</code></pre></div>
+<p>فایل <code>pyproject.toml</code> شامل یک <a href="#git">ورودی source از نوع Git</a> خواهد بود:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"example"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"httpx"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="hll"><span class="k">[tool.uv.sources]</span>
+</span><span class="hll"><span class="n">httpx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/encode/httpx"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>اگر نتوان از یک dependency استفاده کرد، uv یک خطا نمایش می‌دهد:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"httpx&gt;9999"</span>
+<span class="go">  × No solution found when resolving dependencies:</span>
+<span class="go">  ╰─▶ Because only httpx&lt;=1.0.0b0 is available and your project depends on httpx&gt;9999,</span>
+<span class="go">      we can conclude that your project's requirements are unsatisfiable.</span>
+</code></pre></div>
+<h3 id="dependency-requirements-importing-dependencies-from-requirements-files">وارد کردن dependencyها از فایل‌های requirements {#importing-dependencies-from-requirements-files}</h3>
+<p>dependencyهای اعلام‌شده در یک فایل <code>requirements.txt</code> را می‌توان با گزینهٔ <code>-r</code> به project اضافه
+کرد:</p>
+<div class="highlight"><pre><span></span><code>uv add -r requirements.txt
+</code></pre></div>
+<p>برای جزئیات بیشتر، <a href="../../../guides/migration/pip-to-project/#importing-requirements-files">راهنمای مهاجرت از pip</a>
+را ببینید.</p>
+<h2 id="dependency-removing-dependencies">حذف dependencyها {#removing-dependencies}</h2>
+<p>برای حذف یک dependency:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>remove<span class="w"> </span>httpx
+</code></pre></div>
+<p>می‌توان از فلگ‌های <code>--dev</code>، <code>--group</code> یا <code>--optional</code> برای حذف یک dependency از یک table مشخص
+استفاده کرد.</p>
+<p>اگر برای dependency حذف‌شده یک <a href="#dependency-sources">source</a> تعریف شده باشد و هیچ ارجاع دیگری به
+آن dependency وجود نداشته باشد، آن source هم حذف خواهد شد.</p>
+<h2 id="dependency-changing-dependencies">تغییر dependencyها {#changing-dependencies}</h2>
+<p>برای تغییر یک dependency موجود، مثلاً برای استفاده از constraint متفاوتی برای <code>httpx</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"httpx&gt;0.1.0"</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>در این مثال، constraintهای dependency را در <code>pyproject.toml</code> تغییر می‌دهیم.
+نسخهٔ قفل‌شدهٔ dependency فقط در صورت لزوم برای برآورده کردن constraintهای جدید
+تغییر می‌کند. برای اینکه نسخهٔ package را مجبور کنید در محدودهٔ constraintها به جدیدترین
+نسخه به‌روز شود، از <code>--upgrade-package &lt;name&gt;</code> استفاده کنید، مثلاً:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"httpx&gt;0.1.0"</span><span class="w"> </span>--upgrade-package<span class="w"> </span>httpx
+</code></pre></div>
+<p>برای جزئیات بیشتر دربارهٔ به‌روزرسانی packageها، مستندات
+<a href="../sync/#upgrading-locked-package-versions">lockfile</a> را ببینید.</p>
+</div>
+<p>درخواست یک source متفاوت برای dependency، جدول <code>tool.uv.sources</code> را به‌روز می‌کند، مثلاً برای
+استفاده از <code>httpx</code> از یک مسیر محلی در طول توسعه:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"httpx @ ../httpx"</span>
+</code></pre></div>
+<h2 id="dependency-platform-platform-specific-dependencies">dependencyهای مخصوص platform {#platform-specific-dependencies}</h2>
+<p>برای اینکه مطمئن شوید یک dependency فقط روی یک platform مشخص یا روی نسخه‌های مشخصی از Python نصب
+می‌شود، از <a href="https://peps.python.org/pep-0508/#environment-markers">environment markerها</a> استفاده
+کنید.</p>
+<p>برای مثال، برای نصب <code>jax</code> روی Linux، اما نه روی Windows یا macOS:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"jax; sys_platform == 'linux'"</span>
+</code></pre></div>
+<p>در نتیجه، فایل <code>pyproject.toml</code> در تعریف dependency شامل environment marker خواهد بود:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"project"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&gt;=3.11"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"jax; sys_platform == 'linux'"</span><span class="p">]</span>
+</code></pre></div>
+<p>به همین ترتیب، برای گنجاندن <code>numpy</code> در Python 3.11 و نسخه‌های بعدی:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"numpy; python_version &gt;= '3.11'"</span>
+</code></pre></div>
+<p>برای فهرست کامل markerها و عملگرهای موجود، مستندات
+<a href="https://peps.python.org/pep-0508/#environment-markers">environment marker</a> مربوط به Python را
+ببینید.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>sourceهای dependency را می‌توان <a href="#platform-specific-sources">به‌صورت جداگانه برای هر platform هم تغییر داد</a>.</p>
+</div>
+<h2 id="dependency-project-project-dependencies">dependencyهای project {#project-dependencies}</h2>
+<p>جدول <code>project.dependencies</code> نشان‌دهندهٔ dependencyهایی است که هنگام آپلود در PyPI یا ساخت یک
+wheel استفاده می‌شوند. dependencyهای منفرد با سینتکس
+<a href="https://packaging.python.org/en/latest/specifications/dependency-specifiers/">dependency specifierها</a>
+مشخص می‌شوند و جدول از استاندارد
+<a href="https://packaging.python.org/en/latest/specifications/pyproject-toml/">PEP 621</a> پیروی می‌کند.</p>
+<p><code>project.dependencies</code> فهرست packageهایی را تعریف می‌کند که برای project لازم‌اند، همراه با هر
+constraint نسخه‌ای که هنگام نصب آن‌ها استفاده شود. هر ورودی شامل نام یک dependency است و ممکن است
+شامل constraintهای نسخه، extraها یا environment markerهایی برای packageهای مخصوص platform باشد.
+برای مثال:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"albatross"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="c1"># Any version in this range</span>
+<span class="w">  </span><span class="s2">"tqdm &gt;=4.66.2,&lt;5"</span><span class="p">,</span>
+<span class="w">  </span><span class="c1"># Exactly this version of torch</span>
+<span class="w">  </span><span class="s2">"torch ==2.2.2"</span><span class="p">,</span>
+<span class="w">  </span><span class="c1"># Install transformers with the torch extra</span>
+<span class="w">  </span><span class="s2">"transformers[torch] &gt;=4.39.3,&lt;5"</span><span class="p">,</span>
+<span class="w">  </span><span class="c1"># Only install this package on older python versions</span>
+<span class="w">  </span><span class="c1"># See "Environment Markers" for more information</span>
+<span class="w">  </span><span class="s2">"importlib_metadata &gt;=7.1.0,&lt;8; python_version &lt; '3.10'"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"mollymawk ==0.1.0"</span>
+<span class="p">]</span>
+</code></pre></div>
+<h2 id="source-dependency-dependency-sources">sourceهای dependency {#dependency-sources}</h2>
+<p>جدول <code>tool.uv.sources</code> جدول‌های استاندارد dependency را با sourceهای جایگزین dependency گسترش
+می‌دهد که در طول توسعه استفاده می‌شوند.</p>
+<p>sourceهای dependency از الگوهای رایجی پشتیبانی می‌کنند که استاندارد <code>project.dependencies</code> از
+آن‌ها پشتیبانی نمی‌کند، مانند editable installها و مسیرهای نسبی. برای مثال، برای نصب <code>foo</code> از یک
+پوشه نسبت به ریشهٔ project:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"example"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"foo"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="hll"><span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"./packages/foo"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>sourceهای dependency زیر توسط uv پشتیبانی می‌شوند:</p>
+<ul>
+<li><a href="#index">Index</a>: یک package که از یک package index مشخص resolve می‌شود.</li>
+<li><a href="#git">Git</a>: یک repository از نوع Git.</li>
+<li><a href="#url">URL</a>: یک wheel یا source distribution راه دور.</li>
+<li><a href="#path">Path</a>: یک wheel، source distribution یا پوشهٔ project محلی.</li>
+<li><a href="#workspace-member">Workspace</a>: یک عضو از workspace فعلی.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>sourceها فقط توسط uv رعایت می‌شوند. اگر از tool دیگری استفاده شود، فقط تعریف‌های موجود در
+جدول‌های استاندارد project استفاده خواهند شد. اگر برای توسعه از tool دیگری استفاده می‌شود، هر
+metadata ارائه‌شده در جدول source باید دوباره در قالب آن tool دیگر مشخص شود.</p>
+</div>
+<h3 id="index-index">Index {#index}</h3>
+<p>برای افزودن یک package از نوع Python از یک index مشخص، از گزینهٔ <code>--index</code> استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>torch<span class="w"> </span>--index<span class="w"> </span><span class="nv">pytorch</span><span class="o">=</span>https://download.pytorch.org/whl/cpu
+</code></pre></div>
+<p>uv، index را در <code>[[tool.uv.index]]</code> ذخیره می‌کند و یک ورودی <code>[tool.uv.sources]</code> اضافه می‌کند:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"torch"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">torch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"pytorch"</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[[tool.uv.index]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"pytorch"</span>
+<span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://download.pytorch.org/whl/cpu"</span>
+</code></pre></div>
+<p>اگر index از قبل پیکربندی شده باشد، می‌توانید آن را با نام انتخاب کنید (این قابلیت در حالت preview
+است):</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>--preview-features<span class="w"> </span>index-by-name<span class="w"> </span>torch<span class="w"> </span>--index<span class="w"> </span>pytorch
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>مثال بالا فقط روی Linux با معماری x86-64 کار می‌کند، به‌دلیل ویژگی‌های خاص index مربوط به
+PyTorch. برای اطلاعات بیشتر دربارهٔ راه‌اندازی PyTorch،
+<a href="../../../guides/integration/pytorch/">راهنمای PyTorch</a> را ببینید.</p>
+</div>
+<p>استفاده از یک source از نوع <code>index</code>، یک package را به index داده‌شده <em>پین</em> می‌کند — این package
+از indexهای دیگر دانلود نخواهد شد.</p>
+<p>هنگام تعریف یک index، می‌توان یک فلگ <code>explicit</code> گنجاند تا نشان دهد که index باید <em>فقط</em> برای
+packageهایی استفاده شود که آن را به‌صراحت در <code>tool.uv.sources</code> مشخص کرده‌اند. اگر <code>explicit</code>
+تنظیم نشده باشد، packageهای دیگر هم ممکن است در صورت پیدا نشدن در جای دیگر، از آن index resolve
+شوند.</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[[tool.uv.index]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"pytorch"</span>
+<span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://download.pytorch.org/whl/cpu"</span>
+<span class="hll"><span class="n">explicit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</span></code></pre></div>
+<h3 id="git-git">Git {#git}</h3>
+<p>برای افزودن یک source از نوع dependency مربوط به Git، یک URL سازگار با Git را با پیشوند <code>git+</code>
+شروع کنید.</p>
+<p>برای مثال:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span><span class="c1"># Install over HTTP(S).</span>
+<span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>git+https://github.com/encode/httpx
+
+<span class="gp">$ </span><span class="c1"># Install over SSH.</span>
+<span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>git+ssh://git@github.com/encode/httpx
+</code></pre></div>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"httpx"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="hll"><span class="n">httpx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/encode/httpx"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>می‌توان referenceهای مشخص Git را درخواست کرد، مثلاً یک tag:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>git+https://github.com/encode/httpx<span class="w"> </span>--tag<span class="w"> </span><span class="m">0</span>.27.0
+</code></pre></div>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"httpx"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">httpx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/encode/httpx"</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"0.27.0"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>یا یک branch:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>git+https://github.com/encode/httpx<span class="w"> </span>--branch<span class="w"> </span>main
+</code></pre></div>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"httpx"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">httpx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/encode/httpx"</span><span class="p">,</span><span class="w"> </span><span class="n">branch</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"main"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>یا یک revision (commit):</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>git+https://github.com/encode/httpx<span class="w"> </span>--rev<span class="w"> </span>326b9431c761e1ef1e00b9f760d1f654c8db48c6
+</code></pre></div>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"httpx"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">httpx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/encode/httpx"</span><span class="p">,</span><span class="w"> </span><span class="n">rev</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"326b9431c761e1ef1e00b9f760d1f654c8db48c6"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>اگر package در ریشهٔ repository نباشد، می‌توان یک <code>subdirectory</code> مشخص کرد:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>git+https://github.com/langchain-ai/langchain#subdirectory<span class="o">=</span>libs/langchain
+</code></pre></div>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"langchain"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">langchain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/langchain-ai/langchain"</span><span class="p">,</span><span class="w"> </span><span class="n">subdirectory</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"libs/langchain"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>پشتیبانی از <a href="https://git-lfs.com">Git LFS</a> را هم می‌توان برای هر source پیکربندی کرد. به‌صورت
+پیش‌فرض، objectهای Git LFS دریافت نخواهند شد.</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>--lfs<span class="w"> </span>git+https://github.com/astral-sh/lfs-cowsay
+</code></pre></div>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"lfs-cowsay"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">lfs-cowsay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/astral-sh/lfs-cowsay"</span><span class="p">,</span><span class="w"> </span><span class="n">lfs</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>وقتی <code>lfs = true</code> باشد، uv همیشه objectهای LFS را برای این source از نوع Git دریافت می‌کند.</li>
+<li>وقتی <code>lfs = false</code> باشد، uv هرگز objectهای LFS را برای این source از نوع Git دریافت نمی‌کند.</li>
+<li>وقتی این گزینه حذف شود، environment variable مربوط به <code>UV_GIT_LFS</code> برای همهٔ sourceهای Git بدون
+  پیکربندی صریح <code>lfs</code> استفاده می‌شود.</li>
+</ul>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>پیش از تلاش برای نصب sourceهایی که از Git LFS استفاده می‌کنند، مطمئن شوید Git LFS روی سیستم
+شما نصب و پیکربندی شده است، در غیر این صورت ممکن است خطای build رخ دهد.</p>
+</div>
+<h3 id="url-url">URL {#url}</h3>
+<p>برای افزودن یک source از نوع URL، یک URL از نوع <code>https://</code> به یک wheel (که به <code>.whl</code> ختم
+می‌شود) یا یک source distribution (که معمولاً به <code>.tar.gz</code> یا <code>.zip</code> ختم می‌شود؛ برای همهٔ
+قالب‌های پشتیبانی‌شده <a href="../../resolution/#source-distribution">اینجا</a> را ببینید) ارائه
+دهید.</p>
+<p>برای مثال:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"https://files.pythonhosted.org/packages/5c/2d/3da5bdf4408b8b2800061c339f240c1802f2e82d55e50bd39c5a881f47f0/httpx-0.27.0.tar.gz"</span>
+</code></pre></div>
+<p>به یک <code>pyproject.toml</code> با محتوای زیر منجر می‌شود:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"httpx"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="hll"><span class="n">httpx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">url</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://files.pythonhosted.org/packages/5c/2d/3da5bdf4408b8b2800061c339f240c1802f2e82d55e50bd39c5a881f47f0/httpx-0.27.0.tar.gz"</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>dependencyهای URL را می‌توان به‌صورت دستی هم در <code>pyproject.toml</code> با سینتکس <code>{ url = &lt;url&gt; }</code>
+اضافه یا ویرایش کرد. اگر source distribution در ریشهٔ archive نباشد، می‌توان یک <code>subdirectory</code>
+مشخص کرد.</p>
+<h3 id="path-path">Path {#path}</h3>
+<p>برای افزودن یک source از نوع path، مسیر یک wheel (که به <code>.whl</code> ختم می‌شود)، یک source distribution
+(که معمولاً به <code>.tar.gz</code> یا <code>.zip</code> ختم می‌شود؛ برای همهٔ قالب‌های پشتیبانی‌شده
+<a href="../../resolution/#source-distribution">اینجا</a> را ببینید)، یا یک پوشهٔ حاوی
+<code>pyproject.toml</code> را ارائه دهید.</p>
+<p>برای مثال:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>/example/foo-0.1.0-py3-none-any.whl
+</code></pre></div>
+<p>به یک <code>pyproject.toml</code> با محتوای زیر منجر می‌شود:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"foo"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"/example/foo-0.1.0-py3-none-any.whl"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>مسیر همچنین می‌تواند یک مسیر نسبی باشد:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>./foo-0.1.0-py3-none-any.whl
+</code></pre></div>
+<p>یا مسیری به یک پوشهٔ project:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>~/projects/bar/
+</code></pre></div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>هنگام استفاده از یک پوشه به‌عنوان یک dependency از نوع path، uv به‌صورت پیش‌فرض تلاش می‌کند
+هدف را به‌عنوان یک package بسازد و نصب کند. برای جزئیات، مستندات
+<a href="#virtual-dependencies">virtual dependency</a> را ببینید.</p>
+</div>
+<p>برای dependencyهای path به‌صورت پیش‌فرض از یک <a href="#editable-dependencies">editable installation</a>
+استفاده نمی‌شود. برای پوشه‌های project می‌توان یک editable installation درخواست کرد:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>--editable<span class="w"> </span>../projects/bar/
+</code></pre></div>
+<p>که به یک <code>pyproject.toml</code> با محتوای زیر منجر می‌شود:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"bar"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"../projects/bar"</span><span class="p">,</span><span class="w"> </span><span class="n">editable</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>برای چند package در یک repository، <a href="../workspaces/">_workspace_ها</a> ممکن است گزینهٔ بهتری
+باشند.</p>
+</div>
+<h3 id="workspace-workspace-member">عضو workspace {#workspace-member}</h3>
+<p>برای اعلام یک dependency روی یک عضو workspace، نام عضو را با <code>{ workspace = true }</code> اضافه کنید.
+همهٔ اعضای workspace باید به‌صراحت اعلام شوند. اعضای workspace همیشه
+<a href="#editable-dependencies">editable</a> هستند. برای جزئیات بیشتر دربارهٔ workspaceها، مستندات
+<a href="../workspaces/">workspace</a> را ببینید.</p>
+<p>برای گرفتن source یک dependency از یک workspace متفاوت، <code>workspace</code> می‌تواند یک رشتهٔ مسیر هم باشد:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[tool.uv.sources]</span>
+<span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">workspace</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"../other-workspace"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"foo==0.1.0"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">workspace</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[tool.uv.workspace]</span>
+<span class="n">members</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"packages/foo"</span>
+<span class="p">]</span>
+</code></pre></div>
+<h3 id="source-platform-platform-specific-sources">sourceهای مخصوص platform {#platform-specific-sources}</h3>
+<p>می‌توانید یک source را به یک platform مشخص یا نسخهٔ مشخصی از Python محدود کنید، با ارائهٔ
+environment markerهای سازگار با
+<a href="https://packaging.python.org/en/latest/specifications/dependency-specifiers/">dependency specifierها</a>
+برای آن source.</p>
+<p>برای مثال، برای گرفتن <code>httpx</code> از GitHub، اما فقط روی macOS، از مورد زیر استفاده کنید:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"httpx"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">httpx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/encode/httpx"</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"0.27.2"</span><span class="p">,</span><span class="w"> </span><span class="n">marker</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"sys_platform == 'darwin'"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>با مشخص کردن marker روی source، uv همچنان <code>httpx</code> را روی همهٔ platformها شامل می‌شود، اما source
+را روی macOS از GitHub دانلود می‌کند و روی همهٔ platformهای دیگر به PyPI برمی‌گردد.</p>
+<h3 id="source-multiple-sources">چند source {#multiple-sources}</h3>
+<p>می‌توانید چند source برای یک dependency واحد مشخص کنید، با ارائهٔ فهرستی از sourceها که با
+environment markerهای سازگار با <a href="https://peps.python.org/pep-0508/#environment-markers">PEP 508</a>
+از هم متمایز می‌شوند.</p>
+<p>برای مثال، برای گرفتن tagهای متفاوت <code>httpx</code> روی macOS در برابر Linux:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"httpx"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">httpx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="hll"><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/encode/httpx"</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"0.27.2"</span><span class="p">,</span><span class="w"> </span><span class="n">marker</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"sys_platform == 'darwin'"</span><span class="w"> </span><span class="p">},</span>
+</span><span class="hll"><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"https://github.com/encode/httpx"</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"0.24.1"</span><span class="p">,</span><span class="w"> </span><span class="n">marker</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"sys_platform == 'linux'"</span><span class="w"> </span><span class="p">},</span>
+</span><span class="p">]</span>
+</code></pre></div>
+<p>این راهبرد به استفاده از indexهای متفاوت بر اساس environment markerها هم گسترش می‌یابد. برای مثال،
+برای نصب <code>torch</code> از indexهای متفاوت PyTorch بر اساس platform:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"torch"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">torch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="hll"><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"torch-cpu"</span><span class="p">,</span><span class="w"> </span><span class="n">marker</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"platform_system == 'Darwin'"</span><span class="p">},</span>
+</span><span class="hll"><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"torch-gpu"</span><span class="p">,</span><span class="w"> </span><span class="n">marker</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"platform_system == 'Linux'"</span><span class="p">},</span>
+</span><span class="p">]</span>
+
+<span class="k">[[tool.uv.index]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"torch-cpu"</span>
+<span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://download.pytorch.org/whl/cpu"</span>
+<span class="n">explicit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+
+<span class="k">[[tool.uv.index]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"torch-gpu"</span>
+<span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://download.pytorch.org/whl/cu130"</span>
+<span class="n">explicit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+</code></pre></div>
+<h3 id="source-disabling-sources">غیرفعال کردن sourceها {#disabling-sources}</h3>
+<p>برای اینکه به uv دستور دهید جدول <code>tool.uv.sources</code> را نادیده بگیرد (مثلاً برای شبیه‌سازی resolve
+کردن با metadata منتشرشدهٔ package)، از فلگ <code>--no-sources</code> استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>lock<span class="w"> </span>--no-sources
+</code></pre></div>
+<p>استفاده از <code>--no-sources</code> همچنین مانع می‌شود uv هر <a href="#workspace-member">عضو workspace</a>ای را که
+می‌تواند یک dependency مشخص را برآورده کند، کشف کند.</p>
+<h2 id="dependency-optional-dependencies">dependencyهای اختیاری {#optional-dependencies}</h2>
+<p>برای projectهایی که به‌عنوان library منتشر می‌شوند، رایج است که برخی قابلیت‌ها را اختیاری کنند تا
+درخت dependency پیش‌فرض کوچک‌تر شود. برای مثال، Pandas یک
+<a href="https://pandas.pydata.org/docs/getting_started/install.html#excel-files"><code>excel</code> extra</a> و یک
+<a href="https://pandas.pydata.org/docs/getting_started/install.html#visualization"><code>plot</code> extra</a> دارد تا از
+نصب تجزیه‌کننده‌های Excel و <code>matplotlib</code> جلوگیری شود، مگر اینکه کسی به‌صراحت آن‌ها را درخواست کند.
+extraها با سینتکس <code>package[&lt;extra&gt;]</code> درخواست می‌شوند، مثلاً <code>pandas[plot, excel]</code>.</p>
+<p>dependencyهای اختیاری در <code>[project.optional-dependencies]</code> مشخص می‌شوند، یک جدول TOML که نام extra
+را به dependencyهای آن نگاشت می‌کند و از سینتکس <a href="#dependency-specifiers">dependency specifierها</a>
+پیروی می‌کند.</p>
+<p>dependencyهای اختیاری می‌توانند ورودی‌هایی در <code>tool.uv.sources</code> داشته باشند، درست مانند dependencyهای
+معمولی.</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"pandas"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.0.0"</span>
+
+<span class="k">[project.optional-dependencies]</span>
+<span class="n">plot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"matplotlib&gt;=3.6.3"</span>
+<span class="p">]</span>
+<span class="n">excel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"odfpy&gt;=1.4.1"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"openpyxl&gt;=3.1.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"python-calamine&gt;=0.1.7"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"pyxlsb&gt;=1.0.10"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"xlrd&gt;=2.0.1"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"xlsxwriter&gt;=3.0.5"</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>برای افزودن یک dependency از نوع اختیاری، از گزینهٔ <code>--optional &lt;extra&gt;</code> استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>httpx<span class="w"> </span>--optional<span class="w"> </span>network
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>اگر dependencyهای اختیاری دارید که با یکدیگر در تضادند، resolution ناموفق خواهد بود، مگر
+اینکه آن‌ها را به‌صراحت <a href="../config/#conflicting-dependencies">به‌عنوان متضاد اعلام کنید</a>.</p>
+</div>
+<p>sourceها را می‌توان به‌گونه‌ای هم اعلام کرد که فقط برای یک dependency از نوع اختیاری مشخص اعمال
+شوند. برای مثال، برای گرفتن <code>torch</code> از indexهای متفاوت PyTorch بر اساس extra از نوع اختیاری به
+نام <code>cpu</code> یا <code>gpu</code>:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
+
+<span class="k">[project.optional-dependencies]</span>
+<span class="n">cpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"torch"</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">gpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"torch"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">torch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"torch-cpu"</span><span class="p">,</span><span class="w"> </span><span class="n">extra</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"cpu"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"torch-gpu"</span><span class="p">,</span><span class="w"> </span><span class="n">extra</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"gpu"</span><span class="w"> </span><span class="p">},</span>
+<span class="p">]</span>
+
+<span class="k">[[tool.uv.index]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"torch-cpu"</span>
+<span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://download.pytorch.org/whl/cpu"</span>
+
+<span class="k">[[tool.uv.index]]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"torch-gpu"</span>
+<span class="n">url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://download.pytorch.org/whl/cu130"</span>
+</code></pre></div>
+<h2 id="dependency-development-dependencies">dependencyهای توسعه {#development-dependencies}</h2>
+<p>برخلاف dependencyهای اختیاری، dependencyهای توسعه فقط محلی‌اند و هنگام انتشار در PyPI یا indexهای
+دیگر در requirementهای project گنجانده <em>نخواهند</em> شد. به همین دلیل، dependencyهای توسعه در جدول
+<code>[project]</code> گنجانده نمی‌شوند.</p>
+<p>dependencyهای توسعه می‌توانند ورودی‌هایی در <code>tool.uv.sources</code> داشته باشند، درست مانند dependencyهای
+معمولی.</p>
+<p>برای افزودن یک dependency توسعه، از فلگ <code>--dev</code> استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>pytest
+</code></pre></div>
+<p>uv برای اعلام dependencyهای توسعه از جدول <code>[dependency-groups]</code> استفاده می‌کند (همان‌طور که در
+<a href="https://peps.python.org/pep-0735/">PEP 735</a> تعریف شده است). دستور بالا یک group به نام <code>dev</code>
+ایجاد می‌کند:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[dependency-groups]</span>
+<span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"pytest &gt;=8.1.1,&lt;9"</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>group به نام <code>dev</code> به‌صورت ویژه در نظر گرفته می‌شود؛ فلگ‌های <code>--dev</code>، <code>--only-dev</code> و <code>--no-dev</code>
+برای تغییر وضعیت گنجاندن یا حذف dependencyهای آن وجود دارند. برای غیرفعال کردن همهٔ groupهای
+پیش‌فرض به‌جای آن، <code>--no-default-groups</code> را ببینید. علاوه بر این، group به نام <code>dev</code>
+<a href="#default-groups">به‌صورت پیش‌فرض sync می‌شود</a>.</p>
+<h3 id="group-dependency-dependency-groups">groupهای dependency {#dependency-groups}</h3>
+<p>dependencyهای توسعه را می‌توان با استفاده از فلگ <code>--group</code> به چند group تقسیم کرد.</p>
+<p>برای مثال، برای افزودن یک dependency توسعه در group به نام <code>lint</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>--group<span class="w"> </span>lint<span class="w"> </span>ruff
+</code></pre></div>
+<p>که به تعریف زیر از <code>[dependency-groups]</code> منجر می‌شود:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[dependency-groups]</span>
+<span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"pytest"</span>
+<span class="p">]</span>
+<span class="n">lint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"ruff"</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>پس از تعریف groupها، می‌توان از گزینه‌های <code>--all-groups</code>، <code>--no-default-groups</code>، <code>--group</code>،
+<code>--only-group</code> و <code>--no-group</code> برای گنجاندن یا حذف dependencyهای آن‌ها استفاده کرد.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>فلگ‌های <code>--dev</code>، <code>--only-dev</code> و <code>--no-dev</code> به‌ترتیب معادل <code>--group dev</code>، <code>--only-group dev</code>
+و <code>--no-group dev</code> هستند.</p>
+</div>
+<p>uv لازم می‌داند که همهٔ groupهای dependency با یکدیگر سازگار باشند و هنگام ایجاد lockfile، همهٔ
+groupها را با هم resolve می‌کند.</p>
+<p>اگر dependencyهای اعلام‌شده در یک group با dependencyهای group دیگر سازگار نباشند، uv در resolve
+کردن requirementهای project با خطا ناموفق خواهد بود.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>اگر groupهای dependency دارید که با یکدیگر در تضادند، resolution ناموفق خواهد بود، مگر اینکه
+آن‌ها را به‌صراحت <a href="../config/#conflicting-dependencies">به‌عنوان متضاد اعلام کنید</a>.</p>
+</div>
+<h3 id="nesting-groups">گروه‌های تو در تو {#nesting-groups}</h3>
+<p>یک group از نوع dependency می‌تواند groupهای dependency دیگر را هم شامل شود، مثلاً:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[dependency-groups]</span>
+<span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="n">include-group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"lint"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="n">include-group</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"test"</span><span class="p">}</span>
+<span class="p">]</span>
+<span class="n">lint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"ruff"</span>
+<span class="p">]</span>
+<span class="n">test</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"pytest"</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>dependencyهای یک group گنجانده‌شده نمی‌توانند با dependencyهای دیگری که در یک group اعلام شده‌اند،
+در تضاد باشند.</p>
+<h3 id="group-default-groups">groupهای پیش‌فرض {#default-groups}</h3>
+<p>به‌صورت پیش‌فرض، uv group از نوع dependency به نام <code>dev</code> را در environment شامل می‌کند (مثلاً در
+طول <code>uv run</code> یا <code>uv sync</code>). groupهای پیش‌فرضی که باید گنجانده شوند را می‌توان با تنظیم
+<code>tool.uv.default-groups</code> تغییر داد.</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[tool.uv]</span>
+<span class="n">default-groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"dev"</span><span class="p">,</span><span class="w"> </span><span class="s2">"foo"</span><span class="p">]</span>
+</code></pre></div>
+<p>برای فعال کردن همهٔ groupهای dependency به‌صورت پیش‌فرض، به‌جای فهرست کردن نام groupها از <code>"all"</code>
+استفاده کنید:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[tool.uv]</span>
+<span class="n">default-groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"all"</span>
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>برای غیرفعال کردن این رفتار در طول <code>uv run</code> یا <code>uv sync</code>، از <code>--no-default-groups</code> استفاده
+کنید. برای حذف یک group پیش‌فرض مشخص، از <code>--no-group &lt;name&gt;</code> استفاده کنید.</p>
+</div>
+<h3 id="group-requires-python-group-requires-python">group از نوع <code>requires-python</code> {#group-requires-python}</h3>
+<p>به‌صورت پیش‌فرض، groupهای dependency باید با بازهٔ <code>requires-python</code> مربوط به project شما سازگار
+باشند.</p>
+<p>اگر یک group از نوع dependency به بازهٔ متفاوتی از نسخه‌های Python نسبت به project شما نیاز دارد،
+می‌توانید یک <code>requires-python</code> برای آن group در <code>[tool.uv.dependency-groups]</code> مشخص کنید، مثلاً:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"example"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.0.0"</span>
+<span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&gt;=3.10"</span>
+
+<span class="k">[dependency-groups]</span>
+<span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pytest"</span><span class="p">]</span>
+
+<span class="hll"><span class="k">[tool.uv.dependency-groups]</span>
+</span><span class="hll"><span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">requires-python</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"&gt;=3.12"</span><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="dev-dependencies-legacy-dev-dependencies"><code>dev-dependencies</code> قدیمی {#legacy-dev-dependencies}</h3>
+<p>پیش از اینکه <code>[dependency-groups]</code> استاندارد شود، uv از فیلد <code>tool.uv.dev-dependencies</code> برای مشخص
+کردن dependencyهای توسعه استفاده می‌کرد، مثلاً:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[tool.uv]</span>
+<span class="n">dev-dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"pytest"</span>
+<span class="p">]</span>
+</code></pre></div>
+<p>dependencyهای اعلام‌شده در این بخش با محتوای موجود در <code>dependency-groups.dev</code> ترکیب خواهند شد. در
+نهایت، فیلد <code>dev-dependencies</code> منسوخ و حذف خواهد شد.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>اگر یک فیلد <code>tool.uv.dev-dependencies</code> وجود داشته باشد، <code>uv add --dev</code> به‌جای افزودن یک بخش
+جدید <code>dependency-groups.dev</code>، از بخش موجود استفاده خواهد کرد.</p>
+</div>
+<h2 id="dependency-build-build-dependencies">dependencyهای build {#build-dependencies}</h2>
+<p>اگر یک project به‌صورت یک <a href="../config/#build-systems">package از نوع Python</a> ساختاربندی شده باشد،
+ممکن است dependencyهایی را اعلام کند که برای ساخت project لازم‌اند، اما برای اجرای آن لازم نیستند.
+این dependencyها در جدول <code>[build-system]</code> زیر <code>build-system.requires</code> مشخص می‌شوند و از
+<a href="https://peps.python.org/pep-0518/">PEP 518</a> پیروی می‌کنند.</p>
+<p>برای مثال، اگر یک project از <code>setuptools</code> به‌عنوان build backend خود استفاده کند، باید <code>setuptools</code>
+را به‌عنوان یک dependency از نوع build اعلام کند:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"pandas"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+
+<span class="k">[build-system]</span>
+<span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"setuptools&gt;=42"</span><span class="p">]</span>
+<span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"setuptools.build_meta"</span>
+</code></pre></div>
+<p>به‌صورت پیش‌فرض، uv هنگام resolve کردن dependencyهای build به <code>tool.uv.sources</code> احترام می‌گذارد.
+برای مثال، برای استفاده از یک نسخهٔ محلی از <code>setuptools</code> برای ساخت، source را به <code>tool.uv.sources</code>
+اضافه کنید:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"pandas"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+
+<span class="k">[build-system]</span>
+<span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"setuptools&gt;=42"</span><span class="p">]</span>
+<span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"setuptools.build_meta"</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">setuptools</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"./packages/setuptools"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>هنگام انتشار یک package، توصیه می‌کنیم <code>uv build --no-sources</code> را اجرا کنید تا مطمئن شوید package
+وقتی <code>tool.uv.sources</code> غیرفعال است، به‌درستی ساخته می‌شود، همان‌طور که هنگام استفاده از toolهای
+build دیگر، مانند <a href="https://github.com/pypa/build"><code>pypa/build</code></a>، چنین است.</p>
+<h2 id="dependency-editable-editable-dependencies">dependencyهای editable {#editable-dependencies}</h2>
+<p>یک نصب معمولی از یک پوشهٔ حاوی یک package از نوع Python، ابتدا یک wheel می‌سازد و سپس آن wheel را
+در virtual environment شما نصب می‌کند و همهٔ فایل‌های source را کپی می‌کند. وقتی فایل‌های source
+مربوط به package ویرایش شوند، virtual environment شامل نسخه‌های قدیمی خواهد بود.</p>
+<p>نصب‌های editable این مشکل را با افزودن یک پیوند به project در داخل virtual environment (یک فایل
+<code>.pth</code>) حل می‌کنند، که به interpreter دستور می‌دهد فایل‌های source را مستقیم شامل شود.</p>
+<p>برای editableها محدودیت‌هایی وجود دارد (عمدتاً: build backend باید از آن‌ها پشتیبانی کند و
+moduleهای native پیش از import دوباره کامپایل نمی‌شوند)، اما آن‌ها برای توسعه مفیدند، چون virtual
+environment همیشه از جدیدترین تغییرات package استفاده خواهد کرد.</p>
+<p>uv به‌صورت پیش‌فرض از editable installation برای packageهای workspace استفاده می‌کند.</p>
+<p>برای افزودن یک dependency از نوع editable، از فلگ <code>--editable</code> استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>--editable<span class="w"> </span>./path/foo
+</code></pre></div>
+<p>یا، برای انصراف از استفاده از یک dependency از نوع editable در یک workspace:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>--no-editable<span class="w"> </span>./path/foo
+</code></pre></div>
+<h2 id="dependency-virtual-virtual-dependencies">dependencyهای virtual {#virtual-dependencies}</h2>
+<p>uv اجازه می‌دهد dependencyها «virtual» باشند، به این معنا که خود dependency به‌عنوان یک
+<a href="../config/#project-packaging">package</a> نصب نمی‌شود، اما dependencyهای آن نصب می‌شوند.</p>
+<p>به‌صورت پیش‌فرض، dependencyها هرگز virtual نیستند.</p>
+<p>یک dependency با یک <a href="#path"><code>path</code> source</a> می‌تواند virtual باشد، اگر به‌صراحت
+<a href="../../reference/settings.md#package"><code>tool.uv.package = false</code></a> را تنظیم کند. بدون این تنظیم، uv
+dependency از نوع path را به‌عنوان یک package معمولی در نظر می‌گیرد و تلاش می‌کند آن را بسازد، حتی
+اگر project یک <a href="../config/#build-systems">build system</a> اعلام نکرده باشد.</p>
+<p>برای اینکه یک dependency به‌عنوان virtual در نظر گرفته شود، <code>package = false</code> را روی source تنظیم
+کنید:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"bar"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"../projects/bar"</span><span class="p">,</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>اگر یک dependency مقدار <code>tool.uv.package = false</code> را تنظیم کند، می‌توان با اعلام <code>package = true</code>
+روی source، آن را لغو کرد:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"bar"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">bar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"../projects/bar"</span><span class="p">,</span><span class="w"> </span><span class="n">package</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>به همین ترتیب، یک dependency با یک <a href="#workspace-member"><code>workspace</code> source</a> می‌تواند virtual باشد،
+اگر به‌صراحت <a href="../../reference/settings.md#package"><code>tool.uv.package = false</code></a> را تنظیم کند. بدون
+این تنظیم، عضو workspace ساخته خواهد شد، حتی اگر یک
+<a href="../config/#build-systems">build system</a> اعلام نشده باشد.</p>
+<p>اعضای workspace که dependency <em>نیستند</em> می‌توانند به‌صورت پیش‌فرض virtual باشند، مثلاً اگر فایل
+<code>pyproject.toml</code> مربوط به والد به این صورت باشد:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"parent"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.0.0"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
+
+<span class="k">[tool.uv.workspace]</span>
+<span class="n">members</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"child"</span><span class="p">]</span>
+</code></pre></div>
+<p>و فایل <code>pyproject.toml</code> مربوط به فرزند شامل یک build system نباشد:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"child"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.0.0"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"anyio"</span><span class="p">]</span>
+</code></pre></div>
+<p>در این صورت، عضو workspace به نام <code>child</code> نصب نمی‌شود، اما dependency انتقالی <code>anyio</code> نصب خواهد
+شد.</p>
+<p>در مقابل، اگر والد یک dependency روی <code>child</code> اعلام کرده باشد:</p>
+<div class="highlight"><span class="filename">pyproject.toml</span><pre><span></span><code><span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"parent"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.0.0"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"child"</span><span class="p">]</span>
+
+<span class="k">[tool.uv.sources]</span>
+<span class="n">child</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">workspace</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">[tool.uv.workspace]</span>
+<span class="n">members</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"child"</span><span class="p">]</span>
+</code></pre></div>
+<p>در این صورت، <code>child</code> ساخته و نصب می‌شود.</p>
+<h2 id="dependency-specifier-dependency-specifiers">dependency specifierها {#dependency-specifiers}</h2>
+<p>uv از <a href="https://packaging.python.org/en/latest/specifications/dependency-specifiers/">dependency specifierهای</a>
+استاندارد استفاده می‌کند که در اصل در <a href="https://peps.python.org/pep-0508/">PEP 508</a> تعریف شده‌اند.
+یک dependency specifier به‌ترتیب از موارد زیر تشکیل شده است:</p>
+<ul>
+<li>نام dependency</li>
+<li>extraهایی که می‌خواهید (اختیاری)</li>
+<li>specifier نسخه</li>
+<li>یک environment marker (اختیاری)</li>
+</ul>
+<p>specifierهای نسخه با کاما از هم جدا می‌شوند و با هم جمع می‌شوند، مثلاً <code>foo &gt;=1.2.3,&lt;2,!=1.4.0</code> به
+این صورت تفسیر می‌شود: «نسخه‌ای از <code>foo</code> که دست‌کم 1.2.3 باشد، اما کمتر از 2 باشد و 1.4.0 نباشد».</p>
+<p>در صورت لزوم، specifierها با صفرهای انتهایی پر می‌شوند، پس <code>foo ==2</code> با foo نسخهٔ 2.0.0 هم مطابقت
+دارد.</p>
+<p>می‌توان برای آخرین رقم با علامت مساوی از ستاره استفاده کرد، مثلاً <code>foo ==2.1.*</code> هر انتشار از سری
+2.1 را می‌پذیرد. به همین ترتیب، <code>~=</code> جایی مطابقت دارد که آخرین رقم برابر یا بیشتر باشد، مثلاً
+<code>foo ~=1.2</code> برابر است با <code>foo &gt;=1.2,&lt;2</code> و <code>foo ~=1.2.3</code> برابر است با <code>foo &gt;=1.2.3,&lt;1.3</code>.</p>
+<p>extraها در براکت‌های مربع بین نام و نسخه با کاما از هم جدا می‌شوند، مثلاً <code>pandas[excel,plot] ==2.2</code>. فضای خالی بین نام extraها نادیده گرفته می‌شود.</p>
+<p>برخی dependencyها فقط در environmentهای مشخصی لازم‌اند، مثلاً یک نسخهٔ مشخص از Python یا یک
+سیستم‌عامل مشخص. برای مثال، برای نصب backport مربوط به <code>importlib-metadata</code> برای module به نام
+<code>importlib.metadata</code>، از <code>importlib-metadata &gt;=7.1.0,&lt;8; python_version &lt; '3.10'</code> استفاده کنید.
+برای نصب <code>colorama</code> روی Windows (اما حذف آن روی platformهای دیگر)، از
+<code>colorama &gt;=0.4.6,&lt;5; platform_system == "Windows"</code> استفاده کنید.</p>
+<p>markerها با <code>and</code>، <code>or</code> و پرانتز ترکیب می‌شوند، مثلاً
+<code>aiohttp &gt;=3.7.4,&lt;4; (sys_platform != 'win32' or implementation_name != 'pypy') and python_version &gt;= '3.10'</code>.
+توجه کنید که نسخه‌های داخل markerها باید داخل گیومه باشند، در حالی که نسخه‌های <em>خارج</em> از markerها
+<em>نباید</em> داخل گیومه باشند.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

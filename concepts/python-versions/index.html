@@ -1,0 +1,4279 @@
+
+<!doctype html>
+<html lang="fa" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.io/concepts/python-versions/">
+      
+      
+        <link rel="prev" href="../preview/">
+      
+      
+        <link rel="next" href="../resolution/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>نسخه‌های Python {#python-versions} - مستندات رسمی uv (ترجمه فارسی)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="rtl">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#python-python-versions" class="md-skip">
+          پرش به محتویات
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="سرتیتر">
+    <a href="../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-header__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            مستندات رسمی uv (ترجمه فارسی)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              نسخه‌های Python {#python-versions}
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="جستجو" placeholder="جستجو" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="جستجو">
+        
+        <button type="reset" class="md-search__icon md-icon" title="بازنشانی" aria-label="بازنشانی" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            راه‌اندازی جستجو
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="زبانه‌ها" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  uv {#uv}
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../getting-started/" class="md-tabs__link">
+          
+  
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guides/" class="md-tabs__link">
+          
+  
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../pip/" class="md-tabs__link">
+          
+  
+  
+  Pip
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="هدایت" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="مستندات رسمی uv (ترجمه فارسی)" class="md-nav__button md-logo" aria-label="مستندات رسمی uv (ترجمه فارسی)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    مستندات رسمی uv (ترجمه فارسی)
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uv {#uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرور کلی مفاهیم {#concepts-overview}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بک‌اند بیلد uv {#the-uv-build-backend}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cache کردن {#caching}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    فایل‌های پیکربندی {#configuration-files}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایندکس‌های package {#package-indexes}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../preview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌های پیش‌نمایش {#preview-features}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌های Python {#python-versions}
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌های Python {#python-versions}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#managed-system-python-managed-and-system-python-installations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب‌های managed و system Python {#managed-and-system-python-installations}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requesting-a-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درخواست یک نسخه {#requesting-a-version}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درخواست یک نسخه {#requesting-a-version}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-version-python-version-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        فایل‌های Python version {#python-version-files}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-version-installing-a-python-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب یک Python version {#installing-a-python-version}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="نصب یک Python version {#installing-a-python-version}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-installing-python-executables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب فایل‌های اجرایی Python {#installing-python-executables}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-upgrading-python-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ارتقای نسخه‌های Python {#upgrading-python-versions}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ارتقای نسخه‌های Python {#upgrading-python-versions}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#minor-version-directories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        پوشه‌های نسخهٔ فرعی {#minor-version-directories}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-project-python-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نسخه‌های Python پروژه {#project-python-versions}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-viewing-available-python-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مشاهدهٔ نسخه‌های Python موجود {#viewing-available-python-versions}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-finding-a-python-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        یافتن یک فایل اجرایی Python {#finding-a-python-executable}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-discovery-of-python-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کشف نسخه‌های Python {#discovery-of-python-versions}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-python-pre-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        پیش‌انتشارهای Python {#python-pre-releases}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-free-threaded-free-threaded-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python free-threaded {#free-threaded-python}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-debug-python-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        گونه‌های دیباگ Python {#debug-python-variants}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-disabling-automatic-python-downloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        غیرفعال کردن دانلود خودکار Python {#disabling-automatic-python-downloads}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managed-python-requiring-or-disabling-managed-python-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الزام یا غیرفعال کردن نسخه‌های managed Python {#requiring-or-disabling-managed-python-versions}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-version-adjusting-python-version-preferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تنظیم ترجیحات Python version {#adjusting-python-version-preferences}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-python-implementation-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        پشتیبانی از پیاده‌سازی‌های Python {#python-implementation-support}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managed-python-managed-python-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توزیع‌های managed Python {#managed-python-distributions}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="توزیع‌های managed Python {#managed-python-distributions}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cpython-cpython-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توزیع‌های CPython {#cpython-distributions}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pypy-pypy-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توزیع‌های PyPy {#pypy-distributions}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyodide-pyodide-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توزیع‌های Pyodide {#pyodide-distributions}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#x86_64-aarch64-transparent-x8664-emulation-on-aarch64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        شبیه‌سازی شفاف x86_64 روی aarch64 {#transparent-x8664-emulation-on-aarch64}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#windows-registration-in-the-windows-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ثبت در رجیستری Windows {#registration-in-the-windows-registry}
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolution {#resolution}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    toolها {#tools}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Authentication
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    احراز هویت {#authentication}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authentication/certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    گواهی‌های TLS {#tls-certificates}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authentication/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI ابزار uv auth {#the-uv-auth-cli}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authentication/git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای Git {#git-credentials}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authentication/http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    credentialهای HTTP {#http-credentials}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../authentication/third-party/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سرویس‌های شخص ثالث {#third-party-services}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    projectها {#projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت distributionها {#building-distributions}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پیکربندی projectها {#configuring-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت dependencies {#managing-dependencies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    خروجی گرفتن از یک lockfile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ایجاد پروژه‌ها {#creating-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساختار و فایل‌های project {#project-structure-and-files}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اجرای دستورها در projectها {#running-commands-in-projects}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن و همگام‌سازی {#locking-and-syncing}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/workspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از workspaceها {#using-workspaces}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    شروع کار {#getting-started}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قابلیت‌ها {#features}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قدم‌های اول با uv {#first-steps-with-uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    دریافت کمک {#getting-help}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب uv {#installing-uv}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرور کلی راهنماها {#guides-overview}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/install-python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب و مدیریت Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/package/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ساخت و انتشار یک package
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    کار کردن روی پروژه‌ها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اجرای scriptها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از toolها
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    راهنمای یکپارچه‌سازی‌ها {#integration-guides}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/aws-lambda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با AWS Lambda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS CodeArtifact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/azure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure Artifacts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/bazel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Bazel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/coiled/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Coiled
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/dependabot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Dependabot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در Docker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/fastapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با FastAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در GitHub Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/gitlab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv در GitLab CI/CD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/google/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Artifact Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/jfrog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JFrog Artifactory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/jupyter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Jupyter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/marimo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با marimo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/pre-commit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با pre-commit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/pytorch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با PyTorch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/integration/renovate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از uv با Renovate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Migration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    راهنماهای مهاجرت {#migration-guides}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/migration/pip-to-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مهاجرت از pip به یک uv project {#migrating-from-pip-to-a-uv-project}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pip
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pip
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    رابط pip {#the-pip-interface}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pip/compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سازگاری با pip و pip-tools {#compatibility-with-pip-and-pip-tools}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pip/compile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    قفل کردن environment‌ها {#locking-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pip/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    اعلام dependency‌ها {#declaring-dependencies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pip/environments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    استفاده از environment‌های Python {#using-python-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pip/inspection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بازرسی environment‌ها {#inspecting-environments}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pip/packages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مدیریت package‌ها {#managing-packages}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مرجع {#reference}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بنچمارک‌ها {#benchmarks}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/installer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نصب‌کنندهٔ uv {#the-uv-installer}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ذخیره‌سازی {#storage}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Internals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی {#internals}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/internals/metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    metadata مربوط به workspace {#workspace-metadata}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/internals/resolver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    بخش‌های داخلی resolver {#resolver-internals}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Policies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Policies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    سیاست‌ها {#policies}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مجوز {#license}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/platforms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از platform {#platform-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Python {#python-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/rust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    پشتیبانی از Rust {#rust-support}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/policies/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    نسخه‌بندی {#versioning}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_8" id="__nav_6_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Troubleshooting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عیب‌یابی {#troubleshooting}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/troubleshooting/build-failures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    عیب‌یابی خطاهای build {#troubleshooting-build-failures}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/troubleshooting/reproducible-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    مثال‌های قابل تکرار {#reproducible-examples}
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="فهرست موضوعات">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      فهرست موضوعات
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#managed-system-python-managed-and-system-python-installations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب‌های managed و system Python {#managed-and-system-python-installations}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requesting-a-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        درخواست یک نسخه {#requesting-a-version}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="درخواست یک نسخه {#requesting-a-version}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-version-python-version-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        فایل‌های Python version {#python-version-files}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-version-installing-a-python-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب یک Python version {#installing-a-python-version}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="نصب یک Python version {#installing-a-python-version}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python-installing-python-executables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نصب فایل‌های اجرایی Python {#installing-python-executables}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-upgrading-python-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ارتقای نسخه‌های Python {#upgrading-python-versions}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ارتقای نسخه‌های Python {#upgrading-python-versions}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#minor-version-directories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        پوشه‌های نسخهٔ فرعی {#minor-version-directories}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-project-python-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        نسخه‌های Python پروژه {#project-python-versions}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-viewing-available-python-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        مشاهدهٔ نسخه‌های Python موجود {#viewing-available-python-versions}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-finding-a-python-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        یافتن یک فایل اجرایی Python {#finding-a-python-executable}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-discovery-of-python-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        کشف نسخه‌های Python {#discovery-of-python-versions}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-python-pre-releases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        پیش‌انتشارهای Python {#python-pre-releases}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-free-threaded-free-threaded-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python free-threaded {#free-threaded-python}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-debug-python-variants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        گونه‌های دیباگ Python {#debug-python-variants}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-disabling-automatic-python-downloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        غیرفعال کردن دانلود خودکار Python {#disabling-automatic-python-downloads}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managed-python-requiring-or-disabling-managed-python-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        الزام یا غیرفعال کردن نسخه‌های managed Python {#requiring-or-disabling-managed-python-versions}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-version-adjusting-python-version-preferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        تنظیم ترجیحات Python version {#adjusting-python-version-preferences}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-python-implementation-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        پشتیبانی از پیاده‌سازی‌های Python {#python-implementation-support}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#managed-python-managed-python-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توزیع‌های managed Python {#managed-python-distributions}
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="توزیع‌های managed Python {#managed-python-distributions}">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cpython-cpython-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توزیع‌های CPython {#cpython-distributions}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pypy-pypy-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توزیع‌های PyPy {#pypy-distributions}
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pyodide-pyodide-distributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        توزیع‌های Pyodide {#pyodide-distributions}
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#x86_64-aarch64-transparent-x8664-emulation-on-aarch64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        شبیه‌سازی شفاف x86_64 روی aarch64 {#transparent-x8664-emulation-on-aarch64}
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#windows-registration-in-the-windows-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ثبت در رجیستری Windows {#registration-in-the-windows-registry}
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="python-python-versions">نسخه‌های Python {#python-versions}</h1>
+<p>یک Python version از یک Python interpreter (یعنی فایل اجرایی <code>python</code>)، کتابخانهٔ استاندارد و فایل‌های پشتیبان دیگر تشکیل شده است.</p>
+<h2 id="managed-system-python-managed-and-system-python-installations">نصب‌های managed و system Python {#managed-and-system-python-installations}</h2>
+<p>از آنجا که معمولاً در یک سیستم یک نصب Python وجود دارد، uv از <a href="#discovery-of-python-versions">کشف</a> نسخه‌های Python پشتیبانی می‌کند. با این حال، uv از <a href="#installing-a-python-version">نصب نسخه‌های Python</a> توسط خودش هم پشتیبانی می‌کند. برای تمایز بین این دو نوع نصب Python، uv به نسخه‌های Pythonی که خودش نصب می‌کند <em>managed</em> Python installations و به همهٔ نصب‌های دیگر Python <em>system</em> Python installations می‌گوید.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>uv بین نسخه‌های Python نصب‌شده توسط سیستم‌عامل و نسخه‌هایی که توسط ابزارهای دیگر نصب و مدیریت می‌شوند تمایزی قائل نمی‌شود. برای مثال، اگر یک نصب Python با <code>pyenv</code> مدیریت شود، در uv همچنان یک <em>system</em> Python version محسوب می‌شود.</p>
+</div>
+<h2 id="requesting-a-version">درخواست یک نسخه {#requesting-a-version}</h2>
+<p>می‌توان یک Python version مشخص را با فلگ <code>--python</code> در بیشتر دستورهای uv درخواست کرد. برای مثال، هنگام ساخت یک virtual environment:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span><span class="m">3</span>.11.6
+</code></pre></div>
+<p>uv مطمئن می‌شود که Python 3.11.6 در دسترس است — و در صورت نیاز آن را دانلود و نصب می‌کند — و سپس virtual environment را با آن می‌سازد.</p>
+<p>قالب‌های زیر برای درخواست Python version پشتیبانی می‌شوند:</p>
+<ul>
+<li><code>&lt;version&gt;</code> (e.g., <code>3</code>, <code>3.12</code>, <code>3.12.3</code>)</li>
+<li><code>&lt;version-specifier&gt;</code> (e.g., <code>&gt;=3.12,&lt;3.13</code>)</li>
+<li><code>&lt;version&gt;&lt;short-variant&gt;</code> (e.g., <code>3.13t</code>, <code>3.12.0d</code>)</li>
+<li><code>&lt;version&gt;+&lt;variant&gt;</code> (e.g., <code>3.13+freethreaded</code>, <code>3.12.0+debug</code>, <code>3.14+gil</code>)</li>
+<li><code>&lt;implementation&gt;</code> (e.g., <code>cpython</code> or <code>cp</code>)</li>
+<li><code>&lt;implementation&gt;@&lt;version&gt;</code> (e.g., <code>cpython@3.12</code>)</li>
+<li><code>&lt;implementation&gt;&lt;version&gt;</code> (e.g., <code>cpython3.12</code> or <code>cp312</code>)</li>
+<li><code>&lt;implementation&gt;&lt;version-specifier&gt;</code> (e.g., <code>cpython&gt;=3.12,&lt;3.13</code>)</li>
+<li><code>&lt;implementation&gt;-&lt;version&gt;-&lt;os&gt;-&lt;arch&gt;-&lt;libc&gt;</code> (e.g., <code>cpython-3.12.3-macos-aarch64-none</code>)</li>
+</ul>
+<p>علاوه بر این، می‌توان یک system Python interpreter مشخص را با موارد زیر درخواست کرد:</p>
+<ul>
+<li><code>&lt;executable-path&gt;</code> (e.g., <code>/opt/homebrew/bin/python3</code>)</li>
+<li><code>&lt;executable-name&gt;</code> (e.g., <code>mypython3</code>)</li>
+<li><code>&lt;install-dir&gt;</code> (e.g., <code>/some/environment/</code>)</li>
+</ul>
+<p>از <a href="../reference/environment.md#uv_python_arch"><code>UV_PYTHON_ARCH</code></a> برای انتخاب یک معماری مستقل از Python version استفاده کنید. برای مثال، تنظیم <code>UV_PYTHON_ARCH=x86_64</code> باعث می‌شود <code>uv sync</code> از یک interpreter با معماری <code>x86_64</code> استفاده کند و در عین حال درخواست Python version پروژه را رعایت کند. درخواستی که شامل یک معماری باشد یا نام یک فایل اجرایی interpreter را ببرد، اولویت دارد.</p>
+<p>به‌طور پیش‌فرض، اگر نسخه‌های Python در سیستم پیدا نشوند، uv آن‌ها را به‌صورت خودکار دانلود می‌کند. می‌توان این رفتار را <a href="#disabling-automatic-python-downloads">با گزینهٔ <code>python-downloads</code> غیرفعال کرد</a>.</p>
+<h3 id="python-version-python-version-files">فایل‌های Python version {#python-version-files}</h3>
+<p>از فایل <code>.python-version</code> می‌توان برای ایجاد یک درخواست پیش‌فرض Python version استفاده کرد. uv در پوشهٔ کاری و هر یک از پوشه‌های والد آن به دنبال فایل <code>.python-version</code> می‌گردد. اگر فایلی پیدا نشود، uv پوشهٔ پیکربندی سطح کاربر را بررسی می‌کند. می‌توان از هر یک از قالب‌های درخواست که در بالا توضیح داده شد استفاده کرد، هرچند برای سازگاری با ابزارهای دیگر استفاده از شمارهٔ نسخه توصیه می‌شود.</p>
+<p>می‌توان با دستور <a href="../reference/cli.md#uv-python-pin"><code>uv python pin</code></a> یک فایل <code>.python-version</code> در پوشهٔ جاری ساخت.</p>
+<p>می‌توان با دستور <a href="../reference/cli.md#uv-python-pin"><code>uv python pin --global</code></a> یک فایل <code>.python-version</code> سراسری در پوشهٔ پیکربندی کاربر ساخت.</p>
+<p>می‌توان کشف فایل‌های <code>.python-version</code> را با <code>--no-config</code> غیرفعال کرد.</p>
+<p>uv فراتر از مرزهای project یا workspace به دنبال فایل‌های <code>.python-version</code> نمی‌گردد (به‌جز پوشهٔ پیکربندی کاربر).</p>
+<h2 id="python-version-installing-a-python-version">نصب یک Python version {#installing-a-python-version}</h2>
+<p>uv فهرستی از distributionهای قابل دانلود CPython و PyPy را برای macOS و Linux و Windows در خود دارد.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>به‌طور پیش‌فرض، نسخه‌های Python در صورت نیاز به‌صورت خودکار دانلود می‌شوند، بدون استفاده از <code>uv python install</code>.</p>
+</div>
+<p>برای نصب یک Python version در یک نسخهٔ مشخص:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.12.3
+</code></pre></div>
+<p>برای نصب آخرین نسخهٔ patch:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.12
+</code></pre></div>
+<p>برای نصب نسخه‌ای که constraintها را برآورده کند:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="s1">'&gt;=3.8,&lt;3.10'</span>
+</code></pre></div>
+<p>برای نصب چند نسخه:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.9<span class="w"> </span><span class="m">3</span>.10<span class="w"> </span><span class="m">3</span>.11
+</code></pre></div>
+<p>برای نصب یک پیاده‌سازی مشخص:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span>pypy
+</code></pre></div>
+<p>همهٔ قالب‌های <a href="#requesting-a-version">درخواست Python version</a> پشتیبانی می‌شوند، به‌جز قالب‌هایی که برای درخواست interpreterهای محلی استفاده می‌شوند، مانند مسیر فایل.</p>
+<p>به‌طور پیش‌فرض، <code>uv python install</code> بررسی می‌کند که یک managed Python version نصب شده باشد یا آخرین نسخه را نصب می‌کند. اگر فایل <code>.python-version</code> وجود داشته باشد، uv نسخهٔ Python فهرست‌شده در فایل را نصب می‌کند. پروژه‌ای که به چند Python version نیاز دارد می‌تواند یک فایل <code>.python-versions</code> تعریف کند. اگر این فایل وجود داشته باشد، uv همهٔ نسخه‌های Python فهرست‌شده در فایل را نصب می‌کند.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>نسخه‌های Python موجود برای هر انتشار uv ثابت هستند. برای نصب نسخه‌های جدید Python، ممکن است لازم باشد uv را ارتقا دهید.</p>
+</div>
+<p>برای جزئیات دربارهٔ محل ذخیرهٔ نسخه‌های نصب‌شدهٔ Python، به <a href="../../reference/storage/#python-versions">مستندات storage</a> مراجعه کنید.</p>
+<h3 id="python-installing-python-executables">نصب فایل‌های اجرایی Python {#installing-python-executables}</h3>
+<p>uv به‌طور پیش‌فرض فایل‌های اجرایی Python را در <code>PATH</code> شما نصب می‌کند؛ برای مثال، در Unix دستور <code>uv python install 3.12</code> یک فایل اجرایی Python را در <code>~/.local/bin</code> نصب می‌کند، مثلاً با نام <code>python3.12</code>. برای جزئیات بیشتر دربارهٔ پوشهٔ مقصد، به <a href="../../reference/storage/#python-executables">مستندات storage</a> مراجعه کنید.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>اگر <code>~/.local/bin</code> در <code>PATH</code> شما نیست، می‌توانید آن را با <code>uv python update-shell</code> اضافه کنید.</p>
+</div>
+<p>برای نصب فایل‌های اجرایی <code>python</code> و <code>python3</code>، گزینهٔ آزمایشی <code>--default</code> را اضافه کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.12<span class="w"> </span>--default
+</code></pre></div>
+<p>هنگام نصب فایل‌های اجرایی Python، uv یک فایل اجرایی موجود را فقط در صورتی بازنویسی می‌کند که توسط uv مدیریت شود — برای مثال، اگر <code>~/.local/bin/python3.12</code> از قبل وجود داشته باشد، uv بدون فلگ <code>--force</code> آن را بازنویسی نمی‌کند.</p>
+<p>uv فایل‌های اجرایی‌ای را که مدیریت می‌کند به‌روزرسانی می‌کند. با این حال، به‌طور پیش‌فرض آخرین نسخهٔ patch هر نسخهٔ فرعی Python را ترجیح می‌دهد. برای مثال:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.12.7<span class="w">  </span><span class="c1"># Adds `python3.12` to `~/.local/bin`</span>
+<span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.12.6<span class="w">  </span><span class="c1"># Does not update `python3.12`</span>
+<span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.12.8<span class="w">  </span><span class="c1"># Updates `python3.12` to point to 3.12.8</span>
+</code></pre></div>
+<h2 id="python-upgrading-python-versions">ارتقای نسخه‌های Python {#upgrading-python-versions}</h2>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>ارتقاها فقط برای نسخه‌های Python مدیریت‌شده توسط uv پشتیبانی می‌شوند.</p>
+<p>ارتقاها در حال حاضر برای PyPy و GraalPy و Pyodide پشتیبانی نمی‌شوند.</p>
+</div>
+<p>uv امکان ارتقای شفاف نسخه‌های Python به آخرین نسخهٔ patch را فراهم می‌کند، مثلاً از 3.13.4 به 3.13.5. uv ارتقای شفاف بین نسخه‌های فرعی Python، مثلاً از 3.12 به 3.13، را مجاز نمی‌داند، زیرا تغییر نسخهٔ فرعی می‌تواند بر resolution وابستگی‌ها تأثیر بگذارد.</p>
+<p>نسخه‌های Python مدیریت‌شده توسط uv را می‌توان با دستور <code>python upgrade</code> به آخرین نسخهٔ patch پشتیبانی‌شده ارتقا داد:</p>
+<p>برای ارتقای یک Python version به آخرین نسخهٔ patch پشتیبانی‌شده:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>upgrade<span class="w"> </span><span class="m">3</span>.12
+</code></pre></div>
+<p>برای ارتقای همهٔ نسخه‌های نصب‌شدهٔ Python:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>upgrade
+</code></pre></div>
+<p>پس از ارتقا، uv نسخهٔ جدید را ترجیح می‌دهد، اما نسخهٔ موجود را حفظ می‌کند، زیرا ممکن است همچنان توسط virtual environmentها استفاده شود.</p>
+<p>virtual environmentهایی که از آن Python version استفاده می‌کنند، به‌صورت خودکار به نسخهٔ patch جدید ارتقا پیدا می‌کنند.</p>
+<p>اگر یک virtual environment با یک نسخهٔ patch که صراحتاً درخواست شده ساخته شده باشد، مثلاً <code>uv venv -p 3.10.8</code>، به‌صورت شفاف به نسخهٔ جدید ارتقا پیدا نمی‌کند.</p>
+<h3 id="minor-version-directories">پوشه‌های نسخهٔ فرعی {#minor-version-directories}</h3>
+<p>ارتقاهای خودکار برای virtual environmentها با استفاده از یک پوشه با نسخهٔ فرعی Python پیاده‌سازی شده‌اند، مثلاً:</p>
+<div class="highlight"><pre><span></span><code>~/.local/share/uv/python/cpython-3.12-macos-aarch64-none
+</code></pre></div>
+<p>که یک symbolic link (در Unix) یا junction (در Windows) است و به یک نسخهٔ patch مشخص اشاره می‌کند:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>readlink<span class="w"> </span>~/.local/share/uv/python/cpython-3.12-macos-aarch64-none
+<span class="go">~/.local/share/uv/python/cpython-3.12.11-macos-aarch64-none</span>
+</code></pre></div>
+<p>اگر این لینک توسط ابزار دیگری resolve شود، مثلاً با canonical کردن مسیر Python interpreter، و برای ساخت یک virtual environment استفاده شود، به‌صورت خودکار ارتقا پیدا نمی‌کند.</p>
+<h2 id="python-project-python-versions">نسخه‌های Python پروژه {#project-python-versions}</h2>
+<p>uv هنگام اجرای دستورهای project به نیازمندی‌های Python تعریف‌شده در <code>requires-python</code> در فایل <code>pyproject.toml</code> احترام می‌گذارد. اولین Python version سازگار با آن نیازمندی استفاده می‌شود، مگر اینکه نسخه‌ای به شکل دیگری درخواست شده باشد، مثلاً از طریق فایل <code>.python-version</code> یا فلگ <code>--python</code>.</p>
+<h2 id="python-viewing-available-python-versions">مشاهدهٔ نسخه‌های Python موجود {#viewing-available-python-versions}</h2>
+<p>برای فهرست کردن نسخه‌های Python نصب‌شده و موجود:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>list
+</code></pre></div>
+<p>برای فیلتر کردن نسخه‌های Python، یک درخواست بدهید؛ مثلاً برای نمایش همهٔ interpreterهای Python 3.13:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>list<span class="w"> </span><span class="m">3</span>.13
+</code></pre></div>
+<p>یا برای نمایش همهٔ interpreterهای PyPy:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>list<span class="w"> </span>pypy
+</code></pre></div>
+<p>به‌طور پیش‌فرض، دانلودها برای platformهای دیگر و نسخه‌های patch قدیمی پنهان هستند.</p>
+<p>برای مشاهدهٔ همهٔ نسخه‌ها:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>list<span class="w"> </span>--all-versions
+</code></pre></div>
+<p>برای مشاهدهٔ نسخه‌های Python برای platformهای دیگر:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>list<span class="w"> </span>--all-platforms
+</code></pre></div>
+<p>برای حذف دانلودها و نمایش فقط نسخه‌های نصب‌شدهٔ Python:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>list<span class="w"> </span>--only-installed
+</code></pre></div>
+<p>برای جزئیات بیشتر به مرجع <a href="../reference/cli.md#uv-python-list"><code>uv python list</code></a> مراجعه کنید.</p>
+<h2 id="python-finding-a-python-executable">یافتن یک فایل اجرایی Python {#finding-a-python-executable}</h2>
+<p>برای یافتن یک فایل اجرایی Python، از دستور <code>uv python find</code> استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>find
+</code></pre></div>
+<p>به‌طور پیش‌فرض، این دستور مسیر اولین فایل اجرایی Python موجود را نمایش می‌دهد. برای جزئیات دربارهٔ نحوهٔ کشف فایل‌های اجرایی، به <a href="#discovery-of-python-versions">قواعد کشف</a> مراجعه کنید.</p>
+<p>این رابط همچنین از بسیاری از <a href="#requesting-a-version">قالب‌های درخواست</a> پشتیبانی می‌کند؛ مثلاً برای یافتن یک فایل اجرایی Python با نسخهٔ 3.11 یا جدیدتر:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>find<span class="w"> </span><span class="s1">'&gt;=3.11'</span>
+</code></pre></div>
+<p>به‌طور پیش‌فرض، <code>uv python find</code> نسخه‌های Python از virtual environmentها را هم شامل می‌شود. اگر یک پوشهٔ <code>.venv</code> در پوشهٔ کاری یا هر یک از پوشه‌های والد آن پیدا شود یا environment variable مربوط به <code>VIRTUAL_ENV</code> تنظیم شده باشد، نسبت به هر فایل اجرایی Python در <code>PATH</code> اولویت دارد.</p>
+<p>برای نادیده گرفتن virtual environmentها، از فلگ <code>--system</code> استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>find<span class="w"> </span>--system
+</code></pre></div>
+<h2 id="python-discovery-of-python-versions">کشف نسخه‌های Python {#discovery-of-python-versions}</h2>
+<p>هنگام جستجو برای یک Python version، مکان‌های زیر بررسی می‌شوند:</p>
+<ul>
+<li>نصب‌های managed Python در <code>UV_PYTHON_INSTALL_DIR</code>.</li>
+<li>یک Python interpreter در <code>PATH</code> با نام <code>python</code>، <code>python3</code> یا <code>python3.x</code> در macOS و Linux، یا <code>python.exe</code> در Windows.</li>
+<li>در Windows، interpreterهای Python در رجیستری Windows و interpreterهای Python فروشگاه Microsoft (به <code>py --list-paths</code> مراجعه کنید) که با نسخهٔ درخواستی مطابقت دارند.</li>
+</ul>
+<p>در برخی موارد، uv اجازهٔ استفاده از یک Python version از یک virtual environment را می‌دهد. در این حالت، interpreter مربوط به virtual environment پیش از جستجو برای یک نصب، مطابق توضیحات بالا، از نظر سازگاری با درخواست بررسی می‌شود. برای جزئیات به مستندات <a href="../../pip/environments/#discovery-of-python-environments">کشف virtual environment سازگار با pip</a> مراجعه کنید.</p>
+<p>هنگام کشف، فایل‌های غیرقابل اجرا نادیده گرفته می‌شوند. از هر فایل اجرایی کشف‌شده metadata پرسیده می‌شود تا مطمئن شوند که <a href="#requesting-a-version">Python version درخواستی</a> را برآورده می‌کند. اگر پرس‌وجو ناموفق باشد، آن فایل اجرایی رد می‌شود. اگر فایل اجرایی درخواست را برآورده کند، بدون بررسی فایل‌های اجرایی دیگر استفاده می‌شود.</p>
+<p>هنگام جستجو برای یک managed Python version، uv ابتدا نسخه‌های جدیدتر را ترجیح می‌دهد. هنگام جستجو برای یک system Python version، uv از اولین نسخهٔ سازگار استفاده می‌کند — نه جدیدترین نسخه.</p>
+<p>اگر یک Python version در سیستم پیدا نشود، uv دانلود یک managed Python version سازگار را بررسی می‌کند.</p>
+<h2 id="python-python-pre-releases">پیش‌انتشارهای Python {#python-pre-releases}</h2>
+<p>پیش‌انتشارهای Python به‌طور پیش‌فرض انتخاب نمی‌شوند. پیش‌انتشارهای Python در صورتی استفاده می‌شوند که نصب دیگری مطابق با درخواست در دسترس نباشد. برای مثال، اگر فقط یک نسخهٔ پیش‌انتشار در دسترس باشد، همان استفاده می‌شود، اما در غیر این صورت یک نسخهٔ انتشار پایدار استفاده می‌شود. به همین ترتیب، اگر مسیر یک فایل اجرایی Python پیش‌انتشار داده شود، هیچ Python version دیگری با درخواست مطابقت ندارد و نسخهٔ پیش‌انتشار استفاده می‌شود.</p>
+<p>اگر یک Python version پیش‌انتشار در دسترس باشد و با درخواست مطابقت داشته باشد، uv به‌جای آن یک Python version پایدار دانلود نمی‌کند.</p>
+<h2 id="python-free-threaded-free-threaded-python">Python free-threaded {#free-threaded-python}</h2>
+<p>uv از کشف و نصب گونه‌های <a href="https://docs.python.org/3.14/glossary.html#term-free-threading">free-threaded</a> Python در CPython 3.13+ پشتیبانی می‌کند.</p>
+<p>برای Python 3.13، نسخه‌های free-threaded Python به‌طور پیش‌فرض انتخاب نمی‌شوند. نسخه‌های free-threaded Python فقط زمانی انتخاب می‌شوند که صراحتاً درخواست شده باشند، مثلاً با <code>3.13t</code> یا <code>3.13+freethreaded</code>.</p>
+<p>برای Python 3.14+، uv امکان استفاده از interpreterهای free-threaded Python 3.14+ را بدون انتخاب صریح فراهم می‌کند. بیلد Python با GIL فعال همچنان ترجیح داده می‌شود، مثلاً هنگام نصب با <code>uv python install 3.14</code>. با این حال، مثلاً اگر یک interpreter free-threaded در <code>PATH</code> پیش از یک بیلد با GIL فعال قرار گیرد، همان استفاده می‌شود.</p>
+<p>اگر هم نسخه‌های free-threaded و هم نسخه‌های GIL-enabled Python در سیستم در دسترس باشند، می‌توانید از variant specifier مربوط به <code>+gil</code> برای الزام گونهٔ GIL-enabled در یک project استفاده کنید.</p>
+<h2 id="python-debug-python-variants">گونه‌های دیباگ Python {#debug-python-variants}</h2>
+<p>uv از کشف و نصب <a href="https://docs.python.org/3.14/using/configure.html#debug-build">بیلدهای دیباگ</a> Python پشتیبانی می‌کند، یعنی بیلدهایی که assertionهای دیباگ در آن‌ها فعال است.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>بیلدهای دیباگ Python کندتر هستند و برای استفادهٔ عمومی مناسب نیستند.</p>
+</div>
+<p>بیلدهای دیباگ در صورتی استفاده می‌شوند که نصب دیگری مطابق با درخواست در دسترس نباشد. برای مثال، اگر فقط یک نسخهٔ دیباگ در دسترس باشد، همان استفاده می‌شود، اما در غیر این صورت یک نسخهٔ انتشار پایدار استفاده می‌شود. به همین ترتیب، اگر مسیر یک فایل اجرایی دیباگ Python داده شود، هیچ Python version دیگری با درخواست مطابقت ندارد و نسخهٔ دیباگ استفاده می‌شود.</p>
+<p>بیلدهای دیباگ Python را می‌توان صراحتاً درخواست کرد، مثلاً با <code>3.13d</code> یا <code>3.13+debug</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>نسخه‌های CPython نصب‌شده توسط uv معمولاً برای کاهش اندازهٔ distribution، نمادهای دیباگ را حذف کرده‌اند. این بیلدهای دیباگ نمادهای دیباگ را حذف نکرده‌اند، که می‌تواند هنگام دیباگ کردن فرایندهای Python با یک دیباگر سطح C مفید باشد.</p>
+</div>
+<h2 id="python-disabling-automatic-python-downloads">غیرفعال کردن دانلود خودکار Python {#disabling-automatic-python-downloads}</h2>
+<p>به‌طور پیش‌فرض، uv در صورت نیاز نسخه‌های Python را به‌صورت خودکار دانلود می‌کند.</p>
+<p>از گزینهٔ <a href="../reference/settings.md#python-downloads"><code>python-downloads</code></a> می‌توان برای غیرفعال کردن این رفتار استفاده کرد. به‌طور پیش‌فرض، مقدار آن <code>automatic</code> است؛ آن را روی <code>manual</code> تنظیم کنید تا دانلودهای Python فقط هنگام <code>uv python install</code> مجاز باشند.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>می‌توان تنظیم <code>python-downloads</code> را در یک <a href="../configuration-files/">فایل پیکربندی ماندگار</a> تنظیم کرد تا رفتار پیش‌فرض تغییر کند، یا فلگ <code>--no-python-downloads</code> را به هر دستور uv پاس داد.</p>
+</div>
+<h2 id="managed-python-requiring-or-disabling-managed-python-versions">الزام یا غیرفعال کردن نسخه‌های managed Python {#requiring-or-disabling-managed-python-versions}</h2>
+<p>به‌طور پیش‌فرض، uv تلاش می‌کند از نسخه‌های Python موجود در سیستم استفاده کند و فقط در صورت نیاز نسخه‌های managed Python را دانلود کند. برای نادیده گرفتن نسخه‌های system Python و استفادهٔ فقط از نسخه‌های managed Python، از فلگ <code>--managed-python</code> استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>list<span class="w"> </span>--managed-python
+</code></pre></div>
+<p>به همین ترتیب، برای نادیده گرفتن نسخه‌های managed Python و استفادهٔ فقط از نسخه‌های system Python، از فلگ <code>--no-managed-python</code> استفاده کنید:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>list<span class="w"> </span>--no-managed-python
+</code></pre></div>
+<p>برای تغییر رفتار پیش‌فرض uv در یک فایل پیکربندی، از <a href="#adjusting-python-version-preferences">تنظیم <code>python-preference</code></a> استفاده کنید.</p>
+<h2 id="python-version-adjusting-python-version-preferences">تنظیم ترجیحات Python version {#adjusting-python-version-preferences}</h2>
+<p>تنظیم <a href="../reference/settings.md#python-preference"><code>python-preference</code></a> تعیین می‌کند که آیا نصب‌های Python موجود در سیستم ترجیح داده شوند یا نصب‌هایی که توسط uv دانلود و نصب می‌شوند.</p>
+<p>به‌طور پیش‌فرض، <code>python-preference</code> روی <code>managed</code> تنظیم شده است که نصب‌های managed Python را بر نصب‌های system Python ترجیح می‌دهد. با این حال، نصب‌های system Python همچنان بر دانلود یک managed Python version ترجیح داده می‌شوند.</p>
+<p>گزینه‌های جایگزین زیر در دسترس هستند:</p>
+<ul>
+<li><code>only-managed</code>: فقط از نصب‌های managed Python استفاده کنید؛ هرگز از نصب‌های system Python استفاده نکنید. معادل <code>--managed-python</code>.</li>
+<li><code>system</code>: نصب‌های system Python را بر نصب‌های managed Python ترجیح دهید.</li>
+<li><code>only-system</code>: فقط از نصب‌های system Python استفاده کنید؛ هرگز از نصب‌های managed Python استفاده نکنید. معادل <code>--no-managed-python</code>.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>دانلودهای خودکار Python version را می‌توان <a href="#disabling-automatic-python-downloads">غیرفعال کرد</a> بدون اینکه ترجیح تغییر کند.</p>
+</div>
+<h2 id="python-python-implementation-support">پشتیبانی از پیاده‌سازی‌های Python {#python-implementation-support}</h2>
+<p>uv از پیاده‌سازی‌های CPython و PyPy و Pyodide و GraalPy Python پشتیبانی می‌کند. اگر یک پیاده‌سازی Python پشتیبانی نشود، uv در کشف interpreter آن ناموفق خواهد بود.</p>
+<p>می‌توان پیاده‌سازی‌ها را با نام بلند یا کوتاه درخواست کرد:</p>
+<ul>
+<li>CPython: <code>cpython</code>, <code>cp</code></li>
+<li>PyPy: <code>pypy</code>, <code>pp</code></li>
+<li>GraalPy: <code>graalpy</code>, <code>gp</code></li>
+<li>Pyodide: <code>pyodide</code></li>
+</ul>
+<p>درخواست‌های نام پیاده‌سازی به بزرگی و کوچکی حروف حساس نیستند.</p>
+<p>برای جزئیات بیشتر دربارهٔ قالب‌های پشتیبانی‌شده، به مستندات <a href="#requesting-a-version">درخواست Python version</a> مراجعه کنید.</p>
+<h2 id="managed-python-managed-python-distributions">توزیع‌های managed Python {#managed-python-distributions}</h2>
+<p>uv از دانلود و نصب distributionهای CPython و PyPy و GraalPy و Pyodide پشتیبانی می‌کند.</p>
+<h3 id="cpython-cpython-distributions">توزیع‌های CPython {#cpython-distributions}</h3>
+<p>از آنجا که Python باینری‌های CPython قابل توزیع رسمی منتشر نمی‌کند، uv در عوض از distributionهای از پیش ساخته‌شدهٔ پروژهٔ <a href="https://github.com/astral-sh/python-build-standalone"><code>python-build-standalone</code></a> مربوط به Astral استفاده می‌کند. <code>python-build-standalone</code> در بسیاری از پروژه‌های دیگر Python هم استفاده می‌شود، مانند <a href="https://mise.jdx.dev/lang/python.html">Mise</a> و <a href="https://github.com/bazelbuild/rules_python">bazelbuild/rules_python</a>.</p>
+<p>توزیع‌های Python مربوط به uv خودکفا، بسیار قابل‌حمل و کارآمد هستند. هرچند Python را می‌توان از source ساخت، مانند ابزارهایی چون <code>pyenv</code>، انجام این کار به dependencyهای سیستمی از پیش نصب‌شده نیاز دارد و ساخت بیلدهای بهینه و کارآمد (مثلاً با فعال بودن PGO و LTO) بسیار کند است.</p>
+<p>این distributionها برخی رفتارهای خاص دارند، که عموماً نتیجهٔ قابل‌حمل بودن آن‌هاست؛ برای جزئیات به مستندات <a href="https://gregoryszorc.com/docs/python-build-standalone/main/quirks.html">ویژگی‌های خاص <code>python-build-standalone</code></a> مراجعه کنید.</p>
+<h3 id="pypy-pypy-distributions">توزیع‌های PyPy {#pypy-distributions}</h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>نسخه‌های PyPy از CPython عقب هستند و در حال حاضر فقط از نسخه‌های Python تا 3.11 پشتیبانی می‌کنند.</p>
+</div>
+<p>توزیع‌های PyPy توسط <a href="https://pypy.org">پروژهٔ PyPy</a> ارائه می‌شوند.</p>
+<h3 id="pyodide-pyodide-distributions">توزیع‌های Pyodide {#pyodide-distributions}</h3>
+<p>توزیع‌های Pyodide توسط <a href="https://github.com/pyodide/pyodide">پروژهٔ Pyodide</a> ارائه می‌شوند.</p>
+<p>Pyodide یک پورت از CPython برای پلتفرم WebAssembly / Emscripten است.</p>
+<h2 id="x86_64-aarch64-transparent-x8664-emulation-on-aarch64">شبیه‌سازی شفاف x86_64 روی aarch64 {#transparent-x8664-emulation-on-aarch64}</h2>
+<p>هم macOS و هم Windows اجرای باینری‌های x86_64 روی aarch64 را از طریق شبیه‌سازی شفاف پشتیبانی می‌کنند. این قابلیت <a href="https://support.apple.com/en-gb/102527">Rosetta 2</a> یا <a href="https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation">شبیه‌سازی Windows on ARM (WoA)</a> نامیده می‌شود. می‌توان از uv با معماری x86_64 روی aarch64 استفاده کرد و همچنین می‌توان از یک Python interpreter با معماری x86_64 روی aarch64 استفاده کرد. هر باینری uv می‌تواند از هر Python interpreter استفاده کند، اما یک Python interpreter به packageهایی برای معماری خودش نیاز دارد، یا همه x86_64 یا همه aarch64.</p>
+<p>برای اجبار استفاده از Python شبیه‌سازی‌شدهٔ <code>x86_64</code>، <a href="../reference/environment.md#uv_python_arch"><code>UV_PYTHON_ARCH</code></a> را روی <code>x86_64</code> تنظیم کنید یا <a href="#requesting-a-version">یک معماری صریح درخواست کنید</a>، مثلاً <code>cpython-3.14-windows-x86_64</code>.</p>
+<h2 id="windows-registration-in-the-windows-registry">ثبت در رجیستری Windows {#registration-in-the-windows-registry}</h2>
+<p>در Windows، نصب نسخه‌های managed Python آن‌ها را طبق <a href="https://peps.python.org/pep-0514/">PEP 514</a> در رجیستری Windows ثبت می‌کند.</p>
+<p>پس از نصب، می‌توان نسخه‌های Python را با launcher مربوط به <code>py</code> انتخاب کرد، مثلاً:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>uv<span class="w"> </span>python<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.13.1
+<span class="gp">$ </span>py<span class="w"> </span>-V:Astral/CPython3.13.1
+</code></pre></div>
+<p>هنگام حذف نصب، uv ورودی رجیستری برای نسخهٔ هدف و همچنین هر ورودی رجیستری خراب را حذف می‌کند.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u06a9\u067e\u06cc \u0634\u062f", "clipboard.copy": "\u06a9\u067e\u06cc \u06a9\u0631\u062f\u0646", "search.result.more.one": "1 \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.more.other": "# \u0645\u0648\u0631\u062f \u062f\u06cc\u06af\u0631 \u062f\u0631 \u0627\u06cc\u0646 \u0635\u0641\u062d\u0647", "search.result.none": "\u0633\u0646\u062f\u06cc \u06cc\u0627\u0641\u062a \u0646\u0634\u062f", "search.result.one": "1 \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.other": "# \u0633\u0646\u062f \u06cc\u0627\u0641\u062a \u0634\u062f", "search.result.placeholder": "\u0628\u0631\u0627\u06cc \u0634\u0631\u0648\u0639 \u062c\u0633\u062a\u062c\u0648 \u062a\u0627\u06cc\u067e \u06a9\u0646\u06cc\u062f", "search.result.term.missing": "\u0645\u0648\u062c\u0648\u062f \u0646\u06cc\u0633\u062a", "select.version": "\u0627\u0646\u062a\u062e\u0627\u0628 \u0648\u06cc\u0631\u0627\u06cc\u0634"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
