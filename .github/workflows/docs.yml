@@ -12,14 +12,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Configure Git Credentials
         run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@https://github.com
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+
       - uses: actions/setup-python@v5
         with:
-          python-version: 3.x
+          python-version: "3.12"
+
       - name: Install dependencies
         run: pip install mkdocs-material
+
+      - name: Prepare minimal mkdocs.yml for GitHub Pages
+        run: |
+          cat << 'EOF' > mkdocs.yml
+          site_name: مستندات رسمی uv (ترجمه فارسی)
+          site_url: https://github.io
+          theme:
+            name: material
+            language: fa
+            features:
+              - navigation.tabs
+              - navigation.sections
+              - search.suggest
+              - search.highlight
+              - content.code.copy
+          markdown_extensions:
+            - admonition
+            - pymdownx.details
+            - pymdownx.superfences
+            - pymdownx.tabbed:
+                alternate_style: true
+            - tables
+          plugins:
+            - search
+          EOF
+
       - name: Build and Deploy
         run: mkdocs gh-deploy --force
