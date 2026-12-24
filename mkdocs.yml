@@ -1,8 +1,8 @@
 site_name: uv
 theme:
   name: material
+  language: fa
   logo: assets/logo-letter.svg
-  favicon: assets/favicon.ico
   features:
     - navigation.path
     - navigation.instant
@@ -38,8 +38,7 @@ theme:
 repo_url: https://github.com/astral-sh/uv
 repo_name: uv
 site_author: charliermarsh
-site_url: https://docs.astral.sh/uv/
-site_dir: site/uv
+site_url: https://stableagent.github.io/uv-docs/
 site_description: uv یک مدیر package و project بسیار سریع برای Python است که با Rust نوشته شده است.
 markdown_extensions:
   - admonition
@@ -84,7 +83,6 @@ plugins:
         "configuration/build-backend.md": "concepts/build-backend.md"
         "configuration/files.md": "concepts/configuration-files.md"
         "configuration/indexes.md": "concepts/indexes.md"
-        "configuration/environment.md": "reference/environment.md"
         "guides/export.md": "concepts/projects/export.md"
         "guides/integration/dependency-bots.md": "guides/integration/renovate.md"
         "guides/integration/alternative-indexes.md": "concepts/authentication/third-party.md"
@@ -158,10 +156,7 @@ plugins:
           - pip/compile.md
           - pip/compatibility.md
         Reference:
-          - reference/cli.md
-          - reference/settings.md
           - reference/storage.md
-          - reference/environment.md
           - reference/installer.md
           - reference/contributing.md
 extra_css:
@@ -169,8 +164,6 @@ extra_css:
 extra_javascript:
   - js/extra.js
 extra:
-  analytics:
-    provider: fathom
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/astral-sh/uv
@@ -257,9 +250,9 @@ nav:
           - سازگاری با pip و pip-tools: pip/compatibility.md
   - مرجع:
       - reference/index.md
-      - دستورها: reference/cli.md
-      - تنظیمات: reference/settings.md
-      - متغیرهای environment: reference/environment.md
+      - دستورها: https://docs.astral.sh/uv/reference/cli/
+      - تنظیمات: https://docs.astral.sh/uv/reference/settings/
+      - متغیرهای environment: https://docs.astral.sh/uv/reference/environment/
       - ذخیره‌سازی: reference/storage.md
       - نصب‌کنندهٔ uv: reference/installer.md
       - عیب‌یابی:
